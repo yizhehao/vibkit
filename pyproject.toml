@@ -1,0 +1,79 @@
+# VibKit 项目配置（PEP 621 格式）
+
+[project]
+name = "vibkit"
+version = "0.5.0"
+description = "工业振动信号智能诊断工具包"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "Apache-2.0"}
+authors = [{name = "VibKit Contributors"}]
+keywords = [
+    "vibration",
+    "fault diagnosis",
+    "signal processing",
+    "bearing",
+    "gearbox",
+    "condition monitoring",
+]
+classifiers = [
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: OS Independent",
+    "Topic :: Scientific/Engineering",
+    "Framework :: Flask",
+]
+dependencies = [
+    "numpy>=1.22.0",
+    "scipy>=1.8.0",
+    "pandas>=1.4.0",
+    "matplotlib>=3.5.0",
+    "PyYAML>=6.0",
+    "scikit-learn>=1.1.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/yizhehao/vibkit"
+Documentation = "https://github.com/yizhehao/vibkit#readme"
+Issues = "https://github.com/yizhehao/vibkit/issues"
+
+[project.scripts]
+vibkit = "vibkit.cli:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0", "pytest-cov>=4.0", "ruff>=0.1.0", "mypy>=1.0"]
+docs = ["sphinx>=5.0", "sphinx-rtd-theme>=1.0", "myst-parser>=2.0", "sphinx-autodoc-typehints>=1.25"]
+ml = ["torch>=2.0", "xgboost>=1.7"]
+web = ["flask>=2.0"]
+interpret = ["shap>=0.42"]
+perf = ["numba>=0.57"]
+
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["vibkit*"]
+
+[tool.setuptools.package-data]
+"vibkit.web" = ["templates/*.html", "static/css/*.css", "static/js/*.js"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "C4"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-v --tb=short --cov=vibkit --cov-report=term-missing --cov-fail-under=80"
+
+[tool.mypy]
+python_version = "3.10"
+ignore_missing_imports = true

@@ -1,0 +1,35 @@
+# VibKit Docker Compose — Web dashboard + optional Jupyter notebook service.
+# Usage:
+#   docker compose up                         # start web dashboard only
+#   docker compose --profile notebook up      # also start Jupyter
+version: "3.9"
+
+services:
+  # Web dashboard service — Flask app built from the local Dockerfile.
+  web:
+    build: .
+    image: vibkit:latest
+    container_name: vibkit-web
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./data:/app/data
+    environment:
+      - VIBKIT_PORT=5000
+      - VIBKIT_DEBUG=0
+    restart: unless-stopped
+
+  # Optional Jupyter service for interactive analysis.
+  # Only starts with `docker compose --profile notebook up`.
+  jupyter:
+    image: jupyter/scipy-notebook:latest
+    container_name: vibkit-jupyter
+    ports:
+      - "8888:8888"
+    volumes:
+      - ./notebooks:/home/jovyan/work/notebooks
+      - ./data:/home/jovyan/work/data
+    environment:
+      - JUPYTER_ENABLE_LAB=yes
+    restart: unless-stopped
+    profiles: ["notebook"]

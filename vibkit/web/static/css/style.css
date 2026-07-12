@@ -1,0 +1,81 @@
+/* VibKit dashboard custom styles — complements Bootstrap 5. */
+
+body {
+    font-family: -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+.navbar-brand {
+    font-weight: 700;
+}
+
+/* Card hover effect */
+.card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: box-shadow 0.2s;
+}
+
+/* Drop zone styling */
+#drop-zone {
+    border: 2px dashed #ced4da;
+    border-radius: 8px;
+    padding: 3rem;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.2s, background-color 0.2s;
+}
+
+#drop-zone:hover,
+#drop-zone.dragover {
+    border-color: #0d6efd;
+    background-color: #f8f9fa;
+}
+
+#drop-zone .drop-icon {
+    font-size: 3rem;
+    color: #6c757d;
+}
+
+#drop-zone:focus {
+    outline: none;
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+}
+
+/* Hero section gradient background */
+.hero {
+    background: linear-gradient(135deg, #0d6efd 0%, #6610f2 100%);
+    color: white;
+    padding: 3rem;
+    border-radius: 12px;
+    margin-bottom: 2rem;
+}
+
+/* Feature card icon */
+.feature-card .icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+/* Progress bar height */
+.progress {
+    height: 1.5rem;
+}
+
+/* Footer separator */
+footer {
+    border-top: 1px solid #dee2e6;
+    margin-top: 3rem;
+}
+
+/* Figure images */
+.figure-card img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Responsive hero padding on small screens */
+@media (max-width: 768px) {
+    .hero {
+        padding: 1.5rem;
+    }
+}

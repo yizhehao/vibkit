@@ -1,0 +1,45 @@
+# VibKit experiment configuration template.
+# See vibkit/experiments/runner.py for the ExperimentRunner class.
+
+dataset:
+  name: cwru
+  fault_diameter: [0.007, 0.014, 0.021]
+  rpm: 1797
+  sampling_rate: 12000
+
+preprocessing:
+  signal_length: 2048
+  overlap: 0.5
+  normalize: minmax
+
+feature_extraction:
+  methods: [time_domain, frequency_domain]
+  select_k: 15
+
+models:
+  - name: svm
+    params:
+      kernel: rbf
+      C: 1.0
+  - name: rf
+    params:
+      n_estimators: 100
+  - name: knn
+    params:
+      n_neighbors: 5
+  - name: cnn
+    params:
+      epochs: 50
+      batch_size: 64
+      learning_rate: 0.001
+
+experiment:
+  cv_folds: 5
+  random_seed: 42
+  output_dir: results/
+  # Multiple evaluation protocols. segment is the optimistic upper bound;
+  # bearing and cross_load provide stricter, leakage-free evaluation.
+  split_modes:
+    - segment
+    - bearing
+    - cross_load

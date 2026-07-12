@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}VibKit 工业振动信号智能诊断平台{% endblock %}
+
+{% block content %}
+<!-- Hero section -->
+<section class="hero" aria-labelledby="hero-title">
+    <h1 id="hero-title" class="display-5 fw-bold">VibKit 工业振动信号智能诊断平台</h1>
+    <p class="lead mt-3">面向工业旋转机械（轴承、齿轮箱、电机等）的振动信号分析、特征工程、故障诊断与可解释性归因的一体化工具包。</p>
+    <span class="badge bg-light text-primary fs-6">v{{ version | default('0.4.0') }}</span>
+    <div class="mt-4">
+        <a class="btn btn-light btn-lg" href="/upload" role="button">立即上传诊断</a>
+        <a class="btn btn-outline-light btn-lg" href="/api/health" target="_blank" rel="noopener" role="button">查看 API 状态</a>
+    </div>
+</section>
+
+<!-- Feature cards -->
+<section aria-labelledby="features-title">
+    <h2 id="features-title" class="visually-hidden">核心功能</h2>
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card feature-card h-100">
+                <div class="card-body">
+                    <div class="icon" aria-hidden="true">📊</div>
+                    <h3 class="h5 card-title">信号分析</h3>
+                    <p class="card-text">上传振动信号，自动进行时域、频域、时频分析，覆盖 FFT、包络谱、小波分解、EMD/VMD 等 17 个处理函数。</p>
+                    <a href="/upload" class="btn btn-primary">开始分析</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card feature-card h-100">
+                <div class="card-body">
+                    <div class="icon" aria-hidden="true">🤖</div>
+                    <h3 class="h5 card-title">模型诊断</h3>
+                    <p class="card-text">基于 SVM/RF/KNN/CNN 等模型智能识别轴承故障类型，统一注册表接口，支持横向对比多基线模型。</p>
+                    <a href="/upload" class="btn btn-primary">开始诊断</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card feature-card h-100">
+                <div class="card-body">
+                    <div class="icon" aria-hidden="true">🔍</div>
+                    <h3 class="h5 card-title">可解释性</h3>
+                    <p class="card-text">SHAP 归因 + 故障特征频率映射，让模型决策透明可见，辅助工程诊断与论文复现。</p>
+                    <a href="/upload" class="btn btn-primary">查看示例</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Quick start steps -->
+<section class="my-5" aria-labelledby="quickstart-title">
+    <h2 id="quickstart-title" class="h3 mb-4">快速开始</h2>
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="d-flex align-items-start">
+                <span class="badge bg-primary rounded-circle me-3 fs-6" aria-hidden="true">1</span>
+                <div>
+                    <h3 class="h6">上传文件</h3>
+                    <p class="text-muted mb-0">选择 CSV 或 MAT 格式的振动信号文件。</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="d-flex align-items-start">
+                <span class="badge bg-primary rounded-circle me-3 fs-6" aria-hidden="true">2</span>
+                <div>
+                    <h3 class="h6">自动诊断</h3>
+                    <p class="text-muted mb-0">系统自动提取 20 维特征并调用诊断模型识别故障。</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="d-flex align-items-start">
+                <span class="badge bg-primary rounded-circle me-3 fs-6" aria-hidden="true">3</span>
+                <div>
+                    <h3 class="h6">查看结果</h3>
+                    <p class="text-muted mb-0">查看故障类型、置信度、时频图谱与特征归因。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <p class="text-muted mt-4"><small>支持文件格式：CSV（单列振动信号）、MAT（CWRU 格式）。</small></p>
+</section>
+{% endblock %}

@@ -1,0 +1,85 @@
+# 字节码文件
+__pycache__/
+*.py[cod]
+*$py.class
+
+# 分发与构建产物
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# 虚拟环境
+.venv/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# 测试与覆盖率
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+
+# 类型检查缓存
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pyre/
+.pytype/
+
+# Lint 格式化缓存
+.ruff_cache/
+
+# Jupyter
+.ipynb_checkpoints
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# 操作系统
+.DS_Store
+Thumbs.db
+
+# 项目特定（运行结果与数据）
+runs/
+outputs/
+logs/
+*.log
+data/raw/
+data/processed/
+
+# Sphinx 构建产物
+docs/_build/
+
+# 文档图片（由示例运行生成）
+docs/images/*.png
+docs/images/figures/*.png
+
+# 推送临时目录
+_push_batches/
