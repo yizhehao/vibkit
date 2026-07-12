@@ -1,0 +1,312 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>API 参考 &mdash; VibKit 0.5.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=1dd76d02"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="vibkit.data" href="data.html" />
+    <link rel="prev" title="高级用法" href="../advanced.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            VibKit
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">入门</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../quickstart.html">快速开始</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced.html">高级用法</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API 参考</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">API 参考</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="data.html">vibkit.data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="signal.html">vibkit.signal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="features.html">vibkit.features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="models.html">vibkit.models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="interpret.html">vibkit.interpret</a></li>
+<li class="toctree-l2"><a class="reference internal" href="experiments.html">vibkit.experiments</a></li>
+<li class="toctree-l2"><a class="reference internal" href="web.html">vibkit.web</a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils.html">vibkit.utils</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">项目</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference external" href="https://github.com/yizhehao/vibkit#readme">../README</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://github.com/yizhehao/vibkit/blob/main/CONTRIBUTING.md">../CONTRIBUTING</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://github.com/yizhehao/vibkit/blob/main/CHANGELOG.md">../CHANGELOG</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">VibKit</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">API 参考</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/api/index.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="api">
+<h1>API 参考<a class="headerlink" href="#api" title="Link to this heading"></a></h1>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="data.html">vibkit.data</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="data.html#vibkit.data.BaseDataset"><code class="docutils literal notranslate"><span class="pre">BaseDataset</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="data.html#vibkit.data.CWRULoader"><code class="docutils literal notranslate"><span class="pre">CWRULoader</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="data.html#vibkit.data.PHMLoader"><code class="docutils literal notranslate"><span class="pre">PHMLoader</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="data.html#vibkit.data.IMSLoader"><code class="docutils literal notranslate"><span class="pre">IMSLoader</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="data.html#vibkit.data.XJTULoader"><code class="docutils literal notranslate"><span class="pre">XJTULoader</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="data.html#vibkit.data.base.BaseDataset"><code class="docutils literal notranslate"><span class="pre">BaseDataset</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="data.html#vibkit.data.cwru.CWRULoader"><code class="docutils literal notranslate"><span class="pre">CWRULoader</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="data.html#vibkit.data.phm.PHMLoader"><code class="docutils literal notranslate"><span class="pre">PHMLoader</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="data.html#vibkit.data.ims.IMSLoader"><code class="docutils literal notranslate"><span class="pre">IMSLoader</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="data.html#vibkit.data.xjtu.XJTULoader"><code class="docutils literal notranslate"><span class="pre">XJTULoader</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="data.html#vibkit.data.splitter.SplitResult"><code class="docutils literal notranslate"><span class="pre">SplitResult</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="data.html#vibkit.data.splitter.segment_split"><code class="docutils literal notranslate"><span class="pre">segment_split()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="data.html#vibkit.data.splitter.bearing_split"><code class="docutils literal notranslate"><span class="pre">bearing_split()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="data.html#vibkit.data.splitter.cross_load_split"><code class="docutils literal notranslate"><span class="pre">cross_load_split()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="data.html#vibkit.data.splitter.cross_dataset_split"><code class="docutils literal notranslate"><span class="pre">cross_dataset_split()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="signal.html">vibkit.signal</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="signal.html#vibkit.signal.preprocess.denoise"><code class="docutils literal notranslate"><span class="pre">denoise()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="signal.html#vibkit.signal.preprocess.normalize"><code class="docutils literal notranslate"><span class="pre">normalize()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="signal.html#vibkit.signal.preprocess.segment"><code class="docutils literal notranslate"><span class="pre">segment()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="signal.html#vibkit.signal.preprocess.remove_trend"><code class="docutils literal notranslate"><span class="pre">remove_trend()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="signal.html#vibkit.signal.preprocess.resample"><code class="docutils literal notranslate"><span class="pre">resample()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="signal.html#vibkit.signal.freq_domain.fft"><code class="docutils literal notranslate"><span class="pre">fft()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="signal.html#vibkit.signal.freq_domain.envelope_spectrum"><code class="docutils literal notranslate"><span class="pre">envelope_spectrum()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="signal.html#vibkit.signal.freq_domain.power_spectrum"><code class="docutils literal notranslate"><span class="pre">power_spectrum()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="signal.html#vibkit.signal.freq_domain.cepstrum"><code class="docutils literal notranslate"><span class="pre">cepstrum()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="signal.html#vibkit.signal.freq_domain.order_spectrum"><code class="docutils literal notranslate"><span class="pre">order_spectrum()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="signal.html#vibkit.signal.time_freq.wavelet_decompose"><code class="docutils literal notranslate"><span class="pre">wavelet_decompose()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="signal.html#vibkit.signal.time_freq.wavelet_packet"><code class="docutils literal notranslate"><span class="pre">wavelet_packet()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="signal.html#vibkit.signal.time_freq.emd"><code class="docutils literal notranslate"><span class="pre">emd()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="signal.html#vibkit.signal.time_freq.vmd"><code class="docutils literal notranslate"><span class="pre">vmd()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="signal.html#vibkit.signal.time_freq.stft"><code class="docutils literal notranslate"><span class="pre">stft()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="signal.html#vibkit.signal.stats.TimeDomainFeatures"><code class="docutils literal notranslate"><span class="pre">TimeDomainFeatures</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="signal.html#vibkit.signal.stats.FrequencyDomainFeatures"><code class="docutils literal notranslate"><span class="pre">FrequencyDomainFeatures</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="signal.html#vibkit.signal.stats.time_domain_features"><code class="docutils literal notranslate"><span class="pre">time_domain_features()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="signal.html#vibkit.signal.stats.frequency_domain_features"><code class="docutils literal notranslate"><span class="pre">frequency_domain_features()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="features.html">vibkit.features</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="features.html#vibkit.features.TimeFeatures"><code class="docutils literal notranslate"><span class="pre">TimeFeatures</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features.html#vibkit.features.extract_time_features"><code class="docutils literal notranslate"><span class="pre">extract_time_features()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features.html#vibkit.features.mean"><code class="docutils literal notranslate"><span class="pre">mean()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features.html#vibkit.features.variance"><code class="docutils literal notranslate"><span class="pre">variance()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features.html#vibkit.features.rms"><code class="docutils literal notranslate"><span class="pre">rms()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features.html#vibkit.features.peak"><code class="docutils literal notranslate"><span class="pre">peak()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features.html#vibkit.features.peak_to_peak"><code class="docutils literal notranslate"><span class="pre">peak_to_peak()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features.html#vibkit.features.kurtosis"><code class="docutils literal notranslate"><span class="pre">kurtosis()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features.html#vibkit.features.skewness"><code class="docutils literal notranslate"><span class="pre">skewness()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features.html#vibkit.features.crest_factor"><code class="docutils literal notranslate"><span class="pre">crest_factor()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features.html#vibkit.features.impulse_factor"><code class="docutils literal notranslate"><span class="pre">impulse_factor()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features.html#vibkit.features.margin_factor"><code class="docutils literal notranslate"><span class="pre">margin_factor()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features.html#vibkit.features.shape_factor"><code class="docutils literal notranslate"><span class="pre">shape_factor()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features.html#vibkit.features.clearance_factor"><code class="docutils literal notranslate"><span class="pre">clearance_factor()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features.html#vibkit.features.FreqFeatures"><code class="docutils literal notranslate"><span class="pre">FreqFeatures</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features.html#vibkit.features.extract_freq_features"><code class="docutils literal notranslate"><span class="pre">extract_freq_features()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features.html#vibkit.features.frequency_center"><code class="docutils literal notranslate"><span class="pre">frequency_center()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features.html#vibkit.features.frequency_variance"><code class="docutils literal notranslate"><span class="pre">frequency_variance()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features.html#vibkit.features.rms_frequency"><code class="docutils literal notranslate"><span class="pre">rms_frequency()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features.html#vibkit.features.rvf"><code class="docutils literal notranslate"><span class="pre">rvf()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features.html#vibkit.features.fc"><code class="docutils literal notranslate"><span class="pre">fc()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features.html#vibkit.features.msf"><code class="docutils literal notranslate"><span class="pre">msf()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features.html#vibkit.features.vf"><code class="docutils literal notranslate"><span class="pre">vf()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features.html#vibkit.features.rmsf"><code class="docutils literal notranslate"><span class="pre">rmsf()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features.html#vibkit.features.select_k_best"><code class="docutils literal notranslate"><span class="pre">select_k_best()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features.html#vibkit.features.recursive_feature_elimination"><code class="docutils literal notranslate"><span class="pre">recursive_feature_elimination()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features.html#vibkit.features.feature_correlation"><code class="docutils literal notranslate"><span class="pre">feature_correlation()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features.html#vibkit.features.plot_feature_importance"><code class="docutils literal notranslate"><span class="pre">plot_feature_importance()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features.html#vibkit.features.extract_all_features"><code class="docutils literal notranslate"><span class="pre">extract_all_features()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features.html#vibkit.features.time_features.njit"><code class="docutils literal notranslate"><span class="pre">njit()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features.html#vibkit.features.time_features.TimeFeatures"><code class="docutils literal notranslate"><span class="pre">TimeFeatures</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features.html#vibkit.features.time_features.mean"><code class="docutils literal notranslate"><span class="pre">mean()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features.html#vibkit.features.time_features.variance"><code class="docutils literal notranslate"><span class="pre">variance()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features.html#vibkit.features.time_features.rms"><code class="docutils literal notranslate"><span class="pre">rms()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features.html#vibkit.features.time_features.peak"><code class="docutils literal notranslate"><span class="pre">peak()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features.html#vibkit.features.time_features.peak_to_peak"><code class="docutils literal notranslate"><span class="pre">peak_to_peak()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features.html#vibkit.features.time_features.kurtosis"><code class="docutils literal notranslate"><span class="pre">kurtosis()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features.html#vibkit.features.time_features.skewness"><code class="docutils literal notranslate"><span class="pre">skewness()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features.html#vibkit.features.time_features.crest_factor"><code class="docutils literal notranslate"><span class="pre">crest_factor()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features.html#vibkit.features.time_features.impulse_factor"><code class="docutils literal notranslate"><span class="pre">impulse_factor()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features.html#vibkit.features.time_features.margin_factor"><code class="docutils literal notranslate"><span class="pre">margin_factor()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features.html#vibkit.features.time_features.shape_factor"><code class="docutils literal notranslate"><span class="pre">shape_factor()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features.html#vibkit.features.time_features.clearance_factor"><code class="docutils literal notranslate"><span class="pre">clearance_factor()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features.html#vibkit.features.time_features.extract_time_features"><code class="docutils literal notranslate"><span class="pre">extract_time_features()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features.html#vibkit.features.freq_features.FreqFeatures"><code class="docutils literal notranslate"><span class="pre">FreqFeatures</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features.html#vibkit.features.freq_features.frequency_center"><code class="docutils literal notranslate"><span class="pre">frequency_center()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features.html#vibkit.features.freq_features.frequency_variance"><code class="docutils literal notranslate"><span class="pre">frequency_variance()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features.html#vibkit.features.freq_features.rms_frequency"><code class="docutils literal notranslate"><span class="pre">rms_frequency()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features.html#vibkit.features.freq_features.rvf"><code class="docutils literal notranslate"><span class="pre">rvf()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features.html#vibkit.features.freq_features.fc"><code class="docutils literal notranslate"><span class="pre">fc()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features.html#vibkit.features.freq_features.msf"><code class="docutils literal notranslate"><span class="pre">msf()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features.html#vibkit.features.freq_features.vf"><code class="docutils literal notranslate"><span class="pre">vf()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features.html#vibkit.features.freq_features.rmsf"><code class="docutils literal notranslate"><span class="pre">rmsf()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features.html#vibkit.features.freq_features.extract_freq_features"><code class="docutils literal notranslate"><span class="pre">extract_freq_features()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features.html#vibkit.features.selector.select_k_best"><code class="docutils literal notranslate"><span class="pre">select_k_best()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features.html#vibkit.features.selector.recursive_feature_elimination"><code class="docutils literal notranslate"><span class="pre">recursive_feature_elimination()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features.html#vibkit.features.selector.feature_correlation"><code class="docutils literal notranslate"><span class="pre">feature_correlation()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="features.html#vibkit.features.selector.plot_feature_importance"><code class="docutils literal notranslate"><span class="pre">plot_feature_importance()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="models.html">vibkit.models</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="models.html#vibkit.models.BaseModel"><code class="docutils literal notranslate"><span class="pre">BaseModel</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="models.html#vibkit.models.SVMClassifier"><code class="docutils literal notranslate"><span class="pre">SVMClassifier</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="models.html#vibkit.models.RFClassifier"><code class="docutils literal notranslate"><span class="pre">RFClassifier</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="models.html#vibkit.models.KNNClassifier"><code class="docutils literal notranslate"><span class="pre">KNNClassifier</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="models.html#vibkit.models.get_model"><code class="docutils literal notranslate"><span class="pre">get_model()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="models.html#vibkit.models.base.BaseModel"><code class="docutils literal notranslate"><span class="pre">BaseModel</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="models.html#vibkit.models.traditional.SVMClassifier"><code class="docutils literal notranslate"><span class="pre">SVMClassifier</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="models.html#vibkit.models.traditional.RFClassifier"><code class="docutils literal notranslate"><span class="pre">RFClassifier</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="models.html#vibkit.models.traditional.KNNClassifier"><code class="docutils literal notranslate"><span class="pre">KNNClassifier</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="models.html#vibkit.models.traditional.XGBoostClassifier"><code class="docutils literal notranslate"><span class="pre">XGBoostClassifier</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="models.html#vibkit.models.cnn.CNNClassifier"><code class="docutils literal notranslate"><span class="pre">CNNClassifier</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="models.html#vibkit.models.lstm.LSTMClassifier"><code class="docutils literal notranslate"><span class="pre">LSTMClassifier</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="interpret.html">vibkit.interpret</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="interpret.html#vibkit.interpret.plot_time_waveform"><code class="docutils literal notranslate"><span class="pre">plot_time_waveform()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="interpret.html#vibkit.interpret.plot_fft_spectrum"><code class="docutils literal notranslate"><span class="pre">plot_fft_spectrum()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="interpret.html#vibkit.interpret.plot_envelope_spectrum"><code class="docutils literal notranslate"><span class="pre">plot_envelope_spectrum()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="interpret.html#vibkit.interpret.plot_wavelet_transform"><code class="docutils literal notranslate"><span class="pre">plot_wavelet_transform()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="interpret.html#vibkit.interpret.plot_stft"><code class="docutils literal notranslate"><span class="pre">plot_stft()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="interpret.html#vibkit.interpret.plot_emd"><code class="docutils literal notranslate"><span class="pre">plot_emd()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="interpret.html#vibkit.interpret.explain_model"><code class="docutils literal notranslate"><span class="pre">explain_model()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="interpret.html#vibkit.interpret.plot_summary"><code class="docutils literal notranslate"><span class="pre">plot_summary()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="interpret.html#vibkit.interpret.plot_waterfall"><code class="docutils literal notranslate"><span class="pre">plot_waterfall()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="interpret.html#vibkit.interpret.plot_dependence"><code class="docutils literal notranslate"><span class="pre">plot_dependence()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="interpret.html#vibkit.interpret.compute_fault_frequency"><code class="docutils literal notranslate"><span class="pre">compute_fault_frequency()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="interpret.html#vibkit.interpret.plot_fault_diagnosis"><code class="docutils literal notranslate"><span class="pre">plot_fault_diagnosis()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="interpret.html#vibkit.interpret.compare_fault_modes"><code class="docutils literal notranslate"><span class="pre">compare_fault_modes()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="interpret.html#vibkit.interpret.spectrum.plot_time_waveform"><code class="docutils literal notranslate"><span class="pre">plot_time_waveform()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="interpret.html#vibkit.interpret.spectrum.plot_fft_spectrum"><code class="docutils literal notranslate"><span class="pre">plot_fft_spectrum()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="interpret.html#vibkit.interpret.spectrum.plot_envelope_spectrum"><code class="docutils literal notranslate"><span class="pre">plot_envelope_spectrum()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="interpret.html#vibkit.interpret.spectrum.plot_wavelet_transform"><code class="docutils literal notranslate"><span class="pre">plot_wavelet_transform()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="interpret.html#vibkit.interpret.spectrum.plot_stft"><code class="docutils literal notranslate"><span class="pre">plot_stft()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="interpret.html#vibkit.interpret.spectrum.plot_emd"><code class="docutils literal notranslate"><span class="pre">plot_emd()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="interpret.html#vibkit.interpret.shap_explainer.explain_model"><code class="docutils literal notranslate"><span class="pre">explain_model()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="interpret.html#vibkit.interpret.shap_explainer.plot_summary"><code class="docutils literal notranslate"><span class="pre">plot_summary()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="interpret.html#vibkit.interpret.shap_explainer.plot_waterfall"><code class="docutils literal notranslate"><span class="pre">plot_waterfall()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="interpret.html#vibkit.interpret.shap_explainer.plot_dependence"><code class="docutils literal notranslate"><span class="pre">plot_dependence()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="interpret.html#vibkit.interpret.fault_map.compute_fault_frequency"><code class="docutils literal notranslate"><span class="pre">compute_fault_frequency()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="interpret.html#vibkit.interpret.fault_map.plot_fault_diagnosis"><code class="docutils literal notranslate"><span class="pre">plot_fault_diagnosis()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="interpret.html#vibkit.interpret.fault_map.compare_fault_modes"><code class="docutils literal notranslate"><span class="pre">compare_fault_modes()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="experiments.html">vibkit.experiments</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="experiments.html#vibkit.experiments.ExperimentRunner"><code class="docutils literal notranslate"><span class="pre">ExperimentRunner</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="experiments.html#vibkit.experiments.ExperimentResults"><code class="docutils literal notranslate"><span class="pre">ExperimentResults</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="experiments.html#vibkit.experiments.ModelResult"><code class="docutils literal notranslate"><span class="pre">ModelResult</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="experiments.html#vibkit.experiments.generate_report"><code class="docutils literal notranslate"><span class="pre">generate_report()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="experiments.html#vibkit.experiments.analyze_load_transfer"><code class="docutils literal notranslate"><span class="pre">analyze_load_transfer()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="experiments.html#vibkit.experiments.analyze_dataset_transfer"><code class="docutils literal notranslate"><span class="pre">analyze_dataset_transfer()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="experiments.html#vibkit.experiments.plot_generalization_gap"><code class="docutils literal notranslate"><span class="pre">plot_generalization_gap()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="experiments.html#vibkit.experiments.runner.ModelResult"><code class="docutils literal notranslate"><span class="pre">ModelResult</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="experiments.html#vibkit.experiments.runner.ExperimentResults"><code class="docutils literal notranslate"><span class="pre">ExperimentResults</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="experiments.html#vibkit.experiments.runner.ExperimentRunner"><code class="docutils literal notranslate"><span class="pre">ExperimentRunner</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="experiments.html#vibkit.experiments.cross_analysis.analyze_load_transfer"><code class="docutils literal notranslate"><span class="pre">analyze_load_transfer()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="experiments.html#vibkit.experiments.cross_analysis.analyze_dataset_transfer"><code class="docutils literal notranslate"><span class="pre">analyze_dataset_transfer()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="experiments.html#vibkit.experiments.cross_analysis.plot_generalization_gap"><code class="docutils literal notranslate"><span class="pre">plot_generalization_gap()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="experiments.html#vibkit.experiments.report.generate_report"><code class="docutils literal notranslate"><span class="pre">generate_report()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="web.html">vibkit.web</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="web.html#vibkit.web.app.create_app"><code class="docutils literal notranslate"><span class="pre">create_app()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="web.html#vibkit.web.diagnose.DiagnosisService"><code class="docutils literal notranslate"><span class="pre">DiagnosisService</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="web.html#vibkit.web.diagnose.load_signal_file"><code class="docutils literal notranslate"><span class="pre">load_signal_file()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="utils.html">vibkit.utils</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="utils.html#vibkit.utils.config.Config"><code class="docutils literal notranslate"><span class="pre">Config</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils.html#vibkit.utils.logger.ColoredFormatter"><code class="docutils literal notranslate"><span class="pre">ColoredFormatter</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils.html#vibkit.utils.logger.get_logger"><code class="docutils literal notranslate"><span class="pre">get_logger()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils.html#vibkit.utils.metrics.accuracy"><code class="docutils literal notranslate"><span class="pre">accuracy()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils.html#vibkit.utils.metrics.precision_recall_f1"><code class="docutils literal notranslate"><span class="pre">precision_recall_f1()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils.html#vibkit.utils.metrics.confusion_matrix"><code class="docutils literal notranslate"><span class="pre">confusion_matrix()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils.html#vibkit.utils.metrics.classification_report"><code class="docutils literal notranslate"><span class="pre">classification_report()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../advanced.html" class="btn btn-neutral float-left" title="高级用法" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="data.html" class="btn btn-neutral float-right" title="vibkit.data" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

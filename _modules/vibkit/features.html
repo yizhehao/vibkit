@@ -1,0 +1,235 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>vibkit.features &mdash; VibKit 0.5.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=1dd76d02"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            VibKit
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">入门</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../quickstart.html">快速开始</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../advanced.html">高级用法</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API 参考</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../api/index.html">API 参考</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">项目</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference external" href="https://github.com/yizhehao/vibkit#readme">../README</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://github.com/yizhehao/vibkit/blob/main/CONTRIBUTING.md">../CONTRIBUTING</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://github.com/yizhehao/vibkit/blob/main/CHANGELOG.md">../CHANGELOG</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">VibKit</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">vibkit.features</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for vibkit.features</h1><div class="highlight"><pre>
+<span></span><span class="sd">&quot;&quot;&quot;VibKit feature engineering subpackage.&quot;&quot;&quot;</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">vibkit.features</span><span class="w"> </span><span class="kn">import</span> <span class="n">freq_features</span><span class="p">,</span> <span class="n">selector</span><span class="p">,</span> <span class="n">time_features</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">vibkit.features.freq_features</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">FreqFeatures</span><span class="p">,</span>
+    <span class="n">extract_freq_features</span><span class="p">,</span>
+    <span class="n">fc</span><span class="p">,</span>
+    <span class="n">frequency_center</span><span class="p">,</span>
+    <span class="n">frequency_variance</span><span class="p">,</span>
+    <span class="n">msf</span><span class="p">,</span>
+    <span class="n">rms_frequency</span><span class="p">,</span>
+    <span class="n">rmsf</span><span class="p">,</span>
+    <span class="n">rvf</span><span class="p">,</span>
+    <span class="n">vf</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">vibkit.features.selector</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">feature_correlation</span><span class="p">,</span>
+    <span class="n">plot_feature_importance</span><span class="p">,</span>
+    <span class="n">recursive_feature_elimination</span><span class="p">,</span>
+    <span class="n">select_k_best</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">vibkit.features.time_features</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">TimeFeatures</span><span class="p">,</span>
+    <span class="n">clearance_factor</span><span class="p">,</span>
+    <span class="n">crest_factor</span><span class="p">,</span>
+    <span class="n">extract_time_features</span><span class="p">,</span>
+    <span class="n">impulse_factor</span><span class="p">,</span>
+    <span class="n">kurtosis</span><span class="p">,</span>
+    <span class="n">margin_factor</span><span class="p">,</span>
+    <span class="n">mean</span><span class="p">,</span>
+    <span class="n">peak</span><span class="p">,</span>
+    <span class="n">peak_to_peak</span><span class="p">,</span>
+    <span class="n">rms</span><span class="p">,</span>
+    <span class="n">shape_factor</span><span class="p">,</span>
+    <span class="n">skewness</span><span class="p">,</span>
+    <span class="n">variance</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">&quot;time_features&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;freq_features&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;selector&quot;</span><span class="p">,</span>
+    <span class="c1"># Time-domain features</span>
+    <span class="s2">&quot;TimeFeatures&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;extract_time_features&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;mean&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;variance&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;rms&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;peak&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;peak_to_peak&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;kurtosis&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;skewness&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;crest_factor&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;impulse_factor&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;margin_factor&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;shape_factor&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;clearance_factor&quot;</span><span class="p">,</span>
+    <span class="c1"># Frequency-domain features</span>
+    <span class="s2">&quot;FreqFeatures&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;extract_freq_features&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;frequency_center&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;frequency_variance&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;rms_frequency&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;rvf&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;fc&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;msf&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;vf&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;rmsf&quot;</span><span class="p">,</span>
+    <span class="c1"># Selector</span>
+    <span class="s2">&quot;select_k_best&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;recursive_feature_elimination&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;feature_correlation&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;plot_feature_importance&quot;</span><span class="p">,</span>
+    <span class="c1"># Unified entry</span>
+    <span class="s2">&quot;extract_all_features&quot;</span><span class="p">,</span>
+<span class="p">]</span>
+
+
+<div class="viewcode-block" id="extract_all_features">
+<a class="viewcode-back" href="../../api/features.html#vibkit.features.extract_all_features">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">extract_all_features</span><span class="p">(</span><span class="n">signal</span><span class="p">,</span> <span class="n">fs</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Extract all 20 features (12 time-domain + 8 frequency-domain).</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        signal: 1D input signal.</span>
+<span class="sd">        fs: Sampling frequency (Hz).</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        A dict with 20 feature keys.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">tf</span> <span class="o">=</span> <span class="n">extract_time_features</span><span class="p">(</span><span class="n">signal</span><span class="p">)</span>
+    <span class="n">ff</span> <span class="o">=</span> <span class="n">extract_freq_features</span><span class="p">(</span><span class="n">signal</span><span class="p">,</span> <span class="n">fs</span><span class="p">)</span>
+    <span class="n">result</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="c1"># Time-domain features (12).</span>
+    <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="p">[</span>
+        <span class="s2">&quot;mean&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;variance&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;rms&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;peak&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;peak_to_peak&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;kurtosis&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;skewness&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;crest_factor&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;impulse_factor&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;margin_factor&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;shape_factor&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;clearance_factor&quot;</span><span class="p">,</span>
+    <span class="p">]:</span>
+        <span class="n">result</span><span class="p">[</span><span class="n">f</span><span class="p">]</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">tf</span><span class="p">,</span> <span class="n">f</span><span class="p">)</span>
+    <span class="c1"># Frequency-domain features (8).</span>
+    <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="p">[</span>
+        <span class="s2">&quot;frequency_center&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;frequency_variance&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;rms_frequency&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;rvf&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;fc&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;msf&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;vf&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;rmsf&quot;</span><span class="p">,</span>
+    <span class="p">]:</span>
+        <span class="n">result</span><span class="p">[</span><span class="n">f</span><span class="p">]</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">ff</span><span class="p">,</span> <span class="n">f</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">result</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

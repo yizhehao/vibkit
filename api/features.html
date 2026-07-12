@@ -1,0 +1,1892 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>vibkit.features &mdash; VibKit 0.5.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=1dd76d02"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="vibkit.models" href="models.html" />
+    <link rel="prev" title="vibkit.signal" href="signal.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            VibKit
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">入门</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../quickstart.html">快速开始</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced.html">高级用法</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API 参考</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">API 参考</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="data.html">vibkit.data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="signal.html">vibkit.signal</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">vibkit.features</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.features.TimeFeatures"><code class="docutils literal notranslate"><span class="pre">TimeFeatures</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#vibkit.features.TimeFeatures.mean"><code class="docutils literal notranslate"><span class="pre">TimeFeatures.mean</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vibkit.features.TimeFeatures.variance"><code class="docutils literal notranslate"><span class="pre">TimeFeatures.variance</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vibkit.features.TimeFeatures.rms"><code class="docutils literal notranslate"><span class="pre">TimeFeatures.rms</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vibkit.features.TimeFeatures.peak"><code class="docutils literal notranslate"><span class="pre">TimeFeatures.peak</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vibkit.features.TimeFeatures.peak_to_peak"><code class="docutils literal notranslate"><span class="pre">TimeFeatures.peak_to_peak</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vibkit.features.TimeFeatures.kurtosis"><code class="docutils literal notranslate"><span class="pre">TimeFeatures.kurtosis</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vibkit.features.TimeFeatures.skewness"><code class="docutils literal notranslate"><span class="pre">TimeFeatures.skewness</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vibkit.features.TimeFeatures.crest_factor"><code class="docutils literal notranslate"><span class="pre">TimeFeatures.crest_factor</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vibkit.features.TimeFeatures.impulse_factor"><code class="docutils literal notranslate"><span class="pre">TimeFeatures.impulse_factor</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vibkit.features.TimeFeatures.margin_factor"><code class="docutils literal notranslate"><span class="pre">TimeFeatures.margin_factor</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vibkit.features.TimeFeatures.shape_factor"><code class="docutils literal notranslate"><span class="pre">TimeFeatures.shape_factor</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vibkit.features.TimeFeatures.clearance_factor"><code class="docutils literal notranslate"><span class="pre">TimeFeatures.clearance_factor</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id0"><code class="docutils literal notranslate"><span class="pre">TimeFeatures.mean</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id1"><code class="docutils literal notranslate"><span class="pre">TimeFeatures.variance</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id2"><code class="docutils literal notranslate"><span class="pre">TimeFeatures.rms</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id3"><code class="docutils literal notranslate"><span class="pre">TimeFeatures.peak</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id4"><code class="docutils literal notranslate"><span class="pre">TimeFeatures.peak_to_peak</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id5"><code class="docutils literal notranslate"><span class="pre">TimeFeatures.kurtosis</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id6"><code class="docutils literal notranslate"><span class="pre">TimeFeatures.skewness</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id7"><code class="docutils literal notranslate"><span class="pre">TimeFeatures.crest_factor</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id8"><code class="docutils literal notranslate"><span class="pre">TimeFeatures.impulse_factor</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id9"><code class="docutils literal notranslate"><span class="pre">TimeFeatures.margin_factor</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id10"><code class="docutils literal notranslate"><span class="pre">TimeFeatures.shape_factor</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id11"><code class="docutils literal notranslate"><span class="pre">TimeFeatures.clearance_factor</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.features.extract_time_features"><code class="docutils literal notranslate"><span class="pre">extract_time_features()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.features.mean"><code class="docutils literal notranslate"><span class="pre">mean()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.features.variance"><code class="docutils literal notranslate"><span class="pre">variance()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.features.rms"><code class="docutils literal notranslate"><span class="pre">rms()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.features.peak"><code class="docutils literal notranslate"><span class="pre">peak()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.features.peak_to_peak"><code class="docutils literal notranslate"><span class="pre">peak_to_peak()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.features.kurtosis"><code class="docutils literal notranslate"><span class="pre">kurtosis()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.features.skewness"><code class="docutils literal notranslate"><span class="pre">skewness()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.features.crest_factor"><code class="docutils literal notranslate"><span class="pre">crest_factor()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.features.impulse_factor"><code class="docutils literal notranslate"><span class="pre">impulse_factor()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.features.margin_factor"><code class="docutils literal notranslate"><span class="pre">margin_factor()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.features.shape_factor"><code class="docutils literal notranslate"><span class="pre">shape_factor()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.features.clearance_factor"><code class="docutils literal notranslate"><span class="pre">clearance_factor()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.features.FreqFeatures"><code class="docutils literal notranslate"><span class="pre">FreqFeatures</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#vibkit.features.FreqFeatures.frequency_center"><code class="docutils literal notranslate"><span class="pre">FreqFeatures.frequency_center</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vibkit.features.FreqFeatures.frequency_variance"><code class="docutils literal notranslate"><span class="pre">FreqFeatures.frequency_variance</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vibkit.features.FreqFeatures.rms_frequency"><code class="docutils literal notranslate"><span class="pre">FreqFeatures.rms_frequency</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vibkit.features.FreqFeatures.rvf"><code class="docutils literal notranslate"><span class="pre">FreqFeatures.rvf</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vibkit.features.FreqFeatures.fc"><code class="docutils literal notranslate"><span class="pre">FreqFeatures.fc</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vibkit.features.FreqFeatures.msf"><code class="docutils literal notranslate"><span class="pre">FreqFeatures.msf</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vibkit.features.FreqFeatures.vf"><code class="docutils literal notranslate"><span class="pre">FreqFeatures.vf</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vibkit.features.FreqFeatures.rmsf"><code class="docutils literal notranslate"><span class="pre">FreqFeatures.rmsf</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id12"><code class="docutils literal notranslate"><span class="pre">FreqFeatures.frequency_center</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id13"><code class="docutils literal notranslate"><span class="pre">FreqFeatures.frequency_variance</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id14"><code class="docutils literal notranslate"><span class="pre">FreqFeatures.rms_frequency</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id15"><code class="docutils literal notranslate"><span class="pre">FreqFeatures.rvf</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id16"><code class="docutils literal notranslate"><span class="pre">FreqFeatures.fc</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id17"><code class="docutils literal notranslate"><span class="pre">FreqFeatures.msf</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id18"><code class="docutils literal notranslate"><span class="pre">FreqFeatures.vf</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id19"><code class="docutils literal notranslate"><span class="pre">FreqFeatures.rmsf</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.features.extract_freq_features"><code class="docutils literal notranslate"><span class="pre">extract_freq_features()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.features.frequency_center"><code class="docutils literal notranslate"><span class="pre">frequency_center()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.features.frequency_variance"><code class="docutils literal notranslate"><span class="pre">frequency_variance()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.features.rms_frequency"><code class="docutils literal notranslate"><span class="pre">rms_frequency()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.features.rvf"><code class="docutils literal notranslate"><span class="pre">rvf()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.features.fc"><code class="docutils literal notranslate"><span class="pre">fc()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.features.msf"><code class="docutils literal notranslate"><span class="pre">msf()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.features.vf"><code class="docutils literal notranslate"><span class="pre">vf()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.features.rmsf"><code class="docutils literal notranslate"><span class="pre">rmsf()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.features.select_k_best"><code class="docutils literal notranslate"><span class="pre">select_k_best()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.features.recursive_feature_elimination"><code class="docutils literal notranslate"><span class="pre">recursive_feature_elimination()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.features.feature_correlation"><code class="docutils literal notranslate"><span class="pre">feature_correlation()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.features.plot_feature_importance"><code class="docutils literal notranslate"><span class="pre">plot_feature_importance()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.features.extract_all_features"><code class="docutils literal notranslate"><span class="pre">extract_all_features()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.features.time_features.njit"><code class="docutils literal notranslate"><span class="pre">njit()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.features.time_features.TimeFeatures"><code class="docutils literal notranslate"><span class="pre">TimeFeatures</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#vibkit.features.time_features.TimeFeatures.mean"><code class="docutils literal notranslate"><span class="pre">TimeFeatures.mean</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vibkit.features.time_features.TimeFeatures.variance"><code class="docutils literal notranslate"><span class="pre">TimeFeatures.variance</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vibkit.features.time_features.TimeFeatures.rms"><code class="docutils literal notranslate"><span class="pre">TimeFeatures.rms</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vibkit.features.time_features.TimeFeatures.peak"><code class="docutils literal notranslate"><span class="pre">TimeFeatures.peak</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vibkit.features.time_features.TimeFeatures.peak_to_peak"><code class="docutils literal notranslate"><span class="pre">TimeFeatures.peak_to_peak</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vibkit.features.time_features.TimeFeatures.kurtosis"><code class="docutils literal notranslate"><span class="pre">TimeFeatures.kurtosis</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vibkit.features.time_features.TimeFeatures.skewness"><code class="docutils literal notranslate"><span class="pre">TimeFeatures.skewness</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vibkit.features.time_features.TimeFeatures.crest_factor"><code class="docutils literal notranslate"><span class="pre">TimeFeatures.crest_factor</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vibkit.features.time_features.TimeFeatures.impulse_factor"><code class="docutils literal notranslate"><span class="pre">TimeFeatures.impulse_factor</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vibkit.features.time_features.TimeFeatures.margin_factor"><code class="docutils literal notranslate"><span class="pre">TimeFeatures.margin_factor</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vibkit.features.time_features.TimeFeatures.shape_factor"><code class="docutils literal notranslate"><span class="pre">TimeFeatures.shape_factor</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vibkit.features.time_features.TimeFeatures.clearance_factor"><code class="docutils literal notranslate"><span class="pre">TimeFeatures.clearance_factor</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id20"><code class="docutils literal notranslate"><span class="pre">TimeFeatures.mean</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id21"><code class="docutils literal notranslate"><span class="pre">TimeFeatures.variance</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id22"><code class="docutils literal notranslate"><span class="pre">TimeFeatures.rms</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id23"><code class="docutils literal notranslate"><span class="pre">TimeFeatures.peak</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id24"><code class="docutils literal notranslate"><span class="pre">TimeFeatures.peak_to_peak</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id25"><code class="docutils literal notranslate"><span class="pre">TimeFeatures.kurtosis</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id26"><code class="docutils literal notranslate"><span class="pre">TimeFeatures.skewness</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id27"><code class="docutils literal notranslate"><span class="pre">TimeFeatures.crest_factor</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id28"><code class="docutils literal notranslate"><span class="pre">TimeFeatures.impulse_factor</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id29"><code class="docutils literal notranslate"><span class="pre">TimeFeatures.margin_factor</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id30"><code class="docutils literal notranslate"><span class="pre">TimeFeatures.shape_factor</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id31"><code class="docutils literal notranslate"><span class="pre">TimeFeatures.clearance_factor</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.features.time_features.mean"><code class="docutils literal notranslate"><span class="pre">mean()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.features.time_features.variance"><code class="docutils literal notranslate"><span class="pre">variance()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.features.time_features.rms"><code class="docutils literal notranslate"><span class="pre">rms()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.features.time_features.peak"><code class="docutils literal notranslate"><span class="pre">peak()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.features.time_features.peak_to_peak"><code class="docutils literal notranslate"><span class="pre">peak_to_peak()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.features.time_features.kurtosis"><code class="docutils literal notranslate"><span class="pre">kurtosis()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.features.time_features.skewness"><code class="docutils literal notranslate"><span class="pre">skewness()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.features.time_features.crest_factor"><code class="docutils literal notranslate"><span class="pre">crest_factor()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.features.time_features.impulse_factor"><code class="docutils literal notranslate"><span class="pre">impulse_factor()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.features.time_features.margin_factor"><code class="docutils literal notranslate"><span class="pre">margin_factor()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.features.time_features.shape_factor"><code class="docutils literal notranslate"><span class="pre">shape_factor()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.features.time_features.clearance_factor"><code class="docutils literal notranslate"><span class="pre">clearance_factor()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.features.time_features.extract_time_features"><code class="docutils literal notranslate"><span class="pre">extract_time_features()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.features.freq_features.FreqFeatures"><code class="docutils literal notranslate"><span class="pre">FreqFeatures</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#vibkit.features.freq_features.FreqFeatures.frequency_center"><code class="docutils literal notranslate"><span class="pre">FreqFeatures.frequency_center</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vibkit.features.freq_features.FreqFeatures.frequency_variance"><code class="docutils literal notranslate"><span class="pre">FreqFeatures.frequency_variance</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vibkit.features.freq_features.FreqFeatures.rms_frequency"><code class="docutils literal notranslate"><span class="pre">FreqFeatures.rms_frequency</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vibkit.features.freq_features.FreqFeatures.rvf"><code class="docutils literal notranslate"><span class="pre">FreqFeatures.rvf</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vibkit.features.freq_features.FreqFeatures.fc"><code class="docutils literal notranslate"><span class="pre">FreqFeatures.fc</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vibkit.features.freq_features.FreqFeatures.msf"><code class="docutils literal notranslate"><span class="pre">FreqFeatures.msf</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vibkit.features.freq_features.FreqFeatures.vf"><code class="docutils literal notranslate"><span class="pre">FreqFeatures.vf</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vibkit.features.freq_features.FreqFeatures.rmsf"><code class="docutils literal notranslate"><span class="pre">FreqFeatures.rmsf</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id32"><code class="docutils literal notranslate"><span class="pre">FreqFeatures.frequency_center</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id33"><code class="docutils literal notranslate"><span class="pre">FreqFeatures.frequency_variance</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id34"><code class="docutils literal notranslate"><span class="pre">FreqFeatures.rms_frequency</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id35"><code class="docutils literal notranslate"><span class="pre">FreqFeatures.rvf</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id36"><code class="docutils literal notranslate"><span class="pre">FreqFeatures.fc</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id37"><code class="docutils literal notranslate"><span class="pre">FreqFeatures.msf</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id38"><code class="docutils literal notranslate"><span class="pre">FreqFeatures.vf</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id39"><code class="docutils literal notranslate"><span class="pre">FreqFeatures.rmsf</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.features.freq_features.frequency_center"><code class="docutils literal notranslate"><span class="pre">frequency_center()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.features.freq_features.frequency_variance"><code class="docutils literal notranslate"><span class="pre">frequency_variance()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.features.freq_features.rms_frequency"><code class="docutils literal notranslate"><span class="pre">rms_frequency()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.features.freq_features.rvf"><code class="docutils literal notranslate"><span class="pre">rvf()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.features.freq_features.fc"><code class="docutils literal notranslate"><span class="pre">fc()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.features.freq_features.msf"><code class="docutils literal notranslate"><span class="pre">msf()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.features.freq_features.vf"><code class="docutils literal notranslate"><span class="pre">vf()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.features.freq_features.rmsf"><code class="docutils literal notranslate"><span class="pre">rmsf()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.features.freq_features.extract_freq_features"><code class="docutils literal notranslate"><span class="pre">extract_freq_features()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.features.selector.select_k_best"><code class="docutils literal notranslate"><span class="pre">select_k_best()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.features.selector.recursive_feature_elimination"><code class="docutils literal notranslate"><span class="pre">recursive_feature_elimination()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.features.selector.feature_correlation"><code class="docutils literal notranslate"><span class="pre">feature_correlation()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.features.selector.plot_feature_importance"><code class="docutils literal notranslate"><span class="pre">plot_feature_importance()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="models.html">vibkit.models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="interpret.html">vibkit.interpret</a></li>
+<li class="toctree-l2"><a class="reference internal" href="experiments.html">vibkit.experiments</a></li>
+<li class="toctree-l2"><a class="reference internal" href="web.html">vibkit.web</a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils.html">vibkit.utils</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">项目</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference external" href="https://github.com/yizhehao/vibkit#readme">../README</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://github.com/yizhehao/vibkit/blob/main/CONTRIBUTING.md">../CONTRIBUTING</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://github.com/yizhehao/vibkit/blob/main/CHANGELOG.md">../CHANGELOG</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">VibKit</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">API 参考</a></li>
+      <li class="breadcrumb-item active">vibkit.features</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/api/features.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="vibkit-features">
+<h1>vibkit.features<a class="headerlink" href="#vibkit-features" title="Link to this heading"></a></h1>
+<p>特征工程子包，提供 12 个时域特征、8 个频域特征及特征选择工具。</p>
+<p id="module-vibkit.features">VibKit feature engineering subpackage.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="vibkit.features.TimeFeatures">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">vibkit.features.</span></span><span class="sig-name descname"><span class="pre">TimeFeatures</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mean</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">variance</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rms</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">peak</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">peak_to_peak</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kurtosis</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">skewness</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">crest_factor</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">impulse_factor</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">margin_factor</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shape_factor</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">clearance_factor</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/features/time_features.html#TimeFeatures"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.features.TimeFeatures" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/functions.html#object" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>12 time-domain statistical features.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>mean</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><em>float</em></a>)</p></li>
+<li><p><strong>variance</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><em>float</em></a>)</p></li>
+<li><p><strong>rms</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><em>float</em></a>)</p></li>
+<li><p><strong>peak</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><em>float</em></a>)</p></li>
+<li><p><strong>peak_to_peak</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><em>float</em></a>)</p></li>
+<li><p><strong>kurtosis</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><em>float</em></a>)</p></li>
+<li><p><strong>skewness</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><em>float</em></a>)</p></li>
+<li><p><strong>crest_factor</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><em>float</em></a>)</p></li>
+<li><p><strong>impulse_factor</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><em>float</em></a>)</p></li>
+<li><p><strong>margin_factor</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><em>float</em></a>)</p></li>
+<li><p><strong>shape_factor</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><em>float</em></a>)</p></li>
+<li><p><strong>clearance_factor</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><em>float</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="vibkit.features.TimeFeatures.mean">
+<span class="sig-name descname"><span class="pre">mean</span></span><a class="headerlink" href="#vibkit.features.TimeFeatures.mean" title="Link to this definition"></a></dt>
+<dd><p>Arithmetic mean.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="vibkit.features.TimeFeatures.variance">
+<span class="sig-name descname"><span class="pre">variance</span></span><a class="headerlink" href="#vibkit.features.TimeFeatures.variance" title="Link to this definition"></a></dt>
+<dd><p>Variance.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="vibkit.features.TimeFeatures.rms">
+<span class="sig-name descname"><span class="pre">rms</span></span><a class="headerlink" href="#vibkit.features.TimeFeatures.rms" title="Link to this definition"></a></dt>
+<dd><p>Root mean square.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="vibkit.features.TimeFeatures.peak">
+<span class="sig-name descname"><span class="pre">peak</span></span><a class="headerlink" href="#vibkit.features.TimeFeatures.peak" title="Link to this definition"></a></dt>
+<dd><p>Peak (max absolute) value.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="vibkit.features.TimeFeatures.peak_to_peak">
+<span class="sig-name descname"><span class="pre">peak_to_peak</span></span><a class="headerlink" href="#vibkit.features.TimeFeatures.peak_to_peak" title="Link to this definition"></a></dt>
+<dd><p>Peak-to-peak value.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="vibkit.features.TimeFeatures.kurtosis">
+<span class="sig-name descname"><span class="pre">kurtosis</span></span><a class="headerlink" href="#vibkit.features.TimeFeatures.kurtosis" title="Link to this definition"></a></dt>
+<dd><p>Kurtosis (excess).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="vibkit.features.TimeFeatures.skewness">
+<span class="sig-name descname"><span class="pre">skewness</span></span><a class="headerlink" href="#vibkit.features.TimeFeatures.skewness" title="Link to this definition"></a></dt>
+<dd><p>Skewness.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="vibkit.features.TimeFeatures.crest_factor">
+<span class="sig-name descname"><span class="pre">crest_factor</span></span><a class="headerlink" href="#vibkit.features.TimeFeatures.crest_factor" title="Link to this definition"></a></dt>
+<dd><p>Crest factor = peak / rms.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="vibkit.features.TimeFeatures.impulse_factor">
+<span class="sig-name descname"><span class="pre">impulse_factor</span></span><a class="headerlink" href="#vibkit.features.TimeFeatures.impulse_factor" title="Link to this definition"></a></dt>
+<dd><p>Impulse factor = peak / mean(<a href="#id40"><span class="problematic" id="id41">|x|</span></a>).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="vibkit.features.TimeFeatures.margin_factor">
+<span class="sig-name descname"><span class="pre">margin_factor</span></span><a class="headerlink" href="#vibkit.features.TimeFeatures.margin_factor" title="Link to this definition"></a></dt>
+<dd><p>Margin factor = peak / (mean(sqrt(<a href="#id42"><span class="problematic" id="id43">|x|</span></a>)))^2.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="vibkit.features.TimeFeatures.shape_factor">
+<span class="sig-name descname"><span class="pre">shape_factor</span></span><a class="headerlink" href="#vibkit.features.TimeFeatures.shape_factor" title="Link to this definition"></a></dt>
+<dd><p>Shape factor = rms / mean(<a href="#id44"><span class="problematic" id="id45">|x|</span></a>).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="vibkit.features.TimeFeatures.clearance_factor">
+<span class="sig-name descname"><span class="pre">clearance_factor</span></span><a class="headerlink" href="#vibkit.features.TimeFeatures.clearance_factor" title="Link to this definition"></a></dt>
+<dd><p>Clearance factor = peak / (mean(sqrt(<a href="#id46"><span class="problematic" id="id47">|x|</span></a>)))^2.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id0">
+<span class="sig-name descname"><span class="pre">mean</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><span class="pre">float</span></a></span><a class="headerlink" href="#id0" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id1">
+<span class="sig-name descname"><span class="pre">variance</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><span class="pre">float</span></a></span><a class="headerlink" href="#id1" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id2">
+<span class="sig-name descname"><span class="pre">rms</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><span class="pre">float</span></a></span><a class="headerlink" href="#id2" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id3">
+<span class="sig-name descname"><span class="pre">peak</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><span class="pre">float</span></a></span><a class="headerlink" href="#id3" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id4">
+<span class="sig-name descname"><span class="pre">peak_to_peak</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><span class="pre">float</span></a></span><a class="headerlink" href="#id4" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id5">
+<span class="sig-name descname"><span class="pre">kurtosis</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><span class="pre">float</span></a></span><a class="headerlink" href="#id5" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id6">
+<span class="sig-name descname"><span class="pre">skewness</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><span class="pre">float</span></a></span><a class="headerlink" href="#id6" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id7">
+<span class="sig-name descname"><span class="pre">crest_factor</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><span class="pre">float</span></a></span><a class="headerlink" href="#id7" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id8">
+<span class="sig-name descname"><span class="pre">impulse_factor</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><span class="pre">float</span></a></span><a class="headerlink" href="#id8" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id9">
+<span class="sig-name descname"><span class="pre">margin_factor</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><span class="pre">float</span></a></span><a class="headerlink" href="#id9" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id10">
+<span class="sig-name descname"><span class="pre">shape_factor</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><span class="pre">float</span></a></span><a class="headerlink" href="#id10" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id11">
+<span class="sig-name descname"><span class="pre">clearance_factor</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><span class="pre">float</span></a></span><a class="headerlink" href="#id11" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.features.extract_time_features">
+<span class="sig-prename descclassname"><span class="pre">vibkit.features.</span></span><span class="sig-name descname"><span class="pre">extract_time_features</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/features/time_features.html#extract_time_features"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.features.extract_time_features" title="Link to this definition"></a></dt>
+<dd><p>Extract all 12 time-domain features from a signal.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>signal</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>) – 1D input signal.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A TimeFeatures dataclass instance with all 12 fields.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#vibkit.features.time_features.TimeFeatures" title="vibkit.features.time_features.TimeFeatures"><em>TimeFeatures</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.features.mean">
+<span class="sig-prename descclassname"><span class="pre">vibkit.features.</span></span><span class="sig-name descname"><span class="pre">mean</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/features/time_features.html#mean"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.features.mean" title="Link to this definition"></a></dt>
+<dd><p>Compute the arithmetic mean of the signal.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>signal</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.features.variance">
+<span class="sig-prename descclassname"><span class="pre">vibkit.features.</span></span><span class="sig-name descname"><span class="pre">variance</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/features/time_features.html#variance"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.features.variance" title="Link to this definition"></a></dt>
+<dd><p>Compute the variance of the signal.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>signal</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.features.rms">
+<span class="sig-prename descclassname"><span class="pre">vibkit.features.</span></span><span class="sig-name descname"><span class="pre">rms</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/features/time_features.html#rms"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.features.rms" title="Link to this definition"></a></dt>
+<dd><p>Compute the root mean square of the signal.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>signal</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.features.peak">
+<span class="sig-prename descclassname"><span class="pre">vibkit.features.</span></span><span class="sig-name descname"><span class="pre">peak</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/features/time_features.html#peak"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.features.peak" title="Link to this definition"></a></dt>
+<dd><p>Compute the peak (max absolute) value of the signal.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>signal</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.features.peak_to_peak">
+<span class="sig-prename descclassname"><span class="pre">vibkit.features.</span></span><span class="sig-name descname"><span class="pre">peak_to_peak</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/features/time_features.html#peak_to_peak"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.features.peak_to_peak" title="Link to this definition"></a></dt>
+<dd><p>Compute the peak-to-peak value of the signal.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>signal</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.features.kurtosis">
+<span class="sig-prename descclassname"><span class="pre">vibkit.features.</span></span><span class="sig-name descname"><span class="pre">kurtosis</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/features/time_features.html#kurtosis"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.features.kurtosis" title="Link to this definition"></a></dt>
+<dd><p>Compute the excess kurtosis of the signal.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>signal</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.features.skewness">
+<span class="sig-prename descclassname"><span class="pre">vibkit.features.</span></span><span class="sig-name descname"><span class="pre">skewness</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/features/time_features.html#skewness"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.features.skewness" title="Link to this definition"></a></dt>
+<dd><p>Compute the skewness of the signal.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>signal</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.features.crest_factor">
+<span class="sig-prename descclassname"><span class="pre">vibkit.features.</span></span><span class="sig-name descname"><span class="pre">crest_factor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/features/time_features.html#crest_factor"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.features.crest_factor" title="Link to this definition"></a></dt>
+<dd><p>Compute the crest factor = peak / rms.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>signal</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.features.impulse_factor">
+<span class="sig-prename descclassname"><span class="pre">vibkit.features.</span></span><span class="sig-name descname"><span class="pre">impulse_factor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/features/time_features.html#impulse_factor"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.features.impulse_factor" title="Link to this definition"></a></dt>
+<dd><p>Compute the impulse factor = peak / mean(<a href="#id48"><span class="problematic" id="id49">|x|</span></a>).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>signal</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.features.margin_factor">
+<span class="sig-prename descclassname"><span class="pre">vibkit.features.</span></span><span class="sig-name descname"><span class="pre">margin_factor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/features/time_features.html#margin_factor"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.features.margin_factor" title="Link to this definition"></a></dt>
+<dd><p>Compute the margin factor = peak / (mean(sqrt(<a href="#id50"><span class="problematic" id="id51">|x|</span></a>)))^2.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>signal</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.features.shape_factor">
+<span class="sig-prename descclassname"><span class="pre">vibkit.features.</span></span><span class="sig-name descname"><span class="pre">shape_factor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/features/time_features.html#shape_factor"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.features.shape_factor" title="Link to this definition"></a></dt>
+<dd><p>Compute the shape factor = rms / mean(<a href="#id52"><span class="problematic" id="id53">|x|</span></a>).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>signal</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.features.clearance_factor">
+<span class="sig-prename descclassname"><span class="pre">vibkit.features.</span></span><span class="sig-name descname"><span class="pre">clearance_factor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/features/time_features.html#clearance_factor"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.features.clearance_factor" title="Link to this definition"></a></dt>
+<dd><p>Compute the clearance factor = peak / (mean(sqrt(<a href="#id54"><span class="problematic" id="id55">|x|</span></a>)))^2.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>signal</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="vibkit.features.FreqFeatures">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">vibkit.features.</span></span><span class="sig-name descname"><span class="pre">FreqFeatures</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">frequency_center</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frequency_variance</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rms_frequency</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rvf</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fc</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">msf</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vf</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rmsf</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/features/freq_features.html#FreqFeatures"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.features.FreqFeatures" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/functions.html#object" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>8 frequency-domain features.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>frequency_center</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><em>float</em></a>)</p></li>
+<li><p><strong>frequency_variance</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><em>float</em></a>)</p></li>
+<li><p><strong>rms_frequency</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><em>float</em></a>)</p></li>
+<li><p><strong>rvf</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><em>float</em></a>)</p></li>
+<li><p><strong>fc</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><em>float</em></a>)</p></li>
+<li><p><strong>msf</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><em>float</em></a>)</p></li>
+<li><p><strong>vf</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><em>float</em></a>)</p></li>
+<li><p><strong>rmsf</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><em>float</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="vibkit.features.FreqFeatures.frequency_center">
+<span class="sig-name descname"><span class="pre">frequency_center</span></span><a class="headerlink" href="#vibkit.features.FreqFeatures.frequency_center" title="Link to this definition"></a></dt>
+<dd><p>FC = sum(f*P)/sum(P).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="vibkit.features.FreqFeatures.frequency_variance">
+<span class="sig-name descname"><span class="pre">frequency_variance</span></span><a class="headerlink" href="#vibkit.features.FreqFeatures.frequency_variance" title="Link to this definition"></a></dt>
+<dd><p>VF = MSF - FC^2.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="vibkit.features.FreqFeatures.rms_frequency">
+<span class="sig-name descname"><span class="pre">rms_frequency</span></span><a class="headerlink" href="#vibkit.features.FreqFeatures.rms_frequency" title="Link to this definition"></a></dt>
+<dd><p>RMSF = sqrt(MSF).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="vibkit.features.FreqFeatures.rvf">
+<span class="sig-name descname"><span class="pre">rvf</span></span><a class="headerlink" href="#vibkit.features.FreqFeatures.rvf" title="Link to this definition"></a></dt>
+<dd><p>Root Variance Frequency = sqrt(VF).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="vibkit.features.FreqFeatures.fc">
+<span class="sig-name descname"><span class="pre">fc</span></span><a class="headerlink" href="#vibkit.features.FreqFeatures.fc" title="Link to this definition"></a></dt>
+<dd><p>Alias of frequency_center.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="vibkit.features.FreqFeatures.msf">
+<span class="sig-name descname"><span class="pre">msf</span></span><a class="headerlink" href="#vibkit.features.FreqFeatures.msf" title="Link to this definition"></a></dt>
+<dd><p>Mean Square Frequency = sum(f^2*P)/sum(P).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="vibkit.features.FreqFeatures.vf">
+<span class="sig-name descname"><span class="pre">vf</span></span><a class="headerlink" href="#vibkit.features.FreqFeatures.vf" title="Link to this definition"></a></dt>
+<dd><p>Alias of frequency_variance.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="vibkit.features.FreqFeatures.rmsf">
+<span class="sig-name descname"><span class="pre">rmsf</span></span><a class="headerlink" href="#vibkit.features.FreqFeatures.rmsf" title="Link to this definition"></a></dt>
+<dd><p>Alias of rms_frequency.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id12">
+<span class="sig-name descname"><span class="pre">frequency_center</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><span class="pre">float</span></a></span><a class="headerlink" href="#id12" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id13">
+<span class="sig-name descname"><span class="pre">frequency_variance</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><span class="pre">float</span></a></span><a class="headerlink" href="#id13" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id14">
+<span class="sig-name descname"><span class="pre">rms_frequency</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><span class="pre">float</span></a></span><a class="headerlink" href="#id14" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id15">
+<span class="sig-name descname"><span class="pre">rvf</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><span class="pre">float</span></a></span><a class="headerlink" href="#id15" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id16">
+<span class="sig-name descname"><span class="pre">fc</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><span class="pre">float</span></a></span><a class="headerlink" href="#id16" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id17">
+<span class="sig-name descname"><span class="pre">msf</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><span class="pre">float</span></a></span><a class="headerlink" href="#id17" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id18">
+<span class="sig-name descname"><span class="pre">vf</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><span class="pre">float</span></a></span><a class="headerlink" href="#id18" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id19">
+<span class="sig-name descname"><span class="pre">rmsf</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><span class="pre">float</span></a></span><a class="headerlink" href="#id19" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.features.extract_freq_features">
+<span class="sig-prename descclassname"><span class="pre">vibkit.features.</span></span><span class="sig-name descname"><span class="pre">extract_freq_features</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/features/freq_features.html#extract_freq_features"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.features.extract_freq_features" title="Link to this definition"></a></dt>
+<dd><p>Extract all 8 frequency-domain features from a signal.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>signal</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>) – 1D input signal.</p></li>
+<li><p><strong>fs</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><em>float</em></a>) – Sampling frequency (Hz).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A FreqFeatures dataclass instance with all 8 fields.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#vibkit.features.freq_features.FreqFeatures" title="vibkit.features.freq_features.FreqFeatures"><em>FreqFeatures</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.features.frequency_center">
+<span class="sig-prename descclassname"><span class="pre">vibkit.features.</span></span><span class="sig-name descname"><span class="pre">frequency_center</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/features/freq_features.html#frequency_center"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.features.frequency_center" title="Link to this definition"></a></dt>
+<dd><p>Compute Frequency Center (FC) = sum(f*P)/sum(P).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>signal</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
+<li><p><strong>fs</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><em>float</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.features.frequency_variance">
+<span class="sig-prename descclassname"><span class="pre">vibkit.features.</span></span><span class="sig-name descname"><span class="pre">frequency_variance</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/features/freq_features.html#frequency_variance"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.features.frequency_variance" title="Link to this definition"></a></dt>
+<dd><p>Compute Variance Frequency (VF) = MSF - FC^2.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>signal</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
+<li><p><strong>fs</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><em>float</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.features.rms_frequency">
+<span class="sig-prename descclassname"><span class="pre">vibkit.features.</span></span><span class="sig-name descname"><span class="pre">rms_frequency</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/features/freq_features.html#rms_frequency"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.features.rms_frequency" title="Link to this definition"></a></dt>
+<dd><p>Compute RMS Frequency (RMSF) = sqrt(MSF).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>signal</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
+<li><p><strong>fs</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><em>float</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.features.rvf">
+<span class="sig-prename descclassname"><span class="pre">vibkit.features.</span></span><span class="sig-name descname"><span class="pre">rvf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/features/freq_features.html#rvf"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.features.rvf" title="Link to this definition"></a></dt>
+<dd><p>Compute Root Variance Frequency (RVF) = sqrt(VF).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>signal</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
+<li><p><strong>fs</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><em>float</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.features.fc">
+<span class="sig-prename descclassname"><span class="pre">vibkit.features.</span></span><span class="sig-name descname"><span class="pre">fc</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/features/freq_features.html#fc"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.features.fc" title="Link to this definition"></a></dt>
+<dd><p>Alias for frequency_center.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>signal</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
+<li><p><strong>fs</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><em>float</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.features.msf">
+<span class="sig-prename descclassname"><span class="pre">vibkit.features.</span></span><span class="sig-name descname"><span class="pre">msf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/features/freq_features.html#msf"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.features.msf" title="Link to this definition"></a></dt>
+<dd><p>Compute Mean Square Frequency (MSF) = sum(f^2*P)/sum(P).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>signal</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
+<li><p><strong>fs</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><em>float</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.features.vf">
+<span class="sig-prename descclassname"><span class="pre">vibkit.features.</span></span><span class="sig-name descname"><span class="pre">vf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/features/freq_features.html#vf"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.features.vf" title="Link to this definition"></a></dt>
+<dd><p>Alias for frequency_variance.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>signal</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
+<li><p><strong>fs</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><em>float</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.features.rmsf">
+<span class="sig-prename descclassname"><span class="pre">vibkit.features.</span></span><span class="sig-name descname"><span class="pre">rmsf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/features/freq_features.html#rmsf"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.features.rmsf" title="Link to this definition"></a></dt>
+<dd><p>Alias for rms_frequency.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>signal</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
+<li><p><strong>fs</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><em>float</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.features.select_k_best">
+<span class="sig-prename descclassname"><span class="pre">vibkit.features.</span></span><span class="sig-name descname"><span class="pre">select_k_best</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">features</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">labels</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">k</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/features/selector.html#select_k_best"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.features.select_k_best" title="Link to this definition"></a></dt>
+<dd><p>Select the k best features using mutual information.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>features</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>) – Feature matrix of shape (n_samples, n_features).</p></li>
+<li><p><strong>labels</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>) – Target labels of shape (n_samples,).</p></li>
+<li><p><strong>k</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><em>int</em></a>) – Number of features to select.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A tuple (selected_features, selected_indices) where
+selected_features has shape (n_samples, k) and
+selected_indices has shape (k,).</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#tuple" title="(in Python v3.14)">tuple</a>[<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>, <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.features.recursive_feature_elimination">
+<span class="sig-prename descclassname"><span class="pre">vibkit.features.</span></span><span class="sig-name descname"><span class="pre">recursive_feature_elimination</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">features</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">labels</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_features</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cv</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/features/selector.html#recursive_feature_elimination"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.features.recursive_feature_elimination" title="Link to this definition"></a></dt>
+<dd><p>Recursive feature elimination with cross-validation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>features</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>) – Feature matrix (n_samples, n_features).</p></li>
+<li><p><strong>labels</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>) – Target labels.</p></li>
+<li><p><strong>n_features</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><em>int</em></a>) – Target number of features (passed via min_features_to_select).</p></li>
+<li><p><strong>cv</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><em>int</em></a>) – Number of cross-validation folds.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A tuple (selected_features, selected_indices).</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#tuple" title="(in Python v3.14)">tuple</a>[<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>, <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.features.feature_correlation">
+<span class="sig-prename descclassname"><span class="pre">vibkit.features.</span></span><span class="sig-name descname"><span class="pre">feature_correlation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">features</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/features/selector.html#feature_correlation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.features.feature_correlation" title="Link to this definition"></a></dt>
+<dd><p>Compute the Pearson correlation matrix of features.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>features</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>) – Feature matrix of shape (n_samples, n_features).</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Correlation matrix of shape (n_features, n_features).</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.features.plot_feature_importance">
+<span class="sig-prename descclassname"><span class="pre">vibkit.features.</span></span><span class="sig-name descname"><span class="pre">plot_feature_importance</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">features</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">labels</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">feature_names</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/features/selector.html#plot_feature_importance"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.features.plot_feature_importance" title="Link to this definition"></a></dt>
+<dd><p>Plot feature importance via random forest and optionally save to file.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>features</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>) – Feature matrix (n_samples, n_features).</p></li>
+<li><p><strong>labels</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>) – Target labels.</p></li>
+<li><p><strong>output_path</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.14)"><em>Path</em></a><em> | </em><em>None</em>) – Optional path to save the PNG figure.</p></li>
+<li><p><strong>feature_names</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.14)"><em>list</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a><em>] </em><em>| </em><em>None</em>) – Optional list of feature names for the x-axis.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Array of feature importances of shape (n_features,).</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.features.extract_all_features">
+<span class="sig-prename descclassname"><span class="pre">vibkit.features.</span></span><span class="sig-name descname"><span class="pre">extract_all_features</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/features.html#extract_all_features"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.features.extract_all_features" title="Link to this definition"></a></dt>
+<dd><p>Extract all 20 features (12 time-domain + 8 frequency-domain).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>signal</strong> – 1D input signal.</p></li>
+<li><p><strong>fs</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><em>float</em></a>) – Sampling frequency (Hz).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A dict with 20 feature keys.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.14)">dict</a>[<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)">str</a>, <a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p id="module-vibkit.features.time_features">Time-domain feature extraction.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.features.time_features.njit">
+<span class="sig-prename descclassname"><span class="pre">vibkit.features.time_features.</span></span><span class="sig-name descname"><span class="pre">njit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/features/time_features.html#njit"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.features.time_features.njit" title="Link to this definition"></a></dt>
+<dd><p>Passthrough decorator when numba is unavailable.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="vibkit.features.time_features.TimeFeatures">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">vibkit.features.time_features.</span></span><span class="sig-name descname"><span class="pre">TimeFeatures</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mean</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">variance</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rms</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">peak</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">peak_to_peak</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kurtosis</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">skewness</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">crest_factor</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">impulse_factor</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">margin_factor</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shape_factor</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">clearance_factor</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/features/time_features.html#TimeFeatures"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.features.time_features.TimeFeatures" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/functions.html#object" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>12 time-domain statistical features.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>mean</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><em>float</em></a>)</p></li>
+<li><p><strong>variance</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><em>float</em></a>)</p></li>
+<li><p><strong>rms</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><em>float</em></a>)</p></li>
+<li><p><strong>peak</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><em>float</em></a>)</p></li>
+<li><p><strong>peak_to_peak</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><em>float</em></a>)</p></li>
+<li><p><strong>kurtosis</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><em>float</em></a>)</p></li>
+<li><p><strong>skewness</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><em>float</em></a>)</p></li>
+<li><p><strong>crest_factor</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><em>float</em></a>)</p></li>
+<li><p><strong>impulse_factor</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><em>float</em></a>)</p></li>
+<li><p><strong>margin_factor</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><em>float</em></a>)</p></li>
+<li><p><strong>shape_factor</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><em>float</em></a>)</p></li>
+<li><p><strong>clearance_factor</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><em>float</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="vibkit.features.time_features.TimeFeatures.mean">
+<span class="sig-name descname"><span class="pre">mean</span></span><a class="headerlink" href="#vibkit.features.time_features.TimeFeatures.mean" title="Link to this definition"></a></dt>
+<dd><p>Arithmetic mean.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="vibkit.features.time_features.TimeFeatures.variance">
+<span class="sig-name descname"><span class="pre">variance</span></span><a class="headerlink" href="#vibkit.features.time_features.TimeFeatures.variance" title="Link to this definition"></a></dt>
+<dd><p>Variance.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="vibkit.features.time_features.TimeFeatures.rms">
+<span class="sig-name descname"><span class="pre">rms</span></span><a class="headerlink" href="#vibkit.features.time_features.TimeFeatures.rms" title="Link to this definition"></a></dt>
+<dd><p>Root mean square.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="vibkit.features.time_features.TimeFeatures.peak">
+<span class="sig-name descname"><span class="pre">peak</span></span><a class="headerlink" href="#vibkit.features.time_features.TimeFeatures.peak" title="Link to this definition"></a></dt>
+<dd><p>Peak (max absolute) value.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="vibkit.features.time_features.TimeFeatures.peak_to_peak">
+<span class="sig-name descname"><span class="pre">peak_to_peak</span></span><a class="headerlink" href="#vibkit.features.time_features.TimeFeatures.peak_to_peak" title="Link to this definition"></a></dt>
+<dd><p>Peak-to-peak value.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="vibkit.features.time_features.TimeFeatures.kurtosis">
+<span class="sig-name descname"><span class="pre">kurtosis</span></span><a class="headerlink" href="#vibkit.features.time_features.TimeFeatures.kurtosis" title="Link to this definition"></a></dt>
+<dd><p>Kurtosis (excess).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="vibkit.features.time_features.TimeFeatures.skewness">
+<span class="sig-name descname"><span class="pre">skewness</span></span><a class="headerlink" href="#vibkit.features.time_features.TimeFeatures.skewness" title="Link to this definition"></a></dt>
+<dd><p>Skewness.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="vibkit.features.time_features.TimeFeatures.crest_factor">
+<span class="sig-name descname"><span class="pre">crest_factor</span></span><a class="headerlink" href="#vibkit.features.time_features.TimeFeatures.crest_factor" title="Link to this definition"></a></dt>
+<dd><p>Crest factor = peak / rms.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="vibkit.features.time_features.TimeFeatures.impulse_factor">
+<span class="sig-name descname"><span class="pre">impulse_factor</span></span><a class="headerlink" href="#vibkit.features.time_features.TimeFeatures.impulse_factor" title="Link to this definition"></a></dt>
+<dd><p>Impulse factor = peak / mean(<a href="#id56"><span class="problematic" id="id57">|x|</span></a>).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="vibkit.features.time_features.TimeFeatures.margin_factor">
+<span class="sig-name descname"><span class="pre">margin_factor</span></span><a class="headerlink" href="#vibkit.features.time_features.TimeFeatures.margin_factor" title="Link to this definition"></a></dt>
+<dd><p>Margin factor = peak / (mean(sqrt(<a href="#id58"><span class="problematic" id="id59">|x|</span></a>)))^2.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="vibkit.features.time_features.TimeFeatures.shape_factor">
+<span class="sig-name descname"><span class="pre">shape_factor</span></span><a class="headerlink" href="#vibkit.features.time_features.TimeFeatures.shape_factor" title="Link to this definition"></a></dt>
+<dd><p>Shape factor = rms / mean(<a href="#id60"><span class="problematic" id="id61">|x|</span></a>).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="vibkit.features.time_features.TimeFeatures.clearance_factor">
+<span class="sig-name descname"><span class="pre">clearance_factor</span></span><a class="headerlink" href="#vibkit.features.time_features.TimeFeatures.clearance_factor" title="Link to this definition"></a></dt>
+<dd><p>Clearance factor = peak / (mean(sqrt(<a href="#id62"><span class="problematic" id="id63">|x|</span></a>)))^2.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id20">
+<span class="sig-name descname"><span class="pre">mean</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><span class="pre">float</span></a></span><a class="headerlink" href="#id20" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id21">
+<span class="sig-name descname"><span class="pre">variance</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><span class="pre">float</span></a></span><a class="headerlink" href="#id21" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id22">
+<span class="sig-name descname"><span class="pre">rms</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><span class="pre">float</span></a></span><a class="headerlink" href="#id22" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id23">
+<span class="sig-name descname"><span class="pre">peak</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><span class="pre">float</span></a></span><a class="headerlink" href="#id23" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id24">
+<span class="sig-name descname"><span class="pre">peak_to_peak</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><span class="pre">float</span></a></span><a class="headerlink" href="#id24" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id25">
+<span class="sig-name descname"><span class="pre">kurtosis</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><span class="pre">float</span></a></span><a class="headerlink" href="#id25" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id26">
+<span class="sig-name descname"><span class="pre">skewness</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><span class="pre">float</span></a></span><a class="headerlink" href="#id26" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id27">
+<span class="sig-name descname"><span class="pre">crest_factor</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><span class="pre">float</span></a></span><a class="headerlink" href="#id27" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id28">
+<span class="sig-name descname"><span class="pre">impulse_factor</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><span class="pre">float</span></a></span><a class="headerlink" href="#id28" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id29">
+<span class="sig-name descname"><span class="pre">margin_factor</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><span class="pre">float</span></a></span><a class="headerlink" href="#id29" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id30">
+<span class="sig-name descname"><span class="pre">shape_factor</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><span class="pre">float</span></a></span><a class="headerlink" href="#id30" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id31">
+<span class="sig-name descname"><span class="pre">clearance_factor</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><span class="pre">float</span></a></span><a class="headerlink" href="#id31" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.features.time_features.mean">
+<span class="sig-prename descclassname"><span class="pre">vibkit.features.time_features.</span></span><span class="sig-name descname"><span class="pre">mean</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/features/time_features.html#mean"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.features.time_features.mean" title="Link to this definition"></a></dt>
+<dd><p>Compute the arithmetic mean of the signal.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>signal</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.features.time_features.variance">
+<span class="sig-prename descclassname"><span class="pre">vibkit.features.time_features.</span></span><span class="sig-name descname"><span class="pre">variance</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/features/time_features.html#variance"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.features.time_features.variance" title="Link to this definition"></a></dt>
+<dd><p>Compute the variance of the signal.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>signal</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.features.time_features.rms">
+<span class="sig-prename descclassname"><span class="pre">vibkit.features.time_features.</span></span><span class="sig-name descname"><span class="pre">rms</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/features/time_features.html#rms"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.features.time_features.rms" title="Link to this definition"></a></dt>
+<dd><p>Compute the root mean square of the signal.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>signal</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.features.time_features.peak">
+<span class="sig-prename descclassname"><span class="pre">vibkit.features.time_features.</span></span><span class="sig-name descname"><span class="pre">peak</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/features/time_features.html#peak"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.features.time_features.peak" title="Link to this definition"></a></dt>
+<dd><p>Compute the peak (max absolute) value of the signal.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>signal</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.features.time_features.peak_to_peak">
+<span class="sig-prename descclassname"><span class="pre">vibkit.features.time_features.</span></span><span class="sig-name descname"><span class="pre">peak_to_peak</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/features/time_features.html#peak_to_peak"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.features.time_features.peak_to_peak" title="Link to this definition"></a></dt>
+<dd><p>Compute the peak-to-peak value of the signal.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>signal</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.features.time_features.kurtosis">
+<span class="sig-prename descclassname"><span class="pre">vibkit.features.time_features.</span></span><span class="sig-name descname"><span class="pre">kurtosis</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/features/time_features.html#kurtosis"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.features.time_features.kurtosis" title="Link to this definition"></a></dt>
+<dd><p>Compute the excess kurtosis of the signal.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>signal</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.features.time_features.skewness">
+<span class="sig-prename descclassname"><span class="pre">vibkit.features.time_features.</span></span><span class="sig-name descname"><span class="pre">skewness</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/features/time_features.html#skewness"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.features.time_features.skewness" title="Link to this definition"></a></dt>
+<dd><p>Compute the skewness of the signal.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>signal</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.features.time_features.crest_factor">
+<span class="sig-prename descclassname"><span class="pre">vibkit.features.time_features.</span></span><span class="sig-name descname"><span class="pre">crest_factor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/features/time_features.html#crest_factor"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.features.time_features.crest_factor" title="Link to this definition"></a></dt>
+<dd><p>Compute the crest factor = peak / rms.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>signal</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.features.time_features.impulse_factor">
+<span class="sig-prename descclassname"><span class="pre">vibkit.features.time_features.</span></span><span class="sig-name descname"><span class="pre">impulse_factor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/features/time_features.html#impulse_factor"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.features.time_features.impulse_factor" title="Link to this definition"></a></dt>
+<dd><p>Compute the impulse factor = peak / mean(<a href="#id64"><span class="problematic" id="id65">|x|</span></a>).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>signal</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.features.time_features.margin_factor">
+<span class="sig-prename descclassname"><span class="pre">vibkit.features.time_features.</span></span><span class="sig-name descname"><span class="pre">margin_factor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/features/time_features.html#margin_factor"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.features.time_features.margin_factor" title="Link to this definition"></a></dt>
+<dd><p>Compute the margin factor = peak / (mean(sqrt(<a href="#id66"><span class="problematic" id="id67">|x|</span></a>)))^2.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>signal</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.features.time_features.shape_factor">
+<span class="sig-prename descclassname"><span class="pre">vibkit.features.time_features.</span></span><span class="sig-name descname"><span class="pre">shape_factor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/features/time_features.html#shape_factor"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.features.time_features.shape_factor" title="Link to this definition"></a></dt>
+<dd><p>Compute the shape factor = rms / mean(<a href="#id68"><span class="problematic" id="id69">|x|</span></a>).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>signal</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.features.time_features.clearance_factor">
+<span class="sig-prename descclassname"><span class="pre">vibkit.features.time_features.</span></span><span class="sig-name descname"><span class="pre">clearance_factor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/features/time_features.html#clearance_factor"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.features.time_features.clearance_factor" title="Link to this definition"></a></dt>
+<dd><p>Compute the clearance factor = peak / (mean(sqrt(<a href="#id70"><span class="problematic" id="id71">|x|</span></a>)))^2.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>signal</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.features.time_features.extract_time_features">
+<span class="sig-prename descclassname"><span class="pre">vibkit.features.time_features.</span></span><span class="sig-name descname"><span class="pre">extract_time_features</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/features/time_features.html#extract_time_features"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.features.time_features.extract_time_features" title="Link to this definition"></a></dt>
+<dd><p>Extract all 12 time-domain features from a signal.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>signal</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>) – 1D input signal.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A TimeFeatures dataclass instance with all 12 fields.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#vibkit.features.time_features.TimeFeatures" title="vibkit.features.time_features.TimeFeatures"><em>TimeFeatures</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<p id="module-vibkit.features.freq_features">Frequency-domain feature extraction.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="vibkit.features.freq_features.FreqFeatures">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">vibkit.features.freq_features.</span></span><span class="sig-name descname"><span class="pre">FreqFeatures</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">frequency_center</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frequency_variance</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rms_frequency</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rvf</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fc</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">msf</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vf</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rmsf</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/features/freq_features.html#FreqFeatures"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.features.freq_features.FreqFeatures" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/functions.html#object" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>8 frequency-domain features.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>frequency_center</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><em>float</em></a>)</p></li>
+<li><p><strong>frequency_variance</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><em>float</em></a>)</p></li>
+<li><p><strong>rms_frequency</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><em>float</em></a>)</p></li>
+<li><p><strong>rvf</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><em>float</em></a>)</p></li>
+<li><p><strong>fc</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><em>float</em></a>)</p></li>
+<li><p><strong>msf</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><em>float</em></a>)</p></li>
+<li><p><strong>vf</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><em>float</em></a>)</p></li>
+<li><p><strong>rmsf</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><em>float</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="vibkit.features.freq_features.FreqFeatures.frequency_center">
+<span class="sig-name descname"><span class="pre">frequency_center</span></span><a class="headerlink" href="#vibkit.features.freq_features.FreqFeatures.frequency_center" title="Link to this definition"></a></dt>
+<dd><p>FC = sum(f*P)/sum(P).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="vibkit.features.freq_features.FreqFeatures.frequency_variance">
+<span class="sig-name descname"><span class="pre">frequency_variance</span></span><a class="headerlink" href="#vibkit.features.freq_features.FreqFeatures.frequency_variance" title="Link to this definition"></a></dt>
+<dd><p>VF = MSF - FC^2.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="vibkit.features.freq_features.FreqFeatures.rms_frequency">
+<span class="sig-name descname"><span class="pre">rms_frequency</span></span><a class="headerlink" href="#vibkit.features.freq_features.FreqFeatures.rms_frequency" title="Link to this definition"></a></dt>
+<dd><p>RMSF = sqrt(MSF).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="vibkit.features.freq_features.FreqFeatures.rvf">
+<span class="sig-name descname"><span class="pre">rvf</span></span><a class="headerlink" href="#vibkit.features.freq_features.FreqFeatures.rvf" title="Link to this definition"></a></dt>
+<dd><p>Root Variance Frequency = sqrt(VF).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="vibkit.features.freq_features.FreqFeatures.fc">
+<span class="sig-name descname"><span class="pre">fc</span></span><a class="headerlink" href="#vibkit.features.freq_features.FreqFeatures.fc" title="Link to this definition"></a></dt>
+<dd><p>Alias of frequency_center.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="vibkit.features.freq_features.FreqFeatures.msf">
+<span class="sig-name descname"><span class="pre">msf</span></span><a class="headerlink" href="#vibkit.features.freq_features.FreqFeatures.msf" title="Link to this definition"></a></dt>
+<dd><p>Mean Square Frequency = sum(f^2*P)/sum(P).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="vibkit.features.freq_features.FreqFeatures.vf">
+<span class="sig-name descname"><span class="pre">vf</span></span><a class="headerlink" href="#vibkit.features.freq_features.FreqFeatures.vf" title="Link to this definition"></a></dt>
+<dd><p>Alias of frequency_variance.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="vibkit.features.freq_features.FreqFeatures.rmsf">
+<span class="sig-name descname"><span class="pre">rmsf</span></span><a class="headerlink" href="#vibkit.features.freq_features.FreqFeatures.rmsf" title="Link to this definition"></a></dt>
+<dd><p>Alias of rms_frequency.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id32">
+<span class="sig-name descname"><span class="pre">frequency_center</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><span class="pre">float</span></a></span><a class="headerlink" href="#id32" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id33">
+<span class="sig-name descname"><span class="pre">frequency_variance</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><span class="pre">float</span></a></span><a class="headerlink" href="#id33" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id34">
+<span class="sig-name descname"><span class="pre">rms_frequency</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><span class="pre">float</span></a></span><a class="headerlink" href="#id34" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id35">
+<span class="sig-name descname"><span class="pre">rvf</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><span class="pre">float</span></a></span><a class="headerlink" href="#id35" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id36">
+<span class="sig-name descname"><span class="pre">fc</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><span class="pre">float</span></a></span><a class="headerlink" href="#id36" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id37">
+<span class="sig-name descname"><span class="pre">msf</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><span class="pre">float</span></a></span><a class="headerlink" href="#id37" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id38">
+<span class="sig-name descname"><span class="pre">vf</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><span class="pre">float</span></a></span><a class="headerlink" href="#id38" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id39">
+<span class="sig-name descname"><span class="pre">rmsf</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><span class="pre">float</span></a></span><a class="headerlink" href="#id39" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.features.freq_features.frequency_center">
+<span class="sig-prename descclassname"><span class="pre">vibkit.features.freq_features.</span></span><span class="sig-name descname"><span class="pre">frequency_center</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/features/freq_features.html#frequency_center"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.features.freq_features.frequency_center" title="Link to this definition"></a></dt>
+<dd><p>Compute Frequency Center (FC) = sum(f*P)/sum(P).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>signal</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
+<li><p><strong>fs</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><em>float</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.features.freq_features.frequency_variance">
+<span class="sig-prename descclassname"><span class="pre">vibkit.features.freq_features.</span></span><span class="sig-name descname"><span class="pre">frequency_variance</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/features/freq_features.html#frequency_variance"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.features.freq_features.frequency_variance" title="Link to this definition"></a></dt>
+<dd><p>Compute Variance Frequency (VF) = MSF - FC^2.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>signal</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
+<li><p><strong>fs</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><em>float</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.features.freq_features.rms_frequency">
+<span class="sig-prename descclassname"><span class="pre">vibkit.features.freq_features.</span></span><span class="sig-name descname"><span class="pre">rms_frequency</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/features/freq_features.html#rms_frequency"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.features.freq_features.rms_frequency" title="Link to this definition"></a></dt>
+<dd><p>Compute RMS Frequency (RMSF) = sqrt(MSF).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>signal</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
+<li><p><strong>fs</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><em>float</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.features.freq_features.rvf">
+<span class="sig-prename descclassname"><span class="pre">vibkit.features.freq_features.</span></span><span class="sig-name descname"><span class="pre">rvf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/features/freq_features.html#rvf"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.features.freq_features.rvf" title="Link to this definition"></a></dt>
+<dd><p>Compute Root Variance Frequency (RVF) = sqrt(VF).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>signal</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
+<li><p><strong>fs</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><em>float</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.features.freq_features.fc">
+<span class="sig-prename descclassname"><span class="pre">vibkit.features.freq_features.</span></span><span class="sig-name descname"><span class="pre">fc</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/features/freq_features.html#fc"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.features.freq_features.fc" title="Link to this definition"></a></dt>
+<dd><p>Alias for frequency_center.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>signal</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
+<li><p><strong>fs</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><em>float</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.features.freq_features.msf">
+<span class="sig-prename descclassname"><span class="pre">vibkit.features.freq_features.</span></span><span class="sig-name descname"><span class="pre">msf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/features/freq_features.html#msf"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.features.freq_features.msf" title="Link to this definition"></a></dt>
+<dd><p>Compute Mean Square Frequency (MSF) = sum(f^2*P)/sum(P).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>signal</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
+<li><p><strong>fs</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><em>float</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.features.freq_features.vf">
+<span class="sig-prename descclassname"><span class="pre">vibkit.features.freq_features.</span></span><span class="sig-name descname"><span class="pre">vf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/features/freq_features.html#vf"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.features.freq_features.vf" title="Link to this definition"></a></dt>
+<dd><p>Alias for frequency_variance.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>signal</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
+<li><p><strong>fs</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><em>float</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.features.freq_features.rmsf">
+<span class="sig-prename descclassname"><span class="pre">vibkit.features.freq_features.</span></span><span class="sig-name descname"><span class="pre">rmsf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/features/freq_features.html#rmsf"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.features.freq_features.rmsf" title="Link to this definition"></a></dt>
+<dd><p>Alias for rms_frequency.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>signal</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>)</p></li>
+<li><p><strong>fs</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><em>float</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.features.freq_features.extract_freq_features">
+<span class="sig-prename descclassname"><span class="pre">vibkit.features.freq_features.</span></span><span class="sig-name descname"><span class="pre">extract_freq_features</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/features/freq_features.html#extract_freq_features"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.features.freq_features.extract_freq_features" title="Link to this definition"></a></dt>
+<dd><p>Extract all 8 frequency-domain features from a signal.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>signal</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>) – 1D input signal.</p></li>
+<li><p><strong>fs</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><em>float</em></a>) – Sampling frequency (Hz).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A FreqFeatures dataclass instance with all 8 fields.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#vibkit.features.freq_features.FreqFeatures" title="vibkit.features.freq_features.FreqFeatures"><em>FreqFeatures</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<p id="module-vibkit.features.selector">Feature selection utilities.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.features.selector.select_k_best">
+<span class="sig-prename descclassname"><span class="pre">vibkit.features.selector.</span></span><span class="sig-name descname"><span class="pre">select_k_best</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">features</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">labels</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">k</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/features/selector.html#select_k_best"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.features.selector.select_k_best" title="Link to this definition"></a></dt>
+<dd><p>Select the k best features using mutual information.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>features</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>) – Feature matrix of shape (n_samples, n_features).</p></li>
+<li><p><strong>labels</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>) – Target labels of shape (n_samples,).</p></li>
+<li><p><strong>k</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><em>int</em></a>) – Number of features to select.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A tuple (selected_features, selected_indices) where
+selected_features has shape (n_samples, k) and
+selected_indices has shape (k,).</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#tuple" title="(in Python v3.14)">tuple</a>[<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>, <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.features.selector.recursive_feature_elimination">
+<span class="sig-prename descclassname"><span class="pre">vibkit.features.selector.</span></span><span class="sig-name descname"><span class="pre">recursive_feature_elimination</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">features</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">labels</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_features</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cv</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/features/selector.html#recursive_feature_elimination"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.features.selector.recursive_feature_elimination" title="Link to this definition"></a></dt>
+<dd><p>Recursive feature elimination with cross-validation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>features</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>) – Feature matrix (n_samples, n_features).</p></li>
+<li><p><strong>labels</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>) – Target labels.</p></li>
+<li><p><strong>n_features</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><em>int</em></a>) – Target number of features (passed via min_features_to_select).</p></li>
+<li><p><strong>cv</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><em>int</em></a>) – Number of cross-validation folds.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A tuple (selected_features, selected_indices).</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#tuple" title="(in Python v3.14)">tuple</a>[<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>, <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.features.selector.feature_correlation">
+<span class="sig-prename descclassname"><span class="pre">vibkit.features.selector.</span></span><span class="sig-name descname"><span class="pre">feature_correlation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">features</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/features/selector.html#feature_correlation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.features.selector.feature_correlation" title="Link to this definition"></a></dt>
+<dd><p>Compute the Pearson correlation matrix of features.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>features</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>) – Feature matrix of shape (n_samples, n_features).</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Correlation matrix of shape (n_features, n_features).</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.features.selector.plot_feature_importance">
+<span class="sig-prename descclassname"><span class="pre">vibkit.features.selector.</span></span><span class="sig-name descname"><span class="pre">plot_feature_importance</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">features</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">labels</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">feature_names</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/features/selector.html#plot_feature_importance"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.features.selector.plot_feature_importance" title="Link to this definition"></a></dt>
+<dd><p>Plot feature importance via random forest and optionally save to file.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>features</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>) – Feature matrix (n_samples, n_features).</p></li>
+<li><p><strong>labels</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>) – Target labels.</p></li>
+<li><p><strong>output_path</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.14)"><em>Path</em></a><em> | </em><em>None</em>) – Optional path to save the PNG figure.</p></li>
+<li><p><strong>feature_names</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.14)"><em>list</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a><em>] </em><em>| </em><em>None</em>) – Optional list of feature names for the x-axis.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Array of feature importances of shape (n_features,).</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="signal.html" class="btn btn-neutral float-left" title="vibkit.signal" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="models.html" class="btn btn-neutral float-right" title="vibkit.models" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

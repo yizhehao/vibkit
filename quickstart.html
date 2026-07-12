@@ -1,0 +1,296 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>快速开始 &mdash; VibKit 0.5.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=1dd76d02"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="高级用法" href="advanced.html" />
+    <link rel="prev" title="VibKit Documentation" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            VibKit
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">入门</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">快速开始</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id2">安装</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id3">第一个示例</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id4">模型工厂</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id5">数据切分协议</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id6">下一步</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="advanced.html">高级用法</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API 参考</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="api/index.html">API 参考</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">项目</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference external" href="https://github.com/yizhehao/vibkit#readme">../README</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://github.com/yizhehao/vibkit/blob/main/CONTRIBUTING.md">../CONTRIBUTING</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://github.com/yizhehao/vibkit/blob/main/CHANGELOG.md">../CHANGELOG</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">VibKit</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">快速开始</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/quickstart.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1>快速开始<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<p>VibKit 是一个端到端的工业振动信号智能诊断工具包。本指南在 5 分钟内带你完成
+安装、数据合成、信号处理、特征提取与模型训练。</p>
+<section id="id2">
+<h2>安装<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>VibKit 要求 Python ≥ 3.10。核心依赖（numpy / scipy / pandas / matplotlib /
+scikit-learn / PyYAML）会随主包一起安装。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>vibkit
+</pre></div>
+</div>
+<p>按需安装可选依赖：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">&quot;vibkit[ml]&quot;</span><span class="w">        </span><span class="c1"># torch + xgboost（深度学习与梯度提升模型）</span>
+pip<span class="w"> </span>install<span class="w"> </span><span class="s2">&quot;vibkit[web]&quot;</span><span class="w">       </span><span class="c1"># flask（Web 诊断仪表板）</span>
+pip<span class="w"> </span>install<span class="w"> </span><span class="s2">&quot;vibkit[interpret]&quot;</span><span class="w"> </span><span class="c1"># shap（可解释性）</span>
+pip<span class="w"> </span>install<span class="w"> </span><span class="s2">&quot;vibkit[perf]&quot;</span><span class="w">      </span><span class="c1"># numba（JIT 加速）</span>
+pip<span class="w"> </span>install<span class="w"> </span><span class="s2">&quot;vibkit[docs]&quot;</span><span class="w">      </span><span class="c1"># sphinx + myst-parser + rtd 主题</span>
+pip<span class="w"> </span>install<span class="w"> </span><span class="s2">&quot;vibkit[dev]&quot;</span><span class="w">       </span><span class="c1"># pytest / ruff / mypy</span>
+</pre></div>
+</div>
+<p>开发模式安装：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/yizhehao/vibkit.git
+<span class="nb">cd</span><span class="w"> </span>vibkit
+pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">&quot;.[dev,ml,web,interpret]&quot;</span>
+</pre></div>
+</div>
+</section>
+<section id="id3">
+<h2>第一个示例<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>下面我们合成一段 CWRU 风格的轴承内圈故障信号，进行预处理、特征提取，并
+训练一个 SVM 分类器。所有数据都是合成的，无需下载任何外部文件。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">vibkit</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">vibkit.data.cwru</span><span class="w"> </span><span class="kn">import</span> <span class="n">CWRULoader</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">vibkit.signal</span><span class="w"> </span><span class="kn">import</span> <span class="n">preprocess</span><span class="p">,</span> <span class="n">freq_domain</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">vibkit.features</span><span class="w"> </span><span class="kn">import</span> <span class="n">extract_all_features</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">vibkit.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_model</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;VibKit 版本:&quot;</span><span class="p">,</span> <span class="n">vibkit</span><span class="o">.</span><span class="n">__version__</span><span class="p">)</span>
+
+<span class="n">fs</span> <span class="o">=</span> <span class="mi">12000</span>  <span class="c1"># 采样率 (Hz)</span>
+
+<span class="c1"># 1. 合成 CWRU 风格的内圈故障信号</span>
+<span class="n">loader</span> <span class="o">=</span> <span class="n">CWRULoader</span><span class="p">(</span><span class="n">root</span><span class="o">=</span><span class="s2">&quot;./data&quot;</span><span class="p">,</span> <span class="n">fault_location</span><span class="o">=</span><span class="s2">&quot;inner&quot;</span><span class="p">)</span>
+<span class="n">data</span> <span class="o">=</span> <span class="n">loader</span><span class="o">.</span><span class="n">generate_synthetic</span><span class="p">(</span><span class="n">n_samples</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">fs</span><span class="o">=</span><span class="n">fs</span><span class="p">,</span> <span class="n">fault_type</span><span class="o">=</span><span class="s2">&quot;inner&quot;</span><span class="p">)</span>
+<span class="n">signal</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s2">&quot;signals&quot;</span><span class="p">][</span><span class="mi">0</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;信号形状:&quot;</span><span class="p">,</span> <span class="n">signal</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="s2">&quot;元信息:&quot;</span><span class="p">,</span> <span class="n">data</span><span class="p">[</span><span class="s2">&quot;metadata&quot;</span><span class="p">])</span>
+
+<span class="c1"># 2. 预处理：去噪 → 归一化 → 去趋势</span>
+<span class="n">denoised</span> <span class="o">=</span> <span class="n">preprocess</span><span class="o">.</span><span class="n">denoise</span><span class="p">(</span><span class="n">signal</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">&quot;wavelet&quot;</span><span class="p">)</span>
+<span class="n">normalized</span> <span class="o">=</span> <span class="n">preprocess</span><span class="o">.</span><span class="n">normalize</span><span class="p">(</span><span class="n">denoised</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">&quot;zscore&quot;</span><span class="p">)</span>
+<span class="n">clean</span> <span class="o">=</span> <span class="n">preprocess</span><span class="o">.</span><span class="n">remove_trend</span><span class="p">(</span><span class="n">normalized</span><span class="p">)</span>
+
+<span class="c1"># 3. 提取 20 个时频域特征（12 时域 + 8 频域）</span>
+<span class="n">features</span> <span class="o">=</span> <span class="n">extract_all_features</span><span class="p">(</span><span class="n">clean</span><span class="p">,</span> <span class="n">fs</span><span class="o">=</span><span class="n">fs</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;特征数量:&quot;</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">features</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="n">features</span><span class="o">.</span><span class="n">items</span><span class="p">())[:</span><span class="mi">5</span><span class="p">]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  </span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2"> = </span><span class="si">{</span><span class="n">v</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="c1"># 4. 查看频谱</span>
+<span class="n">freqs</span><span class="p">,</span> <span class="n">mag</span> <span class="o">=</span> <span class="n">freq_domain</span><span class="o">.</span><span class="n">fft</span><span class="p">(</span><span class="n">clean</span><span class="p">,</span> <span class="n">fs</span><span class="p">)</span>
+<span class="n">env_freqs</span><span class="p">,</span> <span class="n">env_mag</span> <span class="o">=</span> <span class="n">freq_domain</span><span class="o">.</span><span class="n">envelope_spectrum</span><span class="p">(</span><span class="n">clean</span><span class="p">,</span> <span class="n">fs</span><span class="p">)</span>
+
+<span class="c1"># 5. 训练 SVM 分类器（用合成多类数据做演示）</span>
+<span class="n">X</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="n">extract_all_features</span><span class="p">(</span><span class="n">preprocess</span><span class="o">.</span><span class="n">normalize</span><span class="p">(</span><span class="n">s</span><span class="p">),</span> <span class="n">fs</span><span class="p">)[</span><span class="n">k</span><span class="p">]</span>
+               <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">features</span><span class="p">]</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">data</span><span class="p">[</span><span class="s2">&quot;signals&quot;</span><span class="p">]])</span>
+<span class="n">y</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s2">&quot;labels&quot;</span><span class="p">]</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">get_model</span><span class="p">(</span><span class="s2">&quot;svm&quot;</span><span class="p">,</span> <span class="n">kernel</span><span class="o">=</span><span class="s2">&quot;rbf&quot;</span><span class="p">,</span> <span class="n">C</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>
+<span class="n">model</span><span class="o">.</span><span class="n">train</span><span class="p">(</span><span class="n">X</span><span class="p">[:</span><span class="mi">15</span><span class="p">],</span> <span class="n">y</span><span class="p">[:</span><span class="mi">15</span><span class="p">])</span>
+<span class="n">metrics</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="n">X</span><span class="p">[</span><span class="mi">15</span><span class="p">:],</span> <span class="n">y</span><span class="p">[</span><span class="mi">15</span><span class="p">:])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;SVM 评估:&quot;</span><span class="p">,</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">v</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">metrics</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">k</span> <span class="o">!=</span> <span class="s2">&quot;confusion_matrix&quot;</span><span class="p">})</span>
+</pre></div>
+</div>
+</section>
+<section id="id4">
+<h2>模型工厂<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">vibkit.models.get_model(name)</span></code> 返回 <code class="docutils literal notranslate"><span class="pre">BaseModel</span></code> 实例，统一接口：</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>名称</p></th>
+<th class="head"><p>类</p></th>
+<th class="head"><p>依赖</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svm</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SVMClassifier</span></code></p></td>
+<td><p>scikit-learn</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rf</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">RFClassifier</span></code></p></td>
+<td><p>scikit-learn</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">knn</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">KNNClassifier</span></code></p></td>
+<td><p>scikit-learn</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">xgboost</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">XGBoostClassifier</span></code></p></td>
+<td><p>xgboost</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cnn</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CNNClassifier</span></code></p></td>
+<td><p>torch</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">lstm</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">LSTMClassifier</span></code></p></td>
+<td><p>torch</p></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">vibkit.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_model</span><span class="p">,</span> <span class="n">MODEL_REGISTRY</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;已注册模型:&quot;</span><span class="p">,</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">MODEL_REGISTRY</span><span class="p">))</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">get_model</span><span class="p">(</span><span class="s2">&quot;rf&quot;</span><span class="p">,</span> <span class="n">n_estimators</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+<span class="n">model</span><span class="o">.</span><span class="n">train</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">)</span>
+<span class="n">metrics</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="n">X_test</span><span class="p">,</span> <span class="n">y_test</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="id5">
+<h2>数据切分协议<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">vibkit.data.splitter</span></code> 提供四种切分协议，从乐观到严格依次为：</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>模式</p></th>
+<th class="head"><p>函数</p></th>
+<th class="head"><p>数据泄漏风险</p></th>
+<th class="head"><p>评估含义</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">segment</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">segment_split</span></code></p></td>
+<td><p>高</p></td>
+<td><p>乐观上界</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bearing</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bearing_split</span></code></p></td>
+<td><p>无</p></td>
+<td><p>严格（未见轴承）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cross_load</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cross_load_split</span></code></p></td>
+<td><p>无</p></td>
+<td><p>跨工况泛化</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cross_dataset</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cross_dataset_split</span></code></p></td>
+<td><p>无</p></td>
+<td><p>跨域泛化</p></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">vibkit.data.splitter</span><span class="w"> </span><span class="kn">import</span> <span class="n">segment_split</span>
+<span class="n">split</span> <span class="o">=</span> <span class="n">segment_split</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">test_size</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">split</span><span class="o">.</span><span class="n">metadata</span><span class="p">)</span>
+<span class="n">model</span><span class="o">.</span><span class="n">train</span><span class="p">(</span><span class="n">split</span><span class="o">.</span><span class="n">X_train</span><span class="p">,</span> <span class="n">split</span><span class="o">.</span><span class="n">y_train</span><span class="p">)</span>
+<span class="n">metrics</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="n">split</span><span class="o">.</span><span class="n">X_test</span><span class="p">,</span> <span class="n">split</span><span class="o">.</span><span class="n">y_test</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="id6">
+<h2>下一步<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>进阶用法（自定义数据集 / 模型、实验配置、Docker 部署）见
+<a class="reference internal" href="advanced.html"><span class="std std-doc">advanced.md</span></a>。</p></li>
+<li><p>完整可运行示例见 <code class="docutils literal notranslate"><span class="pre">examples/</span></code> 目录下的演示脚本。</p></li>
+<li><p>API 详细文档见 <a class="reference internal" href="api/index.html"><span class="std std-doc">API 参考</span></a>。</p></li>
+<li><p>交互式教程见 <code class="docutils literal notranslate"><span class="pre">notebooks/</span></code> 目录下的 6 个 Jupyter notebook。</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="VibKit Documentation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="advanced.html" class="btn btn-neutral float-right" title="高级用法" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

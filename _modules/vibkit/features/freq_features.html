@@ -1,0 +1,257 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>vibkit.features.freq_features &mdash; VibKit 0.5.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=1dd76d02"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            VibKit
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">入门</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../quickstart.html">快速开始</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../advanced.html">高级用法</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API 参考</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/index.html">API 参考</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">项目</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference external" href="https://github.com/yizhehao/vibkit#readme">../README</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://github.com/yizhehao/vibkit/blob/main/CONTRIBUTING.md">../CONTRIBUTING</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://github.com/yizhehao/vibkit/blob/main/CHANGELOG.md">../CHANGELOG</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">VibKit</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">Module code</a></li>
+          <li class="breadcrumb-item"><a href="../features.html">vibkit.features</a></li>
+      <li class="breadcrumb-item active">vibkit.features.freq_features</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for vibkit.features.freq_features</h1><div class="highlight"><pre>
+<span></span><span class="sd">&quot;&quot;&quot;Frequency-domain feature extraction.&quot;&quot;&quot;</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+
+<div class="viewcode-block" id="FreqFeatures">
+<a class="viewcode-back" href="../../../api/features.html#vibkit.features.FreqFeatures">[docs]</a>
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">FreqFeatures</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;8 frequency-domain features.</span>
+
+<span class="sd">    Attributes:</span>
+<span class="sd">        frequency_center: FC = sum(f*P)/sum(P).</span>
+<span class="sd">        frequency_variance: VF = MSF - FC^2.</span>
+<span class="sd">        rms_frequency: RMSF = sqrt(MSF).</span>
+<span class="sd">        rvf: Root Variance Frequency = sqrt(VF).</span>
+<span class="sd">        fc: Alias of frequency_center.</span>
+<span class="sd">        msf: Mean Square Frequency = sum(f^2*P)/sum(P).</span>
+<span class="sd">        vf: Alias of frequency_variance.</span>
+<span class="sd">        rmsf: Alias of rms_frequency.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">frequency_center</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">frequency_variance</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">rms_frequency</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">rvf</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">fc</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">msf</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">vf</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">rmsf</span><span class="p">:</span> <span class="nb">float</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_power_spectrum</span><span class="p">(</span><span class="n">signal</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">fs</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Compute one-sided power spectrum and frequencies.&quot;&quot;&quot;</span>
+    <span class="n">signal</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">signal</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">signal</span><span class="p">)</span>
+    <span class="n">spectrum</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">rfft</span><span class="p">(</span><span class="n">signal</span><span class="p">)</span>
+    <span class="n">power</span> <span class="o">=</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">spectrum</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="n">n</span>
+    <span class="n">freqs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">rfftfreq</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">d</span><span class="o">=</span><span class="mf">1.0</span> <span class="o">/</span> <span class="n">fs</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">freqs</span><span class="p">,</span> <span class="n">power</span>
+
+
+<div class="viewcode-block" id="frequency_center">
+<a class="viewcode-back" href="../../../api/features.html#vibkit.features.frequency_center">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">frequency_center</span><span class="p">(</span><span class="n">signal</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">fs</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Compute Frequency Center (FC) = sum(f*P)/sum(P).&quot;&quot;&quot;</span>
+    <span class="n">freqs</span><span class="p">,</span> <span class="n">power</span> <span class="o">=</span> <span class="n">_power_spectrum</span><span class="p">(</span><span class="n">signal</span><span class="p">,</span> <span class="n">fs</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">freqs</span> <span class="o">*</span> <span class="n">power</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">power</span><span class="p">)</span> <span class="o">+</span> <span class="mf">1e-12</span><span class="p">))</span></div>
+
+
+
+<div class="viewcode-block" id="frequency_variance">
+<a class="viewcode-back" href="../../../api/features.html#vibkit.features.frequency_variance">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">frequency_variance</span><span class="p">(</span><span class="n">signal</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">fs</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Compute Variance Frequency (VF) = MSF - FC^2.&quot;&quot;&quot;</span>
+    <span class="n">msf_val</span> <span class="o">=</span> <span class="n">msf</span><span class="p">(</span><span class="n">signal</span><span class="p">,</span> <span class="n">fs</span><span class="p">)</span>
+    <span class="n">fc_val</span> <span class="o">=</span> <span class="n">frequency_center</span><span class="p">(</span><span class="n">signal</span><span class="p">,</span> <span class="n">fs</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">msf_val</span> <span class="o">-</span> <span class="n">fc_val</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="rms_frequency">
+<a class="viewcode-back" href="../../../api/features.html#vibkit.features.rms_frequency">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">rms_frequency</span><span class="p">(</span><span class="n">signal</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">fs</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Compute RMS Frequency (RMSF) = sqrt(MSF).&quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">msf</span><span class="p">(</span><span class="n">signal</span><span class="p">,</span> <span class="n">fs</span><span class="p">)))</span></div>
+
+
+
+<div class="viewcode-block" id="rvf">
+<a class="viewcode-back" href="../../../api/features.html#vibkit.features.rvf">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">rvf</span><span class="p">(</span><span class="n">signal</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">fs</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Compute Root Variance Frequency (RVF) = sqrt(VF).&quot;&quot;&quot;</span>
+    <span class="n">vf_val</span> <span class="o">=</span> <span class="n">frequency_variance</span><span class="p">(</span><span class="n">signal</span><span class="p">,</span> <span class="n">fs</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">vf_val</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)))</span></div>
+
+
+
+<div class="viewcode-block" id="fc">
+<a class="viewcode-back" href="../../../api/features.html#vibkit.features.fc">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">fc</span><span class="p">(</span><span class="n">signal</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">fs</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Alias for frequency_center.&quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="n">frequency_center</span><span class="p">(</span><span class="n">signal</span><span class="p">,</span> <span class="n">fs</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="msf">
+<a class="viewcode-back" href="../../../api/features.html#vibkit.features.msf">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">msf</span><span class="p">(</span><span class="n">signal</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">fs</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Compute Mean Square Frequency (MSF) = sum(f^2*P)/sum(P).&quot;&quot;&quot;</span>
+    <span class="n">freqs</span><span class="p">,</span> <span class="n">power</span> <span class="o">=</span> <span class="n">_power_spectrum</span><span class="p">(</span><span class="n">signal</span><span class="p">,</span> <span class="n">fs</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">freqs</span><span class="o">**</span><span class="mi">2</span> <span class="o">*</span> <span class="n">power</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">power</span><span class="p">)</span> <span class="o">+</span> <span class="mf">1e-12</span><span class="p">))</span></div>
+
+
+
+<div class="viewcode-block" id="vf">
+<a class="viewcode-back" href="../../../api/features.html#vibkit.features.vf">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">vf</span><span class="p">(</span><span class="n">signal</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">fs</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Alias for frequency_variance.&quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="n">frequency_variance</span><span class="p">(</span><span class="n">signal</span><span class="p">,</span> <span class="n">fs</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="rmsf">
+<a class="viewcode-back" href="../../../api/features.html#vibkit.features.rmsf">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">rmsf</span><span class="p">(</span><span class="n">signal</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">fs</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Alias for rms_frequency.&quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="n">rms_frequency</span><span class="p">(</span><span class="n">signal</span><span class="p">,</span> <span class="n">fs</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="extract_freq_features">
+<a class="viewcode-back" href="../../../api/features.html#vibkit.features.extract_freq_features">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">extract_freq_features</span><span class="p">(</span><span class="n">signal</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">fs</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FreqFeatures</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Extract all 8 frequency-domain features from a signal.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        signal: 1D input signal.</span>
+<span class="sd">        fs: Sampling frequency (Hz).</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        A FreqFeatures dataclass instance with all 8 fields.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">fc_val</span> <span class="o">=</span> <span class="n">frequency_center</span><span class="p">(</span><span class="n">signal</span><span class="p">,</span> <span class="n">fs</span><span class="p">)</span>
+    <span class="n">msf_val</span> <span class="o">=</span> <span class="n">msf</span><span class="p">(</span><span class="n">signal</span><span class="p">,</span> <span class="n">fs</span><span class="p">)</span>
+    <span class="n">rmsf_val</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">msf_val</span><span class="p">))</span>
+    <span class="n">vf_val</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">msf_val</span> <span class="o">-</span> <span class="n">fc_val</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+    <span class="n">rvf_val</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">vf_val</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)))</span>
+    <span class="k">return</span> <span class="n">FreqFeatures</span><span class="p">(</span>
+        <span class="n">frequency_center</span><span class="o">=</span><span class="n">fc_val</span><span class="p">,</span>
+        <span class="n">frequency_variance</span><span class="o">=</span><span class="n">vf_val</span><span class="p">,</span>
+        <span class="n">rms_frequency</span><span class="o">=</span><span class="n">rmsf_val</span><span class="p">,</span>
+        <span class="n">rvf</span><span class="o">=</span><span class="n">rvf_val</span><span class="p">,</span>
+        <span class="n">fc</span><span class="o">=</span><span class="n">fc_val</span><span class="p">,</span>
+        <span class="n">msf</span><span class="o">=</span><span class="n">msf_val</span><span class="p">,</span>
+        <span class="n">vf</span><span class="o">=</span><span class="n">vf_val</span><span class="p">,</span>
+        <span class="n">rmsf</span><span class="o">=</span><span class="n">rmsf_val</span><span class="p">,</span>
+    <span class="p">)</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

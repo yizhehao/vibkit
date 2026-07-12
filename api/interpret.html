@@ -1,0 +1,780 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>vibkit.interpret &mdash; VibKit 0.5.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=1dd76d02"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="vibkit.experiments" href="experiments.html" />
+    <link rel="prev" title="vibkit.models" href="models.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            VibKit
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">入门</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../quickstart.html">快速开始</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced.html">高级用法</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API 参考</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">API 参考</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="data.html">vibkit.data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="signal.html">vibkit.signal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="features.html">vibkit.features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="models.html">vibkit.models</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">vibkit.interpret</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.interpret.plot_time_waveform"><code class="docutils literal notranslate"><span class="pre">plot_time_waveform()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.interpret.plot_fft_spectrum"><code class="docutils literal notranslate"><span class="pre">plot_fft_spectrum()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.interpret.plot_envelope_spectrum"><code class="docutils literal notranslate"><span class="pre">plot_envelope_spectrum()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.interpret.plot_wavelet_transform"><code class="docutils literal notranslate"><span class="pre">plot_wavelet_transform()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.interpret.plot_stft"><code class="docutils literal notranslate"><span class="pre">plot_stft()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.interpret.plot_emd"><code class="docutils literal notranslate"><span class="pre">plot_emd()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.interpret.explain_model"><code class="docutils literal notranslate"><span class="pre">explain_model()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.interpret.plot_summary"><code class="docutils literal notranslate"><span class="pre">plot_summary()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.interpret.plot_waterfall"><code class="docutils literal notranslate"><span class="pre">plot_waterfall()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.interpret.plot_dependence"><code class="docutils literal notranslate"><span class="pre">plot_dependence()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.interpret.compute_fault_frequency"><code class="docutils literal notranslate"><span class="pre">compute_fault_frequency()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.interpret.plot_fault_diagnosis"><code class="docutils literal notranslate"><span class="pre">plot_fault_diagnosis()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.interpret.compare_fault_modes"><code class="docutils literal notranslate"><span class="pre">compare_fault_modes()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.interpret.spectrum.plot_time_waveform"><code class="docutils literal notranslate"><span class="pre">plot_time_waveform()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.interpret.spectrum.plot_fft_spectrum"><code class="docutils literal notranslate"><span class="pre">plot_fft_spectrum()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.interpret.spectrum.plot_envelope_spectrum"><code class="docutils literal notranslate"><span class="pre">plot_envelope_spectrum()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.interpret.spectrum.plot_wavelet_transform"><code class="docutils literal notranslate"><span class="pre">plot_wavelet_transform()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.interpret.spectrum.plot_stft"><code class="docutils literal notranslate"><span class="pre">plot_stft()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.interpret.spectrum.plot_emd"><code class="docutils literal notranslate"><span class="pre">plot_emd()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.interpret.shap_explainer.explain_model"><code class="docutils literal notranslate"><span class="pre">explain_model()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.interpret.shap_explainer.plot_summary"><code class="docutils literal notranslate"><span class="pre">plot_summary()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.interpret.shap_explainer.plot_waterfall"><code class="docutils literal notranslate"><span class="pre">plot_waterfall()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.interpret.shap_explainer.plot_dependence"><code class="docutils literal notranslate"><span class="pre">plot_dependence()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.interpret.fault_map.compute_fault_frequency"><code class="docutils literal notranslate"><span class="pre">compute_fault_frequency()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.interpret.fault_map.plot_fault_diagnosis"><code class="docutils literal notranslate"><span class="pre">plot_fault_diagnosis()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.interpret.fault_map.compare_fault_modes"><code class="docutils literal notranslate"><span class="pre">compare_fault_modes()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="experiments.html">vibkit.experiments</a></li>
+<li class="toctree-l2"><a class="reference internal" href="web.html">vibkit.web</a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils.html">vibkit.utils</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">项目</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference external" href="https://github.com/yizhehao/vibkit#readme">../README</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://github.com/yizhehao/vibkit/blob/main/CONTRIBUTING.md">../CONTRIBUTING</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://github.com/yizhehao/vibkit/blob/main/CHANGELOG.md">../CHANGELOG</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">VibKit</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">API 参考</a></li>
+      <li class="breadcrumb-item active">vibkit.interpret</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/api/interpret.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="vibkit-interpret">
+<h1>vibkit.interpret<a class="headerlink" href="#vibkit-interpret" title="Link to this heading"></a></h1>
+<p>可解释性子包，提供谱与时频可视化、SHAP 模型解释以及轴承故障特征
+频率计算与诊断图。</p>
+<p id="module-vibkit.interpret">VibKit interpretability subpackage.</p>
+<p>Provides spectrum/time-frequency visualization, SHAP-based model
+explanation, and bearing fault characteristic frequency computation
+with diagnostic plots.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.interpret.plot_time_waveform">
+<span class="sig-prename descclassname"><span class="pre">vibkit.interpret.</span></span><span class="sig-name descname"><span class="pre">plot_time_waveform</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/interpret/spectrum.html#plot_time_waveform"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.interpret.plot_time_waveform" title="Link to this definition"></a></dt>
+<dd><p>绘制时域波形图。</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>signal</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>) – 一维输入信号。</p></li>
+<li><p><strong>fs</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><em>float</em></a>) – 采样频率 (Hz)。</p></li>
+<li><p><strong>ax</strong> (<em>Axes</em><em> | </em><em>None</em>) – 可选的 matplotlib Axes 对象。若为 None，则创建新图。</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">(fig,</span> <span class="pre">ax)</span></code> 元组。</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#tuple" title="(in Python v3.14)">tuple</a>[<em>Figure</em>, <em>Axes</em>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.interpret.plot_fft_spectrum">
+<span class="sig-prename descclassname"><span class="pre">vibkit.interpret.</span></span><span class="sig-name descname"><span class="pre">plot_fft_spectrum</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/interpret/spectrum.html#plot_fft_spectrum"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.interpret.plot_fft_spectrum" title="Link to this definition"></a></dt>
+<dd><p>绘制 FFT 幅值谱。</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>signal</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>) – 一维输入信号。</p></li>
+<li><p><strong>fs</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><em>float</em></a>) – 采样频率 (Hz)。</p></li>
+<li><p><strong>ax</strong> (<em>Axes</em><em> | </em><em>None</em>) – 可选的 matplotlib Axes 对象。</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">(fig,</span> <span class="pre">ax)</span></code> 元组。</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#tuple" title="(in Python v3.14)">tuple</a>[<em>Figure</em>, <em>Axes</em>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.interpret.plot_envelope_spectrum">
+<span class="sig-prename descclassname"><span class="pre">vibkit.interpret.</span></span><span class="sig-name descname"><span class="pre">plot_envelope_spectrum</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/interpret/spectrum.html#plot_envelope_spectrum"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.interpret.plot_envelope_spectrum" title="Link to this definition"></a></dt>
+<dd><p>绘制包络谱，并自动标注前 5 个峰值频率。</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>signal</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>) – 一维输入信号。</p></li>
+<li><p><strong>fs</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><em>float</em></a>) – 采样频率 (Hz)。</p></li>
+<li><p><strong>ax</strong> (<em>Axes</em><em> | </em><em>None</em>) – 可选的 matplotlib Axes 对象。</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">(fig,</span> <span class="pre">ax)</span></code> 元组。</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#tuple" title="(in Python v3.14)">tuple</a>[<em>Figure</em>, <em>Axes</em>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.interpret.plot_wavelet_transform">
+<span class="sig-prename descclassname"><span class="pre">vibkit.interpret.</span></span><span class="sig-name descname"><span class="pre">plot_wavelet_transform</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wavelet</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'db4'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">level</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/interpret/spectrum.html#plot_wavelet_transform"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.interpret.plot_wavelet_transform" title="Link to this definition"></a></dt>
+<dd><p>绘制小波分解结果（近似 + 各层细节）的堆叠子图。</p>
+<p>若提供了 <code class="docutils literal notranslate"><span class="pre">ax</span></code> 则忽略，始终创建 <code class="docutils literal notranslate"><span class="pre">level</span> <span class="pre">+</span> <span class="pre">1</span></code> 行新图。</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>signal</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>) – 一维输入信号。</p></li>
+<li><p><strong>wavelet</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a>) – 小波族名称（默认 <code class="docutils literal notranslate"><span class="pre">&quot;db4&quot;</span></code>）。</p></li>
+<li><p><strong>level</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><em>int</em></a>) – 分解层数。</p></li>
+<li><p><strong>ax</strong> (<em>Axes</em><em> | </em><em>None</em>) – 为保持 API 一致而保留，实际忽略。</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">(fig,</span> <span class="pre">axes)</span></code> 元组，axes 长度为 <code class="docutils literal notranslate"><span class="pre">level</span> <span class="pre">+</span> <span class="pre">1</span></code>，第 0 行为近似系数，
+其余依次为各层细节系数（由粗到细）。</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/exceptions.html#ImportError" title="(in Python v3.14)"><strong>ImportError</strong></a> – 当 PyWavelets 未安装时，重新抛出带有清晰提示的异常。</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#tuple" title="(in Python v3.14)">tuple</a>[<em>Figure</em>, <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.interpret.plot_stft">
+<span class="sig-prename descclassname"><span class="pre">vibkit.interpret.</span></span><span class="sig-name descname"><span class="pre">plot_stft</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nperseg</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">256</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/interpret/spectrum.html#plot_stft"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.interpret.plot_stft" title="Link to this definition"></a></dt>
+<dd><p>绘制短时傅里叶变换 (STFT) 时频图。</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>signal</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>) – 一维输入信号。</p></li>
+<li><p><strong>fs</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><em>float</em></a>) – 采样频率 (Hz)。</p></li>
+<li><p><strong>nperseg</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><em>int</em></a>) – 每段样本数。</p></li>
+<li><p><strong>ax</strong> (<em>Axes</em><em> | </em><em>None</em>) – 可选的 matplotlib Axes 对象。</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">(fig,</span> <span class="pre">ax)</span></code> 元组。</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#tuple" title="(in Python v3.14)">tuple</a>[<em>Figure</em>, <em>Axes</em>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.interpret.plot_emd">
+<span class="sig-prename descclassname"><span class="pre">vibkit.interpret.</span></span><span class="sig-name descname"><span class="pre">plot_emd</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_imf</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">8</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/interpret/spectrum.html#plot_emd"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.interpret.plot_emd" title="Link to this definition"></a></dt>
+<dd><p>绘制经验模态分解 (EMD) 结果的堆叠子图。</p>
+<p>若提供了 <code class="docutils literal notranslate"><span class="pre">ax</span></code> 则忽略，始终创建 <code class="docutils literal notranslate"><span class="pre">n_imf</span> <span class="pre">+</span> <span class="pre">1</span></code> 行新图。</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>signal</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>) – 一维输入信号。</p></li>
+<li><p><strong>max_imf</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><em>int</em></a>) – 最大 IMF 数量。</p></li>
+<li><p><strong>ax</strong> (<em>Axes</em><em> | </em><em>None</em>) – 为保持 API 一致而保留，实际忽略。</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">(fig,</span> <span class="pre">axes)</span></code> 元组，第 0 行为原始信号，其余依次为各阶 IMF。</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#tuple" title="(in Python v3.14)">tuple</a>[<em>Figure</em>, <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.interpret.explain_model">
+<span class="sig-prename descclassname"><span class="pre">vibkit.interpret.</span></span><span class="sig-name descname"><span class="pre">explain_model</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">X_train</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">X_test</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/interpret/shap_explainer.html#explain_model"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.interpret.explain_model" title="Link to this definition"></a></dt>
+<dd><p>使用 SHAP 解释任意模型。</p>
+<p>根据模型类型自动选择解释器：</p>
+<ul class="simple">
+<li><p>树模型（含 <code class="docutils literal notranslate"><span class="pre">feature_importances_</span></code> 或 RF/GB/XGB）→ <code class="docutils literal notranslate"><span class="pre">TreeExplainer</span></code></p></li>
+<li><p>PyTorch 模型 → <code class="docutils literal notranslate"><span class="pre">DeepExplainer</span></code>，失败则退回 <code class="docutils literal notranslate"><span class="pre">GradientExplainer</span></code></p></li>
+<li><p>其他（SVM/KNN 等）→ <a href="#id1"><span class="problematic" id="id2">``</span></a>KernelExplainer``（用 50 个背景样本）</p></li>
+</ul>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>model</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.14)"><em>Any</em></a>) – 待解释的模型（sklearn 估计器、VibKit BaseModel 包装器或
+torch.nn.Module）。</p></li>
+<li><p><strong>X_train</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>) – 训练特征矩阵，形状 <code class="docutils literal notranslate"><span class="pre">(n_samples,</span> <span class="pre">n_features)</span></code>。</p></li>
+<li><p><strong>X_test</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>) – 待解释的特征矩阵，形状 <code class="docutils literal notranslate"><span class="pre">(n_samples,</span> <span class="pre">n_features)</span></code>。</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">(shap_values,</span> <span class="pre">explainer)</span></code>，其中 shap_values 形状为
+<code class="docutils literal notranslate"><span class="pre">(n_samples,</span> <span class="pre">n_features)</span></code> 的 numpy 数组。</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/exceptions.html#ImportError" title="(in Python v3.14)"><strong>ImportError</strong></a> – 当 shap 未安装时。</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#tuple" title="(in Python v3.14)">tuple</a>[<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>, <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.14)"><em>Any</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.interpret.plot_summary">
+<span class="sig-prename descclassname"><span class="pre">vibkit.interpret.</span></span><span class="sig-name descname"><span class="pre">plot_summary</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">shap_values</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">features</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">feature_names</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/interpret/shap_explainer.html#plot_summary"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.interpret.plot_summary" title="Link to this definition"></a></dt>
+<dd><p>绘制 SHAP summary plot。</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>shap_values</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>) – SHAP 值数组。</p></li>
+<li><p><strong>features</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>) – 对应的特征矩阵。</p></li>
+<li><p><strong>feature_names</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.14)"><em>list</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a><em>] </em><em>| </em><em>None</em>) – 可选的特征名列表。</p></li>
+<li><p><strong>ax</strong> (<em>Axes</em><em> | </em><em>None</em>) – 可选的 matplotlib Axes 对象。</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>当前 matplotlib Figure 对象（通过 <code class="docutils literal notranslate"><span class="pre">plt.gcf()</span></code> 获取）。</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>Figure</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.interpret.plot_waterfall">
+<span class="sig-prename descclassname"><span class="pre">vibkit.interpret.</span></span><span class="sig-name descname"><span class="pre">plot_waterfall</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">shap_values</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">idx</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">feature_names</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/interpret/shap_explainer.html#plot_waterfall"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.interpret.plot_waterfall" title="Link to this definition"></a></dt>
+<dd><p>绘制单个样本的 SHAP waterfall 图。</p>
+<p>优先使用 <code class="docutils literal notranslate"><span class="pre">shap.plots.waterfall</span></code>；若不可用（例如输入是原始 numpy 数组
+而非 <code class="docutils literal notranslate"><span class="pre">shap.Explanation</span></code>），则回退到手动绘制的正负贡献条形图。</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>shap_values</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>) – SHAP 值数组。</p></li>
+<li><p><strong>idx</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><em>int</em></a>) – 待可视化的样本索引。</p></li>
+<li><p><strong>feature_names</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.14)"><em>list</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a><em>] </em><em>| </em><em>None</em>) – 可选的特征名列表。</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">(fig,</span> <span class="pre">ax)</span></code> 元组。</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#tuple" title="(in Python v3.14)">tuple</a>[<em>Figure</em>, <em>Axes</em>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.interpret.plot_dependence">
+<span class="sig-prename descclassname"><span class="pre">vibkit.interpret.</span></span><span class="sig-name descname"><span class="pre">plot_dependence</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">shap_values</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">feature_idx</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">features</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/interpret/shap_explainer.html#plot_dependence"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.interpret.plot_dependence" title="Link to this definition"></a></dt>
+<dd><p>绘制 SHAP dependence plot。</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>shap_values</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>) – SHAP 值数组。</p></li>
+<li><p><strong>feature_idx</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><em>int</em></a>) – 特征索引。</p></li>
+<li><p><strong>features</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a><em> | </em><em>None</em>) – 对应的特征矩阵。</p></li>
+<li><p><strong>ax</strong> (<em>Axes</em><em> | </em><em>None</em>) – 可选的 matplotlib Axes 对象。</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">(fig,</span> <span class="pre">ax)</span></code> 元组。</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#tuple" title="(in Python v3.14)">tuple</a>[<em>Figure</em>, <em>Axes</em>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.interpret.compute_fault_frequency">
+<span class="sig-prename descclassname"><span class="pre">vibkit.interpret.</span></span><span class="sig-name descname"><span class="pre">compute_fault_frequency</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fault_type</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bearing_params</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/interpret/fault_map.html#compute_fault_frequency"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.interpret.compute_fault_frequency" title="Link to this definition"></a></dt>
+<dd><p>根据标准 SKF 公式计算轴承故障特征频率。</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>fault_type</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a>) – 故障类型，可选 <code class="docutils literal notranslate"><span class="pre">'inner'</span></code> (BPFI)、<code class="docutils literal notranslate"><span class="pre">'outer'</span></code> (BPFO)、
+<code class="docutils literal notranslate"><span class="pre">'ball'</span></code> (BSF) 或 <code class="docutils literal notranslate"><span class="pre">'cage'</span></code> (FTF)。</p></li>
+<li><p><strong>bearing_params</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.14)"><em>dict</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><em>float</em></a><em>]</em>) – 轴承参数字典，包含键：
+<a href="#id3"><span class="problematic" id="id4">``</span></a>N``（球数）、<a href="#id5"><span class="problematic" id="id6">``</span></a>Bd``（球径）、<a href="#id7"><span class="problematic" id="id8">``</span></a>Pd``（节径）、
+<a href="#id9"><span class="problematic" id="id10">``</span></a>alpha``（接触角，单位为度）、<a href="#id11"><span class="problematic" id="id12">``</span></a>shaft_freq``（轴频，Hz）。</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>包含故障频率键（如 <code class="docutils literal notranslate"><span class="pre">'BPFO'</span></code>）和 <code class="docutils literal notranslate"><span class="pre">'formula'</span></code> 字符串的字典，
+例如 <code class="docutils literal notranslate"><span class="pre">{'BPFO':</span> <span class="pre">107.36,</span> <span class="pre">'formula':</span> <span class="pre">'BPFO</span> <span class="pre">=</span> <span class="pre">...'}</span></code>。</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/exceptions.html#ValueError" title="(in Python v3.14)"><strong>ValueError</strong></a> – 当 <code class="docutils literal notranslate"><span class="pre">fault_type</span></code> 不在支持列表中时。</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.14)">dict</a>[<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)">str</a>, <a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a> | <a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)">str</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.interpret.plot_fault_diagnosis">
+<span class="sig-prename descclassname"><span class="pre">vibkit.interpret.</span></span><span class="sig-name descname"><span class="pre">plot_fault_diagnosis</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fault_type</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bearing_params</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fig</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/interpret/fault_map.html#plot_fault_diagnosis"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.interpret.plot_fault_diagnosis" title="Link to this definition"></a></dt>
+<dd><p>绘制三行故障诊断图：时域波形 + FFT 谱 + 包络谱，并标注故障频率。</p>
+<p>FFT 谱和包络谱上以红色虚线标出计算得到的故障特征频率。</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>signal</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>) – 一维输入信号。</p></li>
+<li><p><strong>fs</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><em>float</em></a>) – 采样频率 (Hz)。</p></li>
+<li><p><strong>fault_type</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a>) – 故障类型（传给 <code class="docutils literal notranslate"><span class="pre">compute_fault_frequency</span></code>）。</p></li>
+<li><p><strong>bearing_params</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.14)"><em>dict</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><em>float</em></a><em>]</em>) – 轴承参数字典。</p></li>
+<li><p><strong>fig</strong> (<em>Figure</em><em> | </em><em>None</em>) – 可选的 matplotlib Figure 对象；若为 None 则创建新图。</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">(fig,</span> <span class="pre">axes)</span></code> 元组，axes 为长度 3 的数组。</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#tuple" title="(in Python v3.14)">tuple</a>[<em>Figure</em>, <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.interpret.compare_fault_modes">
+<span class="sig-prename descclassname"><span class="pre">vibkit.interpret.</span></span><span class="sig-name descname"><span class="pre">compare_fault_modes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signals_dict</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fig</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/interpret/fault_map.html#compare_fault_modes"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.interpret.compare_fault_modes" title="Link to this definition"></a></dt>
+<dd><p>在同一张图上叠加绘制多种故障模式的 FFT 幅值谱。</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>signals_dict</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.14)"><em>dict</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a><em>, </em><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a><em>]</em>) – 故障名 → 一维信号数组的映射，例如
+<code class="docutils literal notranslate"><span class="pre">{'Normal':</span> <span class="pre">sig1,</span> <span class="pre">'Inner</span> <span class="pre">Race':</span> <span class="pre">sig2,</span> <span class="pre">...}</span></code>。</p></li>
+<li><p><strong>fs</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><em>float</em></a>) – 采样频率 (Hz)。</p></li>
+<li><p><strong>fig</strong> (<em>Figure</em><em> | </em><em>None</em>) – 可选的 matplotlib Figure 对象；若为 None 则创建新图。</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">(fig,</span> <span class="pre">ax)</span></code> 元组。</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#tuple" title="(in Python v3.14)">tuple</a>[<em>Figure</em>, <em>Axes</em>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p id="module-vibkit.interpret.spectrum">Spectrum and time-frequency visualization utilities.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.interpret.spectrum.plot_time_waveform">
+<span class="sig-prename descclassname"><span class="pre">vibkit.interpret.spectrum.</span></span><span class="sig-name descname"><span class="pre">plot_time_waveform</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/interpret/spectrum.html#plot_time_waveform"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.interpret.spectrum.plot_time_waveform" title="Link to this definition"></a></dt>
+<dd><p>绘制时域波形图。</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>signal</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>) – 一维输入信号。</p></li>
+<li><p><strong>fs</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><em>float</em></a>) – 采样频率 (Hz)。</p></li>
+<li><p><strong>ax</strong> (<em>Axes</em><em> | </em><em>None</em>) – 可选的 matplotlib Axes 对象。若为 None，则创建新图。</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">(fig,</span> <span class="pre">ax)</span></code> 元组。</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#tuple" title="(in Python v3.14)">tuple</a>[<em>Figure</em>, <em>Axes</em>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.interpret.spectrum.plot_fft_spectrum">
+<span class="sig-prename descclassname"><span class="pre">vibkit.interpret.spectrum.</span></span><span class="sig-name descname"><span class="pre">plot_fft_spectrum</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/interpret/spectrum.html#plot_fft_spectrum"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.interpret.spectrum.plot_fft_spectrum" title="Link to this definition"></a></dt>
+<dd><p>绘制 FFT 幅值谱。</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>signal</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>) – 一维输入信号。</p></li>
+<li><p><strong>fs</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><em>float</em></a>) – 采样频率 (Hz)。</p></li>
+<li><p><strong>ax</strong> (<em>Axes</em><em> | </em><em>None</em>) – 可选的 matplotlib Axes 对象。</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">(fig,</span> <span class="pre">ax)</span></code> 元组。</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#tuple" title="(in Python v3.14)">tuple</a>[<em>Figure</em>, <em>Axes</em>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.interpret.spectrum.plot_envelope_spectrum">
+<span class="sig-prename descclassname"><span class="pre">vibkit.interpret.spectrum.</span></span><span class="sig-name descname"><span class="pre">plot_envelope_spectrum</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/interpret/spectrum.html#plot_envelope_spectrum"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.interpret.spectrum.plot_envelope_spectrum" title="Link to this definition"></a></dt>
+<dd><p>绘制包络谱，并自动标注前 5 个峰值频率。</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>signal</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>) – 一维输入信号。</p></li>
+<li><p><strong>fs</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><em>float</em></a>) – 采样频率 (Hz)。</p></li>
+<li><p><strong>ax</strong> (<em>Axes</em><em> | </em><em>None</em>) – 可选的 matplotlib Axes 对象。</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">(fig,</span> <span class="pre">ax)</span></code> 元组。</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#tuple" title="(in Python v3.14)">tuple</a>[<em>Figure</em>, <em>Axes</em>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.interpret.spectrum.plot_wavelet_transform">
+<span class="sig-prename descclassname"><span class="pre">vibkit.interpret.spectrum.</span></span><span class="sig-name descname"><span class="pre">plot_wavelet_transform</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wavelet</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'db4'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">level</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/interpret/spectrum.html#plot_wavelet_transform"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.interpret.spectrum.plot_wavelet_transform" title="Link to this definition"></a></dt>
+<dd><p>绘制小波分解结果（近似 + 各层细节）的堆叠子图。</p>
+<p>若提供了 <code class="docutils literal notranslate"><span class="pre">ax</span></code> 则忽略，始终创建 <code class="docutils literal notranslate"><span class="pre">level</span> <span class="pre">+</span> <span class="pre">1</span></code> 行新图。</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>signal</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>) – 一维输入信号。</p></li>
+<li><p><strong>wavelet</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a>) – 小波族名称（默认 <code class="docutils literal notranslate"><span class="pre">&quot;db4&quot;</span></code>）。</p></li>
+<li><p><strong>level</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><em>int</em></a>) – 分解层数。</p></li>
+<li><p><strong>ax</strong> (<em>Axes</em><em> | </em><em>None</em>) – 为保持 API 一致而保留，实际忽略。</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">(fig,</span> <span class="pre">axes)</span></code> 元组，axes 长度为 <code class="docutils literal notranslate"><span class="pre">level</span> <span class="pre">+</span> <span class="pre">1</span></code>，第 0 行为近似系数，
+其余依次为各层细节系数（由粗到细）。</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/exceptions.html#ImportError" title="(in Python v3.14)"><strong>ImportError</strong></a> – 当 PyWavelets 未安装时，重新抛出带有清晰提示的异常。</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#tuple" title="(in Python v3.14)">tuple</a>[<em>Figure</em>, <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.interpret.spectrum.plot_stft">
+<span class="sig-prename descclassname"><span class="pre">vibkit.interpret.spectrum.</span></span><span class="sig-name descname"><span class="pre">plot_stft</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nperseg</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">256</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/interpret/spectrum.html#plot_stft"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.interpret.spectrum.plot_stft" title="Link to this definition"></a></dt>
+<dd><p>绘制短时傅里叶变换 (STFT) 时频图。</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>signal</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>) – 一维输入信号。</p></li>
+<li><p><strong>fs</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><em>float</em></a>) – 采样频率 (Hz)。</p></li>
+<li><p><strong>nperseg</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><em>int</em></a>) – 每段样本数。</p></li>
+<li><p><strong>ax</strong> (<em>Axes</em><em> | </em><em>None</em>) – 可选的 matplotlib Axes 对象。</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">(fig,</span> <span class="pre">ax)</span></code> 元组。</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#tuple" title="(in Python v3.14)">tuple</a>[<em>Figure</em>, <em>Axes</em>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.interpret.spectrum.plot_emd">
+<span class="sig-prename descclassname"><span class="pre">vibkit.interpret.spectrum.</span></span><span class="sig-name descname"><span class="pre">plot_emd</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_imf</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">8</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/interpret/spectrum.html#plot_emd"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.interpret.spectrum.plot_emd" title="Link to this definition"></a></dt>
+<dd><p>绘制经验模态分解 (EMD) 结果的堆叠子图。</p>
+<p>若提供了 <code class="docutils literal notranslate"><span class="pre">ax</span></code> 则忽略，始终创建 <code class="docutils literal notranslate"><span class="pre">n_imf</span> <span class="pre">+</span> <span class="pre">1</span></code> 行新图。</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>signal</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>) – 一维输入信号。</p></li>
+<li><p><strong>max_imf</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><em>int</em></a>) – 最大 IMF 数量。</p></li>
+<li><p><strong>ax</strong> (<em>Axes</em><em> | </em><em>None</em>) – 为保持 API 一致而保留，实际忽略。</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">(fig,</span> <span class="pre">axes)</span></code> 元组，第 0 行为原始信号，其余依次为各阶 IMF。</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#tuple" title="(in Python v3.14)">tuple</a>[<em>Figure</em>, <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p id="module-vibkit.interpret.shap_explainer">SHAP-based model explanation utilities.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.interpret.shap_explainer.explain_model">
+<span class="sig-prename descclassname"><span class="pre">vibkit.interpret.shap_explainer.</span></span><span class="sig-name descname"><span class="pre">explain_model</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">X_train</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">X_test</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/interpret/shap_explainer.html#explain_model"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.interpret.shap_explainer.explain_model" title="Link to this definition"></a></dt>
+<dd><p>使用 SHAP 解释任意模型。</p>
+<p>根据模型类型自动选择解释器：</p>
+<ul class="simple">
+<li><p>树模型（含 <code class="docutils literal notranslate"><span class="pre">feature_importances_</span></code> 或 RF/GB/XGB）→ <code class="docutils literal notranslate"><span class="pre">TreeExplainer</span></code></p></li>
+<li><p>PyTorch 模型 → <code class="docutils literal notranslate"><span class="pre">DeepExplainer</span></code>，失败则退回 <code class="docutils literal notranslate"><span class="pre">GradientExplainer</span></code></p></li>
+<li><p>其他（SVM/KNN 等）→ <a href="#id13"><span class="problematic" id="id14">``</span></a>KernelExplainer``（用 50 个背景样本）</p></li>
+</ul>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>model</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.14)"><em>Any</em></a>) – 待解释的模型（sklearn 估计器、VibKit BaseModel 包装器或
+torch.nn.Module）。</p></li>
+<li><p><strong>X_train</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>) – 训练特征矩阵，形状 <code class="docutils literal notranslate"><span class="pre">(n_samples,</span> <span class="pre">n_features)</span></code>。</p></li>
+<li><p><strong>X_test</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>) – 待解释的特征矩阵，形状 <code class="docutils literal notranslate"><span class="pre">(n_samples,</span> <span class="pre">n_features)</span></code>。</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">(shap_values,</span> <span class="pre">explainer)</span></code>，其中 shap_values 形状为
+<code class="docutils literal notranslate"><span class="pre">(n_samples,</span> <span class="pre">n_features)</span></code> 的 numpy 数组。</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/exceptions.html#ImportError" title="(in Python v3.14)"><strong>ImportError</strong></a> – 当 shap 未安装时。</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#tuple" title="(in Python v3.14)">tuple</a>[<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>, <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.14)"><em>Any</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.interpret.shap_explainer.plot_summary">
+<span class="sig-prename descclassname"><span class="pre">vibkit.interpret.shap_explainer.</span></span><span class="sig-name descname"><span class="pre">plot_summary</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">shap_values</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">features</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">feature_names</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/interpret/shap_explainer.html#plot_summary"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.interpret.shap_explainer.plot_summary" title="Link to this definition"></a></dt>
+<dd><p>绘制 SHAP summary plot。</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>shap_values</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>) – SHAP 值数组。</p></li>
+<li><p><strong>features</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>) – 对应的特征矩阵。</p></li>
+<li><p><strong>feature_names</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.14)"><em>list</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a><em>] </em><em>| </em><em>None</em>) – 可选的特征名列表。</p></li>
+<li><p><strong>ax</strong> (<em>Axes</em><em> | </em><em>None</em>) – 可选的 matplotlib Axes 对象。</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>当前 matplotlib Figure 对象（通过 <code class="docutils literal notranslate"><span class="pre">plt.gcf()</span></code> 获取）。</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>Figure</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.interpret.shap_explainer.plot_waterfall">
+<span class="sig-prename descclassname"><span class="pre">vibkit.interpret.shap_explainer.</span></span><span class="sig-name descname"><span class="pre">plot_waterfall</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">shap_values</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">idx</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">feature_names</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/interpret/shap_explainer.html#plot_waterfall"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.interpret.shap_explainer.plot_waterfall" title="Link to this definition"></a></dt>
+<dd><p>绘制单个样本的 SHAP waterfall 图。</p>
+<p>优先使用 <code class="docutils literal notranslate"><span class="pre">shap.plots.waterfall</span></code>；若不可用（例如输入是原始 numpy 数组
+而非 <code class="docutils literal notranslate"><span class="pre">shap.Explanation</span></code>），则回退到手动绘制的正负贡献条形图。</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>shap_values</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>) – SHAP 值数组。</p></li>
+<li><p><strong>idx</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><em>int</em></a>) – 待可视化的样本索引。</p></li>
+<li><p><strong>feature_names</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.14)"><em>list</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a><em>] </em><em>| </em><em>None</em>) – 可选的特征名列表。</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">(fig,</span> <span class="pre">ax)</span></code> 元组。</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#tuple" title="(in Python v3.14)">tuple</a>[<em>Figure</em>, <em>Axes</em>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.interpret.shap_explainer.plot_dependence">
+<span class="sig-prename descclassname"><span class="pre">vibkit.interpret.shap_explainer.</span></span><span class="sig-name descname"><span class="pre">plot_dependence</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">shap_values</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">feature_idx</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">features</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/interpret/shap_explainer.html#plot_dependence"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.interpret.shap_explainer.plot_dependence" title="Link to this definition"></a></dt>
+<dd><p>绘制 SHAP dependence plot。</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>shap_values</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>) – SHAP 值数组。</p></li>
+<li><p><strong>feature_idx</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><em>int</em></a>) – 特征索引。</p></li>
+<li><p><strong>features</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a><em> | </em><em>None</em>) – 对应的特征矩阵。</p></li>
+<li><p><strong>ax</strong> (<em>Axes</em><em> | </em><em>None</em>) – 可选的 matplotlib Axes 对象。</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">(fig,</span> <span class="pre">ax)</span></code> 元组。</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#tuple" title="(in Python v3.14)">tuple</a>[<em>Figure</em>, <em>Axes</em>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p id="module-vibkit.interpret.fault_map">Bearing fault frequency computation and diagnosis visualization.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.interpret.fault_map.compute_fault_frequency">
+<span class="sig-prename descclassname"><span class="pre">vibkit.interpret.fault_map.</span></span><span class="sig-name descname"><span class="pre">compute_fault_frequency</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fault_type</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bearing_params</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/interpret/fault_map.html#compute_fault_frequency"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.interpret.fault_map.compute_fault_frequency" title="Link to this definition"></a></dt>
+<dd><p>根据标准 SKF 公式计算轴承故障特征频率。</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>fault_type</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a>) – 故障类型，可选 <code class="docutils literal notranslate"><span class="pre">'inner'</span></code> (BPFI)、<code class="docutils literal notranslate"><span class="pre">'outer'</span></code> (BPFO)、
+<code class="docutils literal notranslate"><span class="pre">'ball'</span></code> (BSF) 或 <code class="docutils literal notranslate"><span class="pre">'cage'</span></code> (FTF)。</p></li>
+<li><p><strong>bearing_params</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.14)"><em>dict</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><em>float</em></a><em>]</em>) – 轴承参数字典，包含键：
+<a href="#id15"><span class="problematic" id="id16">``</span></a>N``（球数）、<a href="#id17"><span class="problematic" id="id18">``</span></a>Bd``（球径）、<a href="#id19"><span class="problematic" id="id20">``</span></a>Pd``（节径）、
+<a href="#id21"><span class="problematic" id="id22">``</span></a>alpha``（接触角，单位为度）、<a href="#id23"><span class="problematic" id="id24">``</span></a>shaft_freq``（轴频，Hz）。</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>包含故障频率键（如 <code class="docutils literal notranslate"><span class="pre">'BPFO'</span></code>）和 <code class="docutils literal notranslate"><span class="pre">'formula'</span></code> 字符串的字典，
+例如 <code class="docutils literal notranslate"><span class="pre">{'BPFO':</span> <span class="pre">107.36,</span> <span class="pre">'formula':</span> <span class="pre">'BPFO</span> <span class="pre">=</span> <span class="pre">...'}</span></code>。</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/exceptions.html#ValueError" title="(in Python v3.14)"><strong>ValueError</strong></a> – 当 <code class="docutils literal notranslate"><span class="pre">fault_type</span></code> 不在支持列表中时。</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.14)">dict</a>[<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)">str</a>, <a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a> | <a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)">str</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.interpret.fault_map.plot_fault_diagnosis">
+<span class="sig-prename descclassname"><span class="pre">vibkit.interpret.fault_map.</span></span><span class="sig-name descname"><span class="pre">plot_fault_diagnosis</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fault_type</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bearing_params</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fig</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/interpret/fault_map.html#plot_fault_diagnosis"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.interpret.fault_map.plot_fault_diagnosis" title="Link to this definition"></a></dt>
+<dd><p>绘制三行故障诊断图：时域波形 + FFT 谱 + 包络谱，并标注故障频率。</p>
+<p>FFT 谱和包络谱上以红色虚线标出计算得到的故障特征频率。</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>signal</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>) – 一维输入信号。</p></li>
+<li><p><strong>fs</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><em>float</em></a>) – 采样频率 (Hz)。</p></li>
+<li><p><strong>fault_type</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a>) – 故障类型（传给 <code class="docutils literal notranslate"><span class="pre">compute_fault_frequency</span></code>）。</p></li>
+<li><p><strong>bearing_params</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.14)"><em>dict</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><em>float</em></a><em>]</em>) – 轴承参数字典。</p></li>
+<li><p><strong>fig</strong> (<em>Figure</em><em> | </em><em>None</em>) – 可选的 matplotlib Figure 对象；若为 None 则创建新图。</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">(fig,</span> <span class="pre">axes)</span></code> 元组，axes 为长度 3 的数组。</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#tuple" title="(in Python v3.14)">tuple</a>[<em>Figure</em>, <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.interpret.fault_map.compare_fault_modes">
+<span class="sig-prename descclassname"><span class="pre">vibkit.interpret.fault_map.</span></span><span class="sig-name descname"><span class="pre">compare_fault_modes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signals_dict</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fig</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/interpret/fault_map.html#compare_fault_modes"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.interpret.fault_map.compare_fault_modes" title="Link to this definition"></a></dt>
+<dd><p>在同一张图上叠加绘制多种故障模式的 FFT 幅值谱。</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>signals_dict</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.14)"><em>dict</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a><em>, </em><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a><em>]</em>) – 故障名 → 一维信号数组的映射，例如
+<code class="docutils literal notranslate"><span class="pre">{'Normal':</span> <span class="pre">sig1,</span> <span class="pre">'Inner</span> <span class="pre">Race':</span> <span class="pre">sig2,</span> <span class="pre">...}</span></code>。</p></li>
+<li><p><strong>fs</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><em>float</em></a>) – 采样频率 (Hz)。</p></li>
+<li><p><strong>fig</strong> (<em>Figure</em><em> | </em><em>None</em>) – 可选的 matplotlib Figure 对象；若为 None 则创建新图。</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">(fig,</span> <span class="pre">ax)</span></code> 元组。</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#tuple" title="(in Python v3.14)">tuple</a>[<em>Figure</em>, <em>Axes</em>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="models.html" class="btn btn-neutral float-left" title="vibkit.models" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="experiments.html" class="btn btn-neutral float-right" title="vibkit.experiments" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,301 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VibKit Experiment Report &mdash; VibKit 0.5.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=1dd76d02"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            VibKit
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">入门</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../quickstart.html">快速开始</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced.html">高级用法</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API 参考</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../api/index.html">API 参考</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">项目</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference external" href="https://github.com/yizhehao/vibkit#readme">../README</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://github.com/yizhehao/vibkit/blob/main/CONTRIBUTING.md">../CONTRIBUTING</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://github.com/yizhehao/vibkit/blob/main/CHANGELOG.md">../CHANGELOG</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">VibKit</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">VibKit Experiment Report</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/images/experiment_report.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="vibkit-experiment-report">
+<h1>VibKit Experiment Report<a class="headerlink" href="#vibkit-experiment-report" title="Link to this heading"></a></h1>
+<p>Total result entries: 15</p>
+<section id="experiment-configuration">
+<h2>1. Experiment Configuration<a class="headerlink" href="#experiment-configuration" title="Link to this heading"></a></h2>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">models</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">svm</span>
+<span class="w">  </span><span class="nt">params</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">kernel</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rbf</span>
+<span class="w">    </span><span class="nt">C</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.0</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rf</span>
+<span class="w">  </span><span class="nt">params</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">n_estimators</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">50</span>
+<span class="w">    </span><span class="nt">random_state</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">42</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">knn</span>
+<span class="w">  </span><span class="nt">params</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">n_neighbors</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3</span>
+<span class="nt">experiment</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">cv_folds</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3</span>
+<span class="w">  </span><span class="nt">random_seed</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">42</span>
+<span class="w">  </span><span class="nt">split_modes</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">segment</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bearing</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cross_load</span>
+</pre></div>
+</div>
+</section>
+<section id="model-performance-comparison">
+<h2>2. Model Performance Comparison<a class="headerlink" href="#model-performance-comparison" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Model</p></th>
+<th class="head"><p>Split Mode</p></th>
+<th class="head"><p>Accuracy</p></th>
+<th class="head"><p>Precision</p></th>
+<th class="head"><p>Recall</p></th>
+<th class="head"><p>F1</p></th>
+<th class="head"><p>Train Time (s)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>knn</p></td>
+<td><p>bearing</p></td>
+<td><p>1.0000</p></td>
+<td><p>1.0000</p></td>
+<td><p>1.0000</p></td>
+<td><p>1.0000</p></td>
+<td><p>0.001</p></td>
+</tr>
+<tr class="row-odd"><td><p>knn</p></td>
+<td><p>cross_load</p></td>
+<td><p>1.0000</p></td>
+<td><p>1.0000</p></td>
+<td><p>1.0000</p></td>
+<td><p>1.0000</p></td>
+<td><p>0.001</p></td>
+</tr>
+<tr class="row-even"><td><p>knn</p></td>
+<td><p>segment</p></td>
+<td><p>1.0000</p></td>
+<td><p>1.0000</p></td>
+<td><p>1.0000</p></td>
+<td><p>1.0000</p></td>
+<td><p>0.001</p></td>
+</tr>
+<tr class="row-odd"><td><p>rf</p></td>
+<td><p>bearing</p></td>
+<td><p>1.0000</p></td>
+<td><p>1.0000</p></td>
+<td><p>1.0000</p></td>
+<td><p>1.0000</p></td>
+<td><p>0.051</p></td>
+</tr>
+<tr class="row-even"><td><p>rf</p></td>
+<td><p>cross_load</p></td>
+<td><p>1.0000</p></td>
+<td><p>1.0000</p></td>
+<td><p>1.0000</p></td>
+<td><p>1.0000</p></td>
+<td><p>0.052</p></td>
+</tr>
+<tr class="row-odd"><td><p>rf</p></td>
+<td><p>segment</p></td>
+<td><p>1.0000</p></td>
+<td><p>1.0000</p></td>
+<td><p>1.0000</p></td>
+<td><p>1.0000</p></td>
+<td><p>0.052</p></td>
+</tr>
+<tr class="row-even"><td><p>svm</p></td>
+<td><p>bearing</p></td>
+<td><p>1.0000</p></td>
+<td><p>1.0000</p></td>
+<td><p>1.0000</p></td>
+<td><p>1.0000</p></td>
+<td><p>0.001</p></td>
+</tr>
+<tr class="row-odd"><td><p>svm</p></td>
+<td><p>cross_load</p></td>
+<td><p>1.0000</p></td>
+<td><p>1.0000</p></td>
+<td><p>1.0000</p></td>
+<td><p>1.0000</p></td>
+<td><p>0.001</p></td>
+</tr>
+<tr class="row-even"><td><p>svm</p></td>
+<td><p>segment</p></td>
+<td><p>1.0000</p></td>
+<td><p>1.0000</p></td>
+<td><p>1.0000</p></td>
+<td><p>1.0000</p></td>
+<td><p>0.001</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="evaluation-protocol-comparison">
+<h2>3. 评估协议对比 (Evaluation Protocol Comparison)<a class="headerlink" href="#evaluation-protocol-comparison" title="Link to this heading"></a></h2>
+<p>下表对比不同评估协议下的平均准确率。注意不同协议的严格程度不同：</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Model</p></th>
+<th class="head"><p>segment (upper bound)</p></th>
+<th class="head"><p>bearing (strict)</p></th>
+<th class="head"><p>cross_load</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>knn</p></td>
+<td><p>1.0000</p></td>
+<td><p>1.0000</p></td>
+<td><p>1.0000</p></td>
+</tr>
+<tr class="row-odd"><td><p>rf</p></td>
+<td><p>1.0000</p></td>
+<td><p>1.0000</p></td>
+<td><p>1.0000</p></td>
+</tr>
+<tr class="row-even"><td><p>svm</p></td>
+<td><p>1.0000</p></td>
+<td><p>1.0000</p></td>
+<td><p>1.0000</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="generalization-analysis">
+<h2>4. 泛化性分析 (Generalization Analysis)<a class="headerlink" href="#generalization-analysis" title="Link to this heading"></a></h2>
+<p>跨工况泛化性分析比较同一工况内的准确率（segment，上界）与跨工况准确率（cross_load，下界）。准确率下降幅度越大，说明模型对工况变化越敏感。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Model</p></th>
+<th class="head"><p>Segment Acc</p></th>
+<th class="head"><p>Cross-load Acc</p></th>
+<th class="head"><p>Generalization Gap</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>knn</p></td>
+<td><p>1.0000</p></td>
+<td><p>1.0000</p></td>
+<td><p>0.0000</p></td>
+</tr>
+<tr class="row-odd"><td><p>rf</p></td>
+<td><p>1.0000</p></td>
+<td><p>1.0000</p></td>
+<td><p>0.0000</p></td>
+</tr>
+<tr class="row-even"><td><p>svm</p></td>
+<td><p>1.0000</p></td>
+<td><p>1.0000</p></td>
+<td><p>0.0000</p></td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Generalization Gap" src="images/figures/generalization_gap.png" /></p>
+</section>
+<section id="data-leakage-discussion">
+<h2>5. 数据泄露讨论 (Data Leakage Discussion)<a class="headerlink" href="#data-leakage-discussion" title="Link to this heading"></a></h2>
+<p>在振动信号故障诊断实验中，<strong>数据泄露 (data leakage)</strong> 是导致模型性能被高估的常见陷阱。本框架提供四种评估协议，其数据泄露风险与评估严格度如下：</p>
+<ul class="simple">
+<li><p><strong>segment_split（分段划分）</strong>：随机划分信号片段，但来自同一轴承/工况的相邻或重叠片段可能同时出现在训练集与测试集。这会导致信息泄露，准确率被显著高估，仅应作为<strong>乐观上界</strong>参考，不能作为模型真实泛化能力的依据。</p></li>
+<li><p><strong>bearing_split（轴承级划分）</strong>：将同一轴承的所有片段放入同一个集合，彻底消除轴承内泄露。这是严格评估模式，反映模型对<strong>未见轴承</strong>的泛化能力，推荐作为主评估协议。</p></li>
+<li><p><strong>cross_load_split（跨工况划分）</strong>：训练与测试使用不同负载（如不同 RPM），评估模型对<strong>工况变化</strong>的鲁棒性。准确率通常显著低于同工况评估。</p></li>
+<li><p><strong>cross_dataset_split（跨数据集划分）</strong>：训练与测试使用不同数据集，评估最严格的跨域泛化能力。</p></li>
+</ul>
+<p><strong>结论</strong>：仅报告 segment_split 准确率会严重高估模型性能。研究者应至少同时报告 bearing_split 与 cross_load_split 结果，并分析泛化性差距，才能客观评估模型的工业部署价值。后续可通过域自适应 (domain adaptation) 与迁移学习 (transfer learning) 缩小泛化性差距。</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

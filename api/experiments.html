@@ -1,0 +1,961 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>vibkit.experiments &mdash; VibKit 0.5.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=1dd76d02"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="vibkit.web" href="web.html" />
+    <link rel="prev" title="vibkit.interpret" href="interpret.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            VibKit
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">入门</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../quickstart.html">快速开始</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced.html">高级用法</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API 参考</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">API 参考</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="data.html">vibkit.data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="signal.html">vibkit.signal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="features.html">vibkit.features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="models.html">vibkit.models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="interpret.html">vibkit.interpret</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">vibkit.experiments</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.experiments.ExperimentRunner"><code class="docutils literal notranslate"><span class="pre">ExperimentRunner</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#vibkit.experiments.ExperimentRunner.config"><code class="docutils literal notranslate"><span class="pre">ExperimentRunner.config</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vibkit.experiments.ExperimentRunner.results"><code class="docutils literal notranslate"><span class="pre">ExperimentRunner.results</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vibkit.experiments.ExperimentRunner.__init__"><code class="docutils literal notranslate"><span class="pre">ExperimentRunner.__init__()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vibkit.experiments.ExperimentRunner.from_yaml"><code class="docutils literal notranslate"><span class="pre">ExperimentRunner.from_yaml()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vibkit.experiments.ExperimentRunner.run"><code class="docutils literal notranslate"><span class="pre">ExperimentRunner.run()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vibkit.experiments.ExperimentRunner.save_results"><code class="docutils literal notranslate"><span class="pre">ExperimentRunner.save_results()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vibkit.experiments.ExperimentRunner.generate_report"><code class="docutils literal notranslate"><span class="pre">ExperimentRunner.generate_report()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.experiments.ExperimentResults"><code class="docutils literal notranslate"><span class="pre">ExperimentResults</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#vibkit.experiments.ExperimentResults.config"><code class="docutils literal notranslate"><span class="pre">ExperimentResults.config</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vibkit.experiments.ExperimentResults.results"><code class="docutils literal notranslate"><span class="pre">ExperimentResults.results</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id0"><code class="docutils literal notranslate"><span class="pre">ExperimentResults.config</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id1"><code class="docutils literal notranslate"><span class="pre">ExperimentResults.results</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vibkit.experiments.ExperimentResults.to_dict"><code class="docutils literal notranslate"><span class="pre">ExperimentResults.to_dict()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vibkit.experiments.ExperimentResults.save"><code class="docutils literal notranslate"><span class="pre">ExperimentResults.save()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vibkit.experiments.ExperimentResults.load"><code class="docutils literal notranslate"><span class="pre">ExperimentResults.load()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.experiments.ModelResult"><code class="docutils literal notranslate"><span class="pre">ModelResult</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#vibkit.experiments.ModelResult.model_name"><code class="docutils literal notranslate"><span class="pre">ModelResult.model_name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vibkit.experiments.ModelResult.split_mode"><code class="docutils literal notranslate"><span class="pre">ModelResult.split_mode</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vibkit.experiments.ModelResult.fold"><code class="docutils literal notranslate"><span class="pre">ModelResult.fold</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vibkit.experiments.ModelResult.metrics"><code class="docutils literal notranslate"><span class="pre">ModelResult.metrics</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vibkit.experiments.ModelResult.train_time"><code class="docutils literal notranslate"><span class="pre">ModelResult.train_time</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id2"><code class="docutils literal notranslate"><span class="pre">ModelResult.model_name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id3"><code class="docutils literal notranslate"><span class="pre">ModelResult.split_mode</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id4"><code class="docutils literal notranslate"><span class="pre">ModelResult.fold</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id5"><code class="docutils literal notranslate"><span class="pre">ModelResult.metrics</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id6"><code class="docutils literal notranslate"><span class="pre">ModelResult.train_time</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.experiments.generate_report"><code class="docutils literal notranslate"><span class="pre">generate_report()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.experiments.analyze_load_transfer"><code class="docutils literal notranslate"><span class="pre">analyze_load_transfer()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.experiments.analyze_dataset_transfer"><code class="docutils literal notranslate"><span class="pre">analyze_dataset_transfer()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.experiments.plot_generalization_gap"><code class="docutils literal notranslate"><span class="pre">plot_generalization_gap()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.experiments.runner.ModelResult"><code class="docutils literal notranslate"><span class="pre">ModelResult</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#vibkit.experiments.runner.ModelResult.model_name"><code class="docutils literal notranslate"><span class="pre">ModelResult.model_name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vibkit.experiments.runner.ModelResult.split_mode"><code class="docutils literal notranslate"><span class="pre">ModelResult.split_mode</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vibkit.experiments.runner.ModelResult.fold"><code class="docutils literal notranslate"><span class="pre">ModelResult.fold</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vibkit.experiments.runner.ModelResult.metrics"><code class="docutils literal notranslate"><span class="pre">ModelResult.metrics</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vibkit.experiments.runner.ModelResult.train_time"><code class="docutils literal notranslate"><span class="pre">ModelResult.train_time</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id7"><code class="docutils literal notranslate"><span class="pre">ModelResult.model_name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id8"><code class="docutils literal notranslate"><span class="pre">ModelResult.split_mode</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id9"><code class="docutils literal notranslate"><span class="pre">ModelResult.fold</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id10"><code class="docutils literal notranslate"><span class="pre">ModelResult.metrics</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id11"><code class="docutils literal notranslate"><span class="pre">ModelResult.train_time</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.experiments.runner.ExperimentResults"><code class="docutils literal notranslate"><span class="pre">ExperimentResults</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#vibkit.experiments.runner.ExperimentResults.config"><code class="docutils literal notranslate"><span class="pre">ExperimentResults.config</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vibkit.experiments.runner.ExperimentResults.results"><code class="docutils literal notranslate"><span class="pre">ExperimentResults.results</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id12"><code class="docutils literal notranslate"><span class="pre">ExperimentResults.config</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id13"><code class="docutils literal notranslate"><span class="pre">ExperimentResults.results</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vibkit.experiments.runner.ExperimentResults.to_dict"><code class="docutils literal notranslate"><span class="pre">ExperimentResults.to_dict()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vibkit.experiments.runner.ExperimentResults.save"><code class="docutils literal notranslate"><span class="pre">ExperimentResults.save()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vibkit.experiments.runner.ExperimentResults.load"><code class="docutils literal notranslate"><span class="pre">ExperimentResults.load()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.experiments.runner.ExperimentRunner"><code class="docutils literal notranslate"><span class="pre">ExperimentRunner</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#vibkit.experiments.runner.ExperimentRunner.config"><code class="docutils literal notranslate"><span class="pre">ExperimentRunner.config</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vibkit.experiments.runner.ExperimentRunner.results"><code class="docutils literal notranslate"><span class="pre">ExperimentRunner.results</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vibkit.experiments.runner.ExperimentRunner.__init__"><code class="docutils literal notranslate"><span class="pre">ExperimentRunner.__init__()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vibkit.experiments.runner.ExperimentRunner.from_yaml"><code class="docutils literal notranslate"><span class="pre">ExperimentRunner.from_yaml()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vibkit.experiments.runner.ExperimentRunner.run"><code class="docutils literal notranslate"><span class="pre">ExperimentRunner.run()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vibkit.experiments.runner.ExperimentRunner.save_results"><code class="docutils literal notranslate"><span class="pre">ExperimentRunner.save_results()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vibkit.experiments.runner.ExperimentRunner.generate_report"><code class="docutils literal notranslate"><span class="pre">ExperimentRunner.generate_report()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.experiments.cross_analysis.analyze_load_transfer"><code class="docutils literal notranslate"><span class="pre">analyze_load_transfer()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.experiments.cross_analysis.analyze_dataset_transfer"><code class="docutils literal notranslate"><span class="pre">analyze_dataset_transfer()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.experiments.cross_analysis.plot_generalization_gap"><code class="docutils literal notranslate"><span class="pre">plot_generalization_gap()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vibkit.experiments.report.generate_report"><code class="docutils literal notranslate"><span class="pre">generate_report()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="web.html">vibkit.web</a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils.html">vibkit.utils</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">项目</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference external" href="https://github.com/yizhehao/vibkit#readme">../README</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://github.com/yizhehao/vibkit/blob/main/CONTRIBUTING.md">../CONTRIBUTING</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://github.com/yizhehao/vibkit/blob/main/CHANGELOG.md">../CHANGELOG</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">VibKit</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">API 参考</a></li>
+      <li class="breadcrumb-item active">vibkit.experiments</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/api/experiments.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="vibkit-experiments">
+<h1>vibkit.experiments<a class="headerlink" href="#vibkit-experiments" title="Link to this heading"></a></h1>
+<p>实验子包，提供基于 YAML 配置的批量模型对比、跨工况 / 跨数据集
+泛化分析以及 Markdown 报告生成。</p>
+<p id="module-vibkit.experiments">VibKit experiments subpackage.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="vibkit.experiments.ExperimentRunner">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">vibkit.experiments.</span></span><span class="sig-name descname"><span class="pre">ExperimentRunner</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/experiments/runner.html#ExperimentRunner"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.experiments.ExperimentRunner" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/functions.html#object" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>Run batch model comparison experiments from a YAML config.</p>
+<p>Supports multiple split modes (segment/bearing/cross_load/cross_dataset),
+k-fold cross-validation, and automatic metric recording.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>config</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.14)"><em>dict</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a><em>, </em><em>Any</em><em>] </em><em>| </em><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a><em> | </em><em>Path</em>)</p>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="vibkit.experiments.ExperimentRunner.config">
+<span class="sig-name descname"><span class="pre">config</span></span><a class="headerlink" href="#vibkit.experiments.ExperimentRunner.config" title="Link to this definition"></a></dt>
+<dd><p>Experiment configuration dict.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="vibkit.experiments.ExperimentRunner.results">
+<span class="sig-name descname"><span class="pre">results</span></span><a class="headerlink" href="#vibkit.experiments.ExperimentRunner.results" title="Link to this definition"></a></dt>
+<dd><p>ExperimentResults instance.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="vibkit.experiments.ExperimentRunner.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/experiments/runner.html#ExperimentRunner.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.experiments.ExperimentRunner.__init__" title="Link to this definition"></a></dt>
+<dd><p>Initialize from a config dict or path to a YAML file.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>config</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.14)"><em>dict</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.14)"><em>Any</em></a><em>] </em><em>| </em><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.14)"><em>Path</em></a>) – Dict or path to YAML config file.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="vibkit.experiments.ExperimentRunner.from_yaml">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_yaml</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/experiments/runner.html#ExperimentRunner.from_yaml"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.experiments.ExperimentRunner.from_yaml" title="Link to this definition"></a></dt>
+<dd><p>Create a runner from a YAML config file.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>path</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.14)"><em>Path</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#vibkit.experiments.runner.ExperimentRunner" title="vibkit.experiments.runner.ExperimentRunner"><em>ExperimentRunner</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="vibkit.experiments.ExperimentRunner.run">
+<span class="sig-name descname"><span class="pre">run</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bearing_ids</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">load_ids</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">X_target</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y_target</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/experiments/runner.html#ExperimentRunner.run"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.experiments.ExperimentRunner.run" title="Link to this definition"></a></dt>
+<dd><p>Run the experiment on the given data.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>X</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>) – Feature matrix of shape (n_samples, n_features).</p></li>
+<li><p><strong>y</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>) – Labels of shape (n_samples,).</p></li>
+<li><p><strong>bearing_ids</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a><em> | </em><em>None</em>) – Optional bearing IDs per sample (for bearing_split).</p></li>
+<li><p><strong>load_ids</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a><em> | </em><em>None</em>) – Optional load IDs per sample (for cross_load_split).</p></li>
+<li><p><strong>X_target</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a><em> | </em><em>None</em>) – Optional target dataset features (for cross_dataset_split).</p></li>
+<li><p><strong>y_target</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a><em> | </em><em>None</em>) – Optional target dataset labels.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The populated ExperimentResults.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#vibkit.experiments.runner.ExperimentResults" title="vibkit.experiments.runner.ExperimentResults"><em>ExperimentResults</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="vibkit.experiments.ExperimentRunner.save_results">
+<span class="sig-name descname"><span class="pre">save_results</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/experiments/runner.html#ExperimentRunner.save_results"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.experiments.ExperimentRunner.save_results" title="Link to this definition"></a></dt>
+<dd><p>Save results to a JSON file.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>path</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.14)"><em>Path</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="vibkit.experiments.ExperimentRunner.generate_report">
+<span class="sig-name descname"><span class="pre">generate_report</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">output_path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/experiments/runner.html#ExperimentRunner.generate_report"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.experiments.ExperimentRunner.generate_report" title="Link to this definition"></a></dt>
+<dd><p>Generate a Markdown report.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>output_path</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.14)"><em>Path</em></a>) – Path to write the Markdown report.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The Markdown report content.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)">str</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="vibkit.experiments.ExperimentResults">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">vibkit.experiments.</span></span><span class="sig-name descname"><span class="pre">ExperimentResults</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">results</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/experiments/runner.html#ExperimentResults"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.experiments.ExperimentResults" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/functions.html#object" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>Aggregated results of an experiment run.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>config</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.14)"><em>dict</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.14)"><em>Any</em></a><em>]</em>)</p></li>
+<li><p><strong>results</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.14)"><em>list</em></a><em>[</em><a class="reference internal" href="#vibkit.experiments.runner.ModelResult" title="vibkit.experiments.runner.ModelResult"><em>ModelResult</em></a><em>]</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="vibkit.experiments.ExperimentResults.config">
+<span class="sig-name descname"><span class="pre">config</span></span><a class="headerlink" href="#vibkit.experiments.ExperimentResults.config" title="Link to this definition"></a></dt>
+<dd><p>Experiment configuration dict.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.14)">dict</a>[<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)">str</a>, Any]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="vibkit.experiments.ExperimentResults.results">
+<span class="sig-name descname"><span class="pre">results</span></span><a class="headerlink" href="#vibkit.experiments.ExperimentResults.results" title="Link to this definition"></a></dt>
+<dd><p>List of ModelResult objects.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.14)">list</a>[<a class="reference internal" href="#vibkit.experiments.runner.ModelResult" title="vibkit.experiments.runner.ModelResult">vibkit.experiments.runner.ModelResult</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id0">
+<span class="sig-name descname"><span class="pre">config</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.14)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.14)"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#id0" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id1">
+<span class="sig-name descname"><span class="pre">results</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.14)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#vibkit.experiments.runner.ModelResult" title="vibkit.experiments.runner.ModelResult"><span class="pre">ModelResult</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#id1" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="vibkit.experiments.ExperimentResults.to_dict">
+<span class="sig-name descname"><span class="pre">to_dict</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/experiments/runner.html#ExperimentResults.to_dict"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.experiments.ExperimentResults.to_dict" title="Link to this definition"></a></dt>
+<dd><p>Convert to a serializable dict.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.14)">dict</a>[<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)">str</a>, <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.14)"><em>Any</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="vibkit.experiments.ExperimentResults.save">
+<span class="sig-name descname"><span class="pre">save</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/experiments/runner.html#ExperimentResults.save"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.experiments.ExperimentResults.save" title="Link to this definition"></a></dt>
+<dd><p>Save results to a JSON file.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>path</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.14)"><em>Path</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="vibkit.experiments.ExperimentResults.load">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">load</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/experiments/runner.html#ExperimentResults.load"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.experiments.ExperimentResults.load" title="Link to this definition"></a></dt>
+<dd><p>Load results from a JSON file.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>path</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.14)"><em>Path</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#vibkit.experiments.runner.ExperimentResults" title="vibkit.experiments.runner.ExperimentResults"><em>ExperimentResults</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="vibkit.experiments.ModelResult">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">vibkit.experiments.</span></span><span class="sig-name descname"><span class="pre">ModelResult</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">split_mode</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fold</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">metrics</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">train_time</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/experiments/runner.html#ModelResult"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.experiments.ModelResult" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/functions.html#object" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>Result of a single model on a single split.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>model_name</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a>)</p></li>
+<li><p><strong>split_mode</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a>)</p></li>
+<li><p><strong>fold</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><em>int</em></a>)</p></li>
+<li><p><strong>metrics</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.14)"><em>dict</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.14)"><em>Any</em></a><em>]</em>)</p></li>
+<li><p><strong>train_time</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><em>float</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="vibkit.experiments.ModelResult.model_name">
+<span class="sig-name descname"><span class="pre">model_name</span></span><a class="headerlink" href="#vibkit.experiments.ModelResult.model_name" title="Link to this definition"></a></dt>
+<dd><p>Name of the model.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)">str</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="vibkit.experiments.ModelResult.split_mode">
+<span class="sig-name descname"><span class="pre">split_mode</span></span><a class="headerlink" href="#vibkit.experiments.ModelResult.split_mode" title="Link to this definition"></a></dt>
+<dd><p>Split mode used (segment/bearing/cross_load/cross_dataset).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)">str</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="vibkit.experiments.ModelResult.fold">
+<span class="sig-name descname"><span class="pre">fold</span></span><a class="headerlink" href="#vibkit.experiments.ModelResult.fold" title="Link to this definition"></a></dt>
+<dd><p>Fold index (0 if no CV).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)">int</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="vibkit.experiments.ModelResult.metrics">
+<span class="sig-name descname"><span class="pre">metrics</span></span><a class="headerlink" href="#vibkit.experiments.ModelResult.metrics" title="Link to this definition"></a></dt>
+<dd><p>Dict of metrics (accuracy, precision, recall, f1).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.14)">dict</a>[<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)">str</a>, Any]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="vibkit.experiments.ModelResult.train_time">
+<span class="sig-name descname"><span class="pre">train_time</span></span><a class="headerlink" href="#vibkit.experiments.ModelResult.train_time" title="Link to this definition"></a></dt>
+<dd><p>Training time in seconds.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id2">
+<span class="sig-name descname"><span class="pre">model_name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><span class="pre">str</span></a></span><a class="headerlink" href="#id2" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id3">
+<span class="sig-name descname"><span class="pre">split_mode</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><span class="pre">str</span></a></span><a class="headerlink" href="#id3" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id4">
+<span class="sig-name descname"><span class="pre">fold</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><span class="pre">int</span></a></span><a class="headerlink" href="#id4" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id5">
+<span class="sig-name descname"><span class="pre">metrics</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.14)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.14)"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#id5" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id6">
+<span class="sig-name descname"><span class="pre">train_time</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><span class="pre">float</span></a></span><a class="headerlink" href="#id6" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.experiments.generate_report">
+<span class="sig-prename descclassname"><span class="pre">vibkit.experiments.</span></span><span class="sig-name descname"><span class="pre">generate_report</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">results</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">figures_dir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/experiments/report.html#generate_report"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.experiments.generate_report" title="Link to this definition"></a></dt>
+<dd><p>Generate a Markdown experiment report.</p>
+<p>The report includes:
+- Experiment configuration
+- Model performance comparison table
+- Evaluation protocol comparison (segment vs bearing vs cross_load)
+- Generalization analysis (cross-condition gap)
+- Data leakage discussion</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>results</strong> (<a class="reference internal" href="#vibkit.experiments.runner.ExperimentResults" title="vibkit.experiments.runner.ExperimentResults"><em>ExperimentResults</em></a>) – ExperimentResults instance.</p></li>
+<li><p><strong>output_path</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.14)"><em>Path</em></a>) – Path to write the Markdown report.</p></li>
+<li><p><strong>figures_dir</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.14)"><em>Path</em></a><em> | </em><em>None</em>) – Optional directory for figures (defaults to output’s parent).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The Markdown report content.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)">str</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.experiments.analyze_load_transfer">
+<span class="sig-prename descclassname"><span class="pre">vibkit.experiments.</span></span><span class="sig-name descname"><span class="pre">analyze_load_transfer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">results</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/experiments/cross_analysis.html#analyze_load_transfer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.experiments.analyze_load_transfer" title="Link to this definition"></a></dt>
+<dd><p>Analyze transfer performance across operating loads.</p>
+<p>Compares segment-level (same-condition) accuracy with cross_load
+accuracy, computing the generalization gap.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>results</strong> (<a class="reference internal" href="#vibkit.experiments.runner.ExperimentResults" title="vibkit.experiments.runner.ExperimentResults"><em>ExperimentResults</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.14)"><em>list</em></a><em>[</em><a class="reference internal" href="#vibkit.experiments.runner.ModelResult" title="vibkit.experiments.runner.ModelResult"><em>ModelResult</em></a><em>]</em>) – ExperimentResults or list of ModelResult.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A dict with per-model segment accuracy, cross_load accuracy,
+and the generalization gap.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.14)">dict</a>[<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)">str</a>, <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.14)"><em>Any</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.experiments.analyze_dataset_transfer">
+<span class="sig-prename descclassname"><span class="pre">vibkit.experiments.</span></span><span class="sig-name descname"><span class="pre">analyze_dataset_transfer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">results</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/experiments/cross_analysis.html#analyze_dataset_transfer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.experiments.analyze_dataset_transfer" title="Link to this definition"></a></dt>
+<dd><p>Analyze cross-dataset transfer performance.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>results</strong> (<a class="reference internal" href="#vibkit.experiments.runner.ExperimentResults" title="vibkit.experiments.runner.ExperimentResults"><em>ExperimentResults</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.14)"><em>list</em></a><em>[</em><a class="reference internal" href="#vibkit.experiments.runner.ModelResult" title="vibkit.experiments.runner.ModelResult"><em>ModelResult</em></a><em>]</em>) – ExperimentResults or list of ModelResult.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A dict with per-model cross_dataset accuracy.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.14)">dict</a>[<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)">str</a>, <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.14)"><em>Any</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.experiments.plot_generalization_gap">
+<span class="sig-prename descclassname"><span class="pre">vibkit.experiments.</span></span><span class="sig-name descname"><span class="pre">plot_generalization_gap</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">results</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/experiments/cross_analysis.html#plot_generalization_gap"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.experiments.plot_generalization_gap" title="Link to this definition"></a></dt>
+<dd><p>Plot the generalization gap between segment and cross_load accuracy.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>results</strong> (<a class="reference internal" href="#vibkit.experiments.runner.ExperimentResults" title="vibkit.experiments.runner.ExperimentResults"><em>ExperimentResults</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.14)"><em>list</em></a><em>[</em><a class="reference internal" href="#vibkit.experiments.runner.ModelResult" title="vibkit.experiments.runner.ModelResult"><em>ModelResult</em></a><em>]</em>) – ExperimentResults or list of ModelResult.</p></li>
+<li><p><strong>output_path</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.14)"><em>Path</em></a>) – Path to save the PNG figure.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p id="module-vibkit.experiments.runner">Experiment runner for batch model comparison.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="vibkit.experiments.runner.ModelResult">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">vibkit.experiments.runner.</span></span><span class="sig-name descname"><span class="pre">ModelResult</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">split_mode</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fold</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">metrics</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">train_time</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/experiments/runner.html#ModelResult"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.experiments.runner.ModelResult" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/functions.html#object" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>Result of a single model on a single split.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>model_name</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a>)</p></li>
+<li><p><strong>split_mode</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a>)</p></li>
+<li><p><strong>fold</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><em>int</em></a>)</p></li>
+<li><p><strong>metrics</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.14)"><em>dict</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.14)"><em>Any</em></a><em>]</em>)</p></li>
+<li><p><strong>train_time</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><em>float</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="vibkit.experiments.runner.ModelResult.model_name">
+<span class="sig-name descname"><span class="pre">model_name</span></span><a class="headerlink" href="#vibkit.experiments.runner.ModelResult.model_name" title="Link to this definition"></a></dt>
+<dd><p>Name of the model.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)">str</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="vibkit.experiments.runner.ModelResult.split_mode">
+<span class="sig-name descname"><span class="pre">split_mode</span></span><a class="headerlink" href="#vibkit.experiments.runner.ModelResult.split_mode" title="Link to this definition"></a></dt>
+<dd><p>Split mode used (segment/bearing/cross_load/cross_dataset).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)">str</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="vibkit.experiments.runner.ModelResult.fold">
+<span class="sig-name descname"><span class="pre">fold</span></span><a class="headerlink" href="#vibkit.experiments.runner.ModelResult.fold" title="Link to this definition"></a></dt>
+<dd><p>Fold index (0 if no CV).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)">int</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="vibkit.experiments.runner.ModelResult.metrics">
+<span class="sig-name descname"><span class="pre">metrics</span></span><a class="headerlink" href="#vibkit.experiments.runner.ModelResult.metrics" title="Link to this definition"></a></dt>
+<dd><p>Dict of metrics (accuracy, precision, recall, f1).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.14)">dict</a>[<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)">str</a>, Any]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="vibkit.experiments.runner.ModelResult.train_time">
+<span class="sig-name descname"><span class="pre">train_time</span></span><a class="headerlink" href="#vibkit.experiments.runner.ModelResult.train_time" title="Link to this definition"></a></dt>
+<dd><p>Training time in seconds.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id7">
+<span class="sig-name descname"><span class="pre">model_name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><span class="pre">str</span></a></span><a class="headerlink" href="#id7" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id8">
+<span class="sig-name descname"><span class="pre">split_mode</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><span class="pre">str</span></a></span><a class="headerlink" href="#id8" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id9">
+<span class="sig-name descname"><span class="pre">fold</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><span class="pre">int</span></a></span><a class="headerlink" href="#id9" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id10">
+<span class="sig-name descname"><span class="pre">metrics</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.14)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.14)"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#id10" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id11">
+<span class="sig-name descname"><span class="pre">train_time</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)"><span class="pre">float</span></a></span><a class="headerlink" href="#id11" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="vibkit.experiments.runner.ExperimentResults">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">vibkit.experiments.runner.</span></span><span class="sig-name descname"><span class="pre">ExperimentResults</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">results</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/experiments/runner.html#ExperimentResults"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.experiments.runner.ExperimentResults" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/functions.html#object" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>Aggregated results of an experiment run.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>config</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.14)"><em>dict</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.14)"><em>Any</em></a><em>]</em>)</p></li>
+<li><p><strong>results</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.14)"><em>list</em></a><em>[</em><a class="reference internal" href="#vibkit.experiments.runner.ModelResult" title="vibkit.experiments.runner.ModelResult"><em>ModelResult</em></a><em>]</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="vibkit.experiments.runner.ExperimentResults.config">
+<span class="sig-name descname"><span class="pre">config</span></span><a class="headerlink" href="#vibkit.experiments.runner.ExperimentResults.config" title="Link to this definition"></a></dt>
+<dd><p>Experiment configuration dict.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.14)">dict</a>[<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)">str</a>, Any]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="vibkit.experiments.runner.ExperimentResults.results">
+<span class="sig-name descname"><span class="pre">results</span></span><a class="headerlink" href="#vibkit.experiments.runner.ExperimentResults.results" title="Link to this definition"></a></dt>
+<dd><p>List of ModelResult objects.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.14)">list</a>[<a class="reference internal" href="#vibkit.experiments.runner.ModelResult" title="vibkit.experiments.runner.ModelResult">vibkit.experiments.runner.ModelResult</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id12">
+<span class="sig-name descname"><span class="pre">config</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.14)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.14)"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#id12" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id13">
+<span class="sig-name descname"><span class="pre">results</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.14)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#vibkit.experiments.runner.ModelResult" title="vibkit.experiments.runner.ModelResult"><span class="pre">ModelResult</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#id13" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="vibkit.experiments.runner.ExperimentResults.to_dict">
+<span class="sig-name descname"><span class="pre">to_dict</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/experiments/runner.html#ExperimentResults.to_dict"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.experiments.runner.ExperimentResults.to_dict" title="Link to this definition"></a></dt>
+<dd><p>Convert to a serializable dict.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.14)">dict</a>[<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)">str</a>, <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.14)"><em>Any</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="vibkit.experiments.runner.ExperimentResults.save">
+<span class="sig-name descname"><span class="pre">save</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/experiments/runner.html#ExperimentResults.save"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.experiments.runner.ExperimentResults.save" title="Link to this definition"></a></dt>
+<dd><p>Save results to a JSON file.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>path</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.14)"><em>Path</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="vibkit.experiments.runner.ExperimentResults.load">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">load</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/experiments/runner.html#ExperimentResults.load"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.experiments.runner.ExperimentResults.load" title="Link to this definition"></a></dt>
+<dd><p>Load results from a JSON file.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>path</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.14)"><em>Path</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#vibkit.experiments.runner.ExperimentResults" title="vibkit.experiments.runner.ExperimentResults"><em>ExperimentResults</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="vibkit.experiments.runner.ExperimentRunner">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">vibkit.experiments.runner.</span></span><span class="sig-name descname"><span class="pre">ExperimentRunner</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/experiments/runner.html#ExperimentRunner"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.experiments.runner.ExperimentRunner" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/functions.html#object" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>Run batch model comparison experiments from a YAML config.</p>
+<p>Supports multiple split modes (segment/bearing/cross_load/cross_dataset),
+k-fold cross-validation, and automatic metric recording.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>config</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.14)"><em>dict</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a><em>, </em><em>Any</em><em>] </em><em>| </em><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a><em> | </em><em>Path</em>)</p>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="vibkit.experiments.runner.ExperimentRunner.config">
+<span class="sig-name descname"><span class="pre">config</span></span><a class="headerlink" href="#vibkit.experiments.runner.ExperimentRunner.config" title="Link to this definition"></a></dt>
+<dd><p>Experiment configuration dict.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="vibkit.experiments.runner.ExperimentRunner.results">
+<span class="sig-name descname"><span class="pre">results</span></span><a class="headerlink" href="#vibkit.experiments.runner.ExperimentRunner.results" title="Link to this definition"></a></dt>
+<dd><p>ExperimentResults instance.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="vibkit.experiments.runner.ExperimentRunner.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/experiments/runner.html#ExperimentRunner.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.experiments.runner.ExperimentRunner.__init__" title="Link to this definition"></a></dt>
+<dd><p>Initialize from a config dict or path to a YAML file.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>config</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.14)"><em>dict</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.14)"><em>Any</em></a><em>] </em><em>| </em><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.14)"><em>Path</em></a>) – Dict or path to YAML config file.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="vibkit.experiments.runner.ExperimentRunner.from_yaml">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_yaml</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/experiments/runner.html#ExperimentRunner.from_yaml"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.experiments.runner.ExperimentRunner.from_yaml" title="Link to this definition"></a></dt>
+<dd><p>Create a runner from a YAML config file.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>path</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.14)"><em>Path</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#vibkit.experiments.runner.ExperimentRunner" title="vibkit.experiments.runner.ExperimentRunner"><em>ExperimentRunner</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="vibkit.experiments.runner.ExperimentRunner.run">
+<span class="sig-name descname"><span class="pre">run</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bearing_ids</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">load_ids</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">X_target</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y_target</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/experiments/runner.html#ExperimentRunner.run"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.experiments.runner.ExperimentRunner.run" title="Link to this definition"></a></dt>
+<dd><p>Run the experiment on the given data.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>X</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>) – Feature matrix of shape (n_samples, n_features).</p></li>
+<li><p><strong>y</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>) – Labels of shape (n_samples,).</p></li>
+<li><p><strong>bearing_ids</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a><em> | </em><em>None</em>) – Optional bearing IDs per sample (for bearing_split).</p></li>
+<li><p><strong>load_ids</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a><em> | </em><em>None</em>) – Optional load IDs per sample (for cross_load_split).</p></li>
+<li><p><strong>X_target</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a><em> | </em><em>None</em>) – Optional target dataset features (for cross_dataset_split).</p></li>
+<li><p><strong>y_target</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a><em> | </em><em>None</em>) – Optional target dataset labels.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The populated ExperimentResults.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#vibkit.experiments.runner.ExperimentResults" title="vibkit.experiments.runner.ExperimentResults"><em>ExperimentResults</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="vibkit.experiments.runner.ExperimentRunner.save_results">
+<span class="sig-name descname"><span class="pre">save_results</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/experiments/runner.html#ExperimentRunner.save_results"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.experiments.runner.ExperimentRunner.save_results" title="Link to this definition"></a></dt>
+<dd><p>Save results to a JSON file.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>path</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.14)"><em>Path</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="vibkit.experiments.runner.ExperimentRunner.generate_report">
+<span class="sig-name descname"><span class="pre">generate_report</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">output_path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/experiments/runner.html#ExperimentRunner.generate_report"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.experiments.runner.ExperimentRunner.generate_report" title="Link to this definition"></a></dt>
+<dd><p>Generate a Markdown report.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>output_path</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.14)"><em>Path</em></a>) – Path to write the Markdown report.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The Markdown report content.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)">str</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<p id="module-vibkit.experiments.cross_analysis">Cross-condition / cross-dataset generalization analysis.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.experiments.cross_analysis.analyze_load_transfer">
+<span class="sig-prename descclassname"><span class="pre">vibkit.experiments.cross_analysis.</span></span><span class="sig-name descname"><span class="pre">analyze_load_transfer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">results</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/experiments/cross_analysis.html#analyze_load_transfer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.experiments.cross_analysis.analyze_load_transfer" title="Link to this definition"></a></dt>
+<dd><p>Analyze transfer performance across operating loads.</p>
+<p>Compares segment-level (same-condition) accuracy with cross_load
+accuracy, computing the generalization gap.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>results</strong> (<a class="reference internal" href="#vibkit.experiments.runner.ExperimentResults" title="vibkit.experiments.runner.ExperimentResults"><em>ExperimentResults</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.14)"><em>list</em></a><em>[</em><a class="reference internal" href="#vibkit.experiments.runner.ModelResult" title="vibkit.experiments.runner.ModelResult"><em>ModelResult</em></a><em>]</em>) – ExperimentResults or list of ModelResult.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A dict with per-model segment accuracy, cross_load accuracy,
+and the generalization gap.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.14)">dict</a>[<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)">str</a>, <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.14)"><em>Any</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.experiments.cross_analysis.analyze_dataset_transfer">
+<span class="sig-prename descclassname"><span class="pre">vibkit.experiments.cross_analysis.</span></span><span class="sig-name descname"><span class="pre">analyze_dataset_transfer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">results</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/experiments/cross_analysis.html#analyze_dataset_transfer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.experiments.cross_analysis.analyze_dataset_transfer" title="Link to this definition"></a></dt>
+<dd><p>Analyze cross-dataset transfer performance.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>results</strong> (<a class="reference internal" href="#vibkit.experiments.runner.ExperimentResults" title="vibkit.experiments.runner.ExperimentResults"><em>ExperimentResults</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.14)"><em>list</em></a><em>[</em><a class="reference internal" href="#vibkit.experiments.runner.ModelResult" title="vibkit.experiments.runner.ModelResult"><em>ModelResult</em></a><em>]</em>) – ExperimentResults or list of ModelResult.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A dict with per-model cross_dataset accuracy.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.14)">dict</a>[<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)">str</a>, <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.14)"><em>Any</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.experiments.cross_analysis.plot_generalization_gap">
+<span class="sig-prename descclassname"><span class="pre">vibkit.experiments.cross_analysis.</span></span><span class="sig-name descname"><span class="pre">plot_generalization_gap</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">results</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/experiments/cross_analysis.html#plot_generalization_gap"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.experiments.cross_analysis.plot_generalization_gap" title="Link to this definition"></a></dt>
+<dd><p>Plot the generalization gap between segment and cross_load accuracy.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>results</strong> (<a class="reference internal" href="#vibkit.experiments.runner.ExperimentResults" title="vibkit.experiments.runner.ExperimentResults"><em>ExperimentResults</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.14)"><em>list</em></a><em>[</em><a class="reference internal" href="#vibkit.experiments.runner.ModelResult" title="vibkit.experiments.runner.ModelResult"><em>ModelResult</em></a><em>]</em>) – ExperimentResults or list of ModelResult.</p></li>
+<li><p><strong>output_path</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.14)"><em>Path</em></a>) – Path to save the PNG figure.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p id="module-vibkit.experiments.report">Markdown report generation for experiments.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="vibkit.experiments.report.generate_report">
+<span class="sig-prename descclassname"><span class="pre">vibkit.experiments.report.</span></span><span class="sig-name descname"><span class="pre">generate_report</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">results</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">figures_dir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vibkit/experiments/report.html#generate_report"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vibkit.experiments.report.generate_report" title="Link to this definition"></a></dt>
+<dd><p>Generate a Markdown experiment report.</p>
+<p>The report includes:
+- Experiment configuration
+- Model performance comparison table
+- Evaluation protocol comparison (segment vs bearing vs cross_load)
+- Generalization analysis (cross-condition gap)
+- Data leakage discussion</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>results</strong> (<a class="reference internal" href="#vibkit.experiments.runner.ExperimentResults" title="vibkit.experiments.runner.ExperimentResults"><em>ExperimentResults</em></a>) – ExperimentResults instance.</p></li>
+<li><p><strong>output_path</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.14)"><em>Path</em></a>) – Path to write the Markdown report.</p></li>
+<li><p><strong>figures_dir</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.14)"><em>Path</em></a><em> | </em><em>None</em>) – Optional directory for figures (defaults to output’s parent).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The Markdown report content.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)">str</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="interpret.html" class="btn btn-neutral float-left" title="vibkit.interpret" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="web.html" class="btn btn-neutral float-right" title="vibkit.web" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
