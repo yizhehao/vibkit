@@ -32,8 +32,8 @@ from vibkit.interpret.spectrum import (
     plot_fft_spectrum,
     plot_time_waveform,
 )
-from vibkit.signal.freq_domain import envelope_spectrum
-from vibkit.signal.preprocess import normalize
+from vibkit.sigproc.freq_domain import envelope_spectrum
+from vibkit.sigproc.preprocess import normalize
 
 
 class DiagnosisService:
@@ -78,6 +78,9 @@ class DiagnosisService:
         signal = np.asarray(signal, dtype=float).flatten()
         resolved_name = model_name if model_name is not None else self.model_name
 
+        # Capture raw RMS before normalization for the heuristic fallback.
+        raw_rms = float(np.sqrt(np.mean(signal**2))) if signal.size > 0 else 0.0
+
         # 1. Preprocess (handle short signals gracefully).
         if signal.size >= 2:
             signal = normalize(signal, "zscore")
@@ -95,7 +98,7 @@ class DiagnosisService:
             fault_type = str(label)
             used_model = resolved_name
         else:
-            fault_type, confidence = self._fallback_diagnose(signal, fs, features)
+            fault_type, confidence = self._fallback_diagnose(signal, fs, features, raw_rms=raw_rms)
             used_model = "fallback"
 
         # 3. Visualization figures (time, FFT, envelope).
@@ -129,6 +132,7 @@ class DiagnosisService:
         signal: np.ndarray,
         fs: float,
         features: dict[str, float],
+        raw_rms: float = 0.0,
     ) -> tuple[str, float]:
         """Heuristic diagnosis used when no trained model is available.
 
@@ -136,13 +140,13 @@ class DiagnosisService:
             signal: Preprocessed 1D signal.
             fs: Sampling frequency (Hz).
             features: Feature dict from ``extract_all_features``.
+            raw_rms: RMS of the signal before normalization.
 
         Returns:
             A tuple ``(fault_type, confidence)``.
         """
-        rms_val = float(features.get("rms", 0.0))
         kurt_val = float(features.get("kurtosis", 0.0))
-        if rms_val < 0.3:
+        if raw_rms < 0.3:
             return "Normal", 0.7
         if kurt_val > 5.0:
             return "Ball Fault", 0.65
@@ -266,6 +270,14 @@ def load_signal_file(path: str) -> tuple[np.ndarray, float]:
                 fs = float(fs_arr[0])
         for key in ("data", "Y", "signal", "DE_time"):
             if key in mat:
+                arr = np.asarray(mat[key]).flatten()
+                if arr.size > 0:
+                    return arr.astype(float), fs
+        # Fallback: look for CWRU-style keys ending with DE_time or FE_time.
+        for key in mat:
+            if key.startswith("__"):
+                continue
+            if key.endswith("DE_time") or key.endswith("FE_time"):
                 arr = np.asarray(mat[key]).flatten()
                 if arr.size > 0:
                     return arr.astype(float), fs

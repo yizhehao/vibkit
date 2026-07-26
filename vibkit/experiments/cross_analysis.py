@@ -14,19 +14,6 @@ import numpy as np
 from vibkit.experiments.runner import ExperimentResults, ModelResult
 
 
-def _filter_results(results: list[ModelResult], split_mode: str) -> list[ModelResult]:
-    """Filter results by split mode."""
-    return [r for r in results if r.split_mode == split_mode]
-
-
-def _mean_accuracy(results: list[ModelResult]) -> float:
-    """Compute mean accuracy across a list of results."""
-    if not results:
-        return 0.0
-    accs = [r.metrics.get("accuracy", 0.0) for r in results]
-    return float(np.mean(accs))
-
-
 def analyze_load_transfer(results: ExperimentResults | list[ModelResult]) -> dict[str, Any]:
     """Analyze transfer performance across operating loads.
 
@@ -51,8 +38,12 @@ def analyze_load_transfer(results: ExperimentResults | list[ModelResult]) -> dic
 
     analysis: dict[str, Any] = {"by_model": {}}
     for model in set(segment_by_model) | set(cross_load_by_model):
-        seg_acc = float(np.mean(segment_by_model.get(model, [0.0])))
-        cl_acc = float(np.mean(cross_load_by_model.get(model, [0.0])))
+        seg_accs = segment_by_model.get(model)
+        cl_accs = cross_load_by_model.get(model)
+        if not seg_accs or not cl_accs:
+            continue  # Cannot compute a meaningful gap without both sides.
+        seg_acc = float(np.mean(seg_accs))
+        cl_acc = float(np.mean(cl_accs))
         analysis["by_model"][model] = {
             "segment_accuracy": seg_acc,
             "cross_load_accuracy": cl_acc,
@@ -104,8 +95,10 @@ def plot_generalization_gap(
         fig.tight_layout()
         out = Path(output_path)
         out.parent.mkdir(parents=True, exist_ok=True)
-        fig.savefig(out, dpi=100, bbox_inches="tight")
-        plt.close(fig)
+        try:
+            fig.savefig(out, dpi=100, bbox_inches="tight")
+        finally:
+            plt.close(fig)
         return
 
     models = sorted(by_model.keys())
@@ -137,5 +130,7 @@ def plot_generalization_gap(
 
     out = Path(output_path)
     out.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(out, dpi=100, bbox_inches="tight")
-    plt.close(fig)
+    try:
+        fig.savefig(out, dpi=100, bbox_inches="tight")
+    finally:
+        plt.close(fig)

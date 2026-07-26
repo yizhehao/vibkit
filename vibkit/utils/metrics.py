@@ -168,7 +168,8 @@ def classification_report(y_true, y_pred, labels=None) -> str:
 
     lines.append("")
     acc = accuracy(y_true, y_pred)
-    acc_row = f"{'accuracy':>12}{'':>10}{'':>10}{acc:>10.4f}{total_support:>10}"
+    acc_support = int(len(y_true))
+    acc_row = f"{'accuracy':>12}{'':>10}{'':>10}{acc:>10.4f}{acc_support:>10}"
     lines.append(acc_row)
 
     macro_p = float(np.mean(precisions)) if precisions else 0.0

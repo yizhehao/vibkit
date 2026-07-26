@@ -21,9 +21,14 @@ class ColoredFormatter(logging.Formatter):
     def format(self, record: logging.LogRecord) -> str:
         # Colorize the level name based on the level.
         color = _LEVEL_COLORS.get(record.levelname, "")
-        if color:
-            record.levelname = f"{color}{record.levelname}{_RESET}"
-        return super().format(record)
+        if not color:
+            return super().format(record)
+        original = record.levelname
+        record.levelname = f"{color}{original}{_RESET}"
+        try:
+            return super().format(record)
+        finally:
+            record.levelname = original
 
 
 def get_logger(

@@ -215,6 +215,14 @@ def cross_load_split(
 
     train_set = set(train_loads)
     test_set = set(test_loads)
+
+    # Validate that train and test loads are disjoint.
+    overlap = train_set & test_set
+    if overlap:
+        raise ValueError(
+            f"train_loads and test_loads must be disjoint; overlapping load IDs: {sorted(overlap)}"
+        )
+
     train_mask = np.array([load_id in train_set for load_id in load_ids])
     test_mask = np.array([load_id in test_set for load_id in load_ids])
 

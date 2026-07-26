@@ -52,7 +52,7 @@ def _print_info() -> None:
     # Import all subpackages to confirm they load.
     import vibkit  # noqa: F401
 
-    print("  data, signal, features, models, interpret, experiments, web, utils")
+    print("  data, sigproc, features, models, interpret, experiments, web, utils")
 
 
 def _run_web(args: argparse.Namespace) -> int:

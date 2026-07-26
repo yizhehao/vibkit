@@ -48,29 +48,24 @@ def _run_diagnosis_task(
     signal: list[float],
     fs: float,
     model_name: str,
+    svc: Any,
 ) -> None:
     """Background worker that runs a single diagnosis and stores the result.
 
     Updates the ``_task_store`` entry for ``task_id`` under ``_task_lock``:
     transitions ``pending`` -> ``running`` -> ``done`` (or ``failed``).
 
-    ``DiagnosisService`` is imported lazily here (mirroring ``create_app``)
-    so the web module remains importable in environments without the full
-    diagnosis dependency stack. The helper is only ever dispatched from
-    inside ``create_app``, where Flask is already confirmed available.
-
     Args:
         task_id: Unique task identifier (uuid4 hex).
         signal: Raw signal samples (JSON-deserialized list).
         fs: Sampling frequency (Hz).
         model_name: Model name passed to ``DiagnosisService.diagnose``.
+        svc: A configured ``DiagnosisService`` instance.
     """
-    from vibkit.web.diagnose import DiagnosisService
-
     with _task_lock:
         _task_store[task_id]["status"] = "running"
     try:
-        result = DiagnosisService().diagnose(signal, fs, model_name)
+        result = svc.diagnose(signal, fs, model_name)
         with _task_lock:
             _task_store[task_id]["status"] = "done"
             _task_store[task_id]["result"] = result
@@ -225,9 +220,10 @@ def create_app(config: dict[str, Any] | None = None) -> Flask:
                 "result": None,
                 "error": None,
             }
+        svc = app.config["DIAGNOSIS_SERVICE"]
         thread = threading.Thread(
             target=_run_diagnosis_task,
-            args=(task_id, signal, fs, model_name),
+            args=(task_id, signal, fs, model_name, svc),
             daemon=True,
         )
         thread.start()

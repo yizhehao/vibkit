@@ -30,6 +30,16 @@ def _mean(values: list[float]) -> float:
     return float(np.mean(values)) if values else 0.0
 
 
+def _md_cell(s: str) -> str:
+    """Escape Markdown-special characters in a table cell."""
+    return str(s).replace("|", "\\|").replace("\n", " ")
+
+
+def _fmt_values(values: list[float]) -> str:
+    """Format a list of accuracy values; return 'N/A' if empty."""
+    return f"{_mean(values):.4f}" if values else "N/A"
+
+
 def generate_report(
     results: ExperimentResults,
     output_path: str | Path,
@@ -87,7 +97,7 @@ def generate_report(
         agg[key]["train_time"].append(r.train_time)
     for (model, mode), vals in sorted(agg.items()):
         lines.append(
-            f"| {model} | {mode} | {_mean(vals['accuracy']):.4f} | "
+            f"| {_md_cell(model)} | {_md_cell(mode)} | {_mean(vals['accuracy']):.4f} | "
             f"{_mean(vals['precision']):.4f} | {_mean(vals['recall']):.4f} | "
             f"{_mean(vals['f1']):.4f} | {_mean(vals['train_time']):.3f} |"
         )
@@ -100,10 +110,10 @@ def generate_report(
     lines.append("|-------|----------------------|------------------|-----------|")
     models = sorted({m for (m, _) in grouped})
     for model in models:
-        seg = _mean(grouped.get((model, "segment"), []))
-        bear = _mean(grouped.get((model, "bearing"), []))
-        cl = _mean(grouped.get((model, "cross_load"), []))
-        lines.append(f"| {model} | {seg:.4f} | {bear:.4f} | {cl:.4f} |")
+        seg = _fmt_values(grouped.get((model, "segment"), []))
+        bear = _fmt_values(grouped.get((model, "bearing"), []))
+        cl = _fmt_values(grouped.get((model, "cross_load"), []))
+        lines.append(f"| {_md_cell(model)} | {seg} | {bear} | {cl} |")
     lines.append("")
 
     # 4. Generalization analysis.
@@ -125,7 +135,11 @@ def generate_report(
     gap_path = figures_dir / "generalization_gap.png"
     try:
         plot_generalization_gap(results, gap_path)
-        lines.append(f"![Generalization Gap]({gap_path.relative_to(output_path.parent)})\n")
+        try:
+            rel = gap_path.relative_to(output_path.parent).as_posix()
+        except ValueError:
+            rel = str(gap_path)
+        lines.append(f"![Generalization Gap]({rel})\n")
     except Exception as e:  # noqa: BLE001
         lines.append(f"_Generalization gap plot skipped: {e}_\n")
 

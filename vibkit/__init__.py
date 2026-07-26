@@ -2,7 +2,7 @@
 
 __version__ = "0.5.0"
 
-from vibkit import data, experiments, features, interpret, models, signal, utils
+from vibkit import data, experiments, features, interpret, models, sigproc, utils
 
 __all__ = [
     "__version__",
@@ -11,6 +11,6 @@ __all__ = [
     "features",
     "interpret",
     "models",
-    "signal",
+    "sigproc",
     "utils",
 ]

@@ -8,8 +8,8 @@ from matplotlib.axes import Axes
 from matplotlib.figure import Figure
 from scipy.signal import find_peaks
 
-from vibkit.signal.freq_domain import envelope_spectrum, fft
-from vibkit.signal.time_freq import emd, stft, wavelet_decompose
+from vibkit.sigproc.freq_domain import envelope_spectrum, fft
+from vibkit.sigproc.time_freq import emd, stft, wavelet_decompose
 
 
 def plot_time_waveform(

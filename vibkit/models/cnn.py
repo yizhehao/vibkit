@@ -178,11 +178,14 @@ class CNNClassifier(BaseModel):
     def evaluate(self, X_test: np.ndarray, y_test: np.ndarray) -> dict[str, Any]:
         y_pred = self.predict(X_test)
         y_test = np.asarray(y_test)
-        p, r, f1 = precision_recall_f1(
-            y_test,
-            y_pred,
-            average="macro" if len(np.unique(y_test)) > 2 else "binary",
-        )
+        labels = np.unique(y_test)
+        if len(labels) > 2:
+            avg = "macro"
+        elif len(labels) == 2 and 1 in labels:
+            avg = "binary"
+        else:
+            avg = "macro"
+        p, r, f1 = precision_recall_f1(y_test, y_pred, average=avg)
         return {
             "accuracy": accuracy(y_test, y_pred),
             "precision": p,
@@ -196,7 +199,10 @@ class CNNClassifier(BaseModel):
         with open(path, "wb") as f:
             pickle.dump(
                 {
-                    "state_dict": self.net.state_dict() if self.net else None,
+                    "state_dict": (
+                        {k: v.cpu() for k, v in self.net.state_dict().items()}
+                        if self.net else None
+                    ),
                     "params": self.params,
                     "n_classes": self.n_classes,
                     "input_length": self.input_length,
@@ -210,6 +216,14 @@ class CNNClassifier(BaseModel):
         self.params = data["params"]
         self.n_classes = data["n_classes"]
         self.input_length = data["input_length"]
+        # Restore instance attributes from saved params so train() after load() works.
+        self.epochs = self.params["epochs"]
+        self.batch_size = self.params["batch_size"]
+        self.learning_rate = self.params["learning_rate"]
+        self.channels = self.params["channels"]
+        self.kernel_size = self.params["kernel_size"]
+        self.dropout = self.params["dropout"]
+        self.random_state = self.params["random_state"]
         self.net = _CNNNet(
             input_length=self.input_length,
             n_classes=self.n_classes,

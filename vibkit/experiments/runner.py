@@ -10,7 +10,7 @@ from typing import Any
 
 import numpy as np
 import yaml
-from sklearn.model_selection import KFold
+from sklearn.model_selection import StratifiedKFold
 
 from vibkit.data.splitter import (
     SplitResult,
@@ -101,8 +101,14 @@ class ExperimentRunner:
                 self.config = yaml.safe_load(f)
         else:
             self.config = dict(config)
+        if not isinstance(self.config, dict):
+            raise ValueError(
+                f"Config must be a dict, got {type(self.config).__name__}. "
+                "Check that the YAML file is not empty and contains a valid mapping."
+            )
         self.results = ExperimentResults(config=self.config)
-        self.random_seed = self.config.get("experiment", {}).get("random_seed", 42)
+        experiment_cfg = self.config.get("experiment") or {}
+        self.random_seed = experiment_cfg.get("random_seed", 42)
 
     @classmethod
     def from_yaml(cls, path: str | Path) -> ExperimentRunner:
@@ -131,7 +137,8 @@ class ExperimentRunner:
         Returns:
             The populated ExperimentResults.
         """
-        np.random.seed(self.random_seed)
+        # Reset results to avoid accumulation on repeated runs.
+        self.results = ExperimentResults(config=self.config)
         split_modes = self.config.get("experiment", {}).get("split_modes", ["segment"])
         cv_folds = self.config.get("experiment", {}).get("cv_folds", 1)
         models_cfg = self.config.get("models", [])
@@ -149,11 +156,12 @@ class ExperimentRunner:
                 cv_folds,
             )
             for fold_idx, split in enumerate(splits):
+                effective_mode = split.metadata.get("mode", split_mode)
                 for model_cfg in models_cfg:
                     name = model_cfg["name"]
                     params = model_cfg.get("params", {})
                     try:
-                        result = self._run_single(name, params, split, split_mode, fold_idx)
+                        result = self._run_single(name, params, split, effective_mode, fold_idx)
                         self.results.results.append(result)
                         logger.info(
                             "  %s | %s | fold %d | acc=%.4f | time=%.2fs",
@@ -184,8 +192,8 @@ class ExperimentRunner:
             if cv_folds <= 1:
                 splits.append(segment_split(X, y, test_size=0.3, random_state=self.random_seed))
             else:
-                kf = KFold(n_splits=cv_folds, shuffle=True, random_state=self.random_seed)
-                for fold, (tr, te) in enumerate(kf.split(X)):
+                kf = StratifiedKFold(n_splits=cv_folds, shuffle=True, random_state=self.random_seed)
+                for fold, (tr, te) in enumerate(kf.split(X, y)):
                     splits.append(
                         SplitResult(
                             X_train=X[tr],

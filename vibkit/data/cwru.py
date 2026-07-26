@@ -54,6 +54,15 @@ _CWRU_FILES: list[str] = [
     "300.mat",  # 0.028 inch: inner
 ]
 
+# Mapping from numeric CWRU file stems to fault types.
+_CWRU_FILE_FAULTS: dict[str, str] = {
+    "97": "normal", "98": "normal", "99": "normal", "100": "normal",
+    "105": "inner", "118": "ball", "130": "outer",
+    "169": "inner", "185": "ball", "197": "outer",
+    "209": "inner", "222": "ball", "234": "outer",
+    "300": "inner",
+}
+
 
 class CWRULoader(BaseDataset):
     """CWRU 轴承故障数据集加载器。
@@ -90,7 +99,16 @@ class CWRULoader(BaseDataset):
         self.rpm: int = rpm
 
     def _parse_label_from_filename(self, filename: str) -> int:
-        # Heuristically infer fault-location label from a CWRU .mat filename.
+        """Infer fault-location label from a CWRU .mat filename.
+
+        Uses the known mapping of numeric file stems to fault types first,
+        then falls back to heuristic substring matching for user-renamed files,
+        and finally to the instance-configured fault location.
+        """
+        stem = Path(filename).stem
+        fault = _CWRU_FILE_FAULTS.get(stem)
+        if fault is not None:
+            return FAULT_LOCATIONS[fault]
         name = filename.lower()
         if "normal" in name:
             return FAULT_LOCATIONS["normal"]
@@ -100,7 +118,6 @@ class CWRULoader(BaseDataset):
             return FAULT_LOCATIONS["outer"]
         if "ball" in name:
             return FAULT_LOCATIONS["ball"]
-        # Fall back to the instance-configured fault location.
         return FAULT_LOCATIONS.get(self.fault_location, 0)
 
     def load_data(self) -> dict[str, Any]:

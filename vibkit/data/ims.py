@@ -156,6 +156,7 @@ class IMSLoader(BaseDataset):
             data["labels"],
             test_size=test_size,
             random_state=random_state,
+            shuffle=False,  # Chronological split for run-to-failure data.
         )
         return x_train, x_test, y_train, y_test
 

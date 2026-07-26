@@ -119,9 +119,11 @@ def plot_feature_importance(
     ax.grid(axis="y", alpha=0.3)
     fig.tight_layout()
 
-    if output_path is not None:
-        out = Path(output_path)
-        out.parent.mkdir(parents=True, exist_ok=True)
-        fig.savefig(out, dpi=100, bbox_inches="tight")
-    plt.close(fig)
+    try:
+        if output_path is not None:
+            out = Path(output_path)
+            out.parent.mkdir(parents=True, exist_ok=True)
+            fig.savefig(out, dpi=100, bbox_inches="tight")
+    finally:
+        plt.close(fig)
     return importances

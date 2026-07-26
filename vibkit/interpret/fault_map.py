@@ -12,7 +12,7 @@ from vibkit.interpret.spectrum import (
     plot_fft_spectrum,
     plot_time_waveform,
 )
-from vibkit.signal.freq_domain import fft
+from vibkit.sigproc.freq_domain import fft
 
 # Maps fault_type -> (output frequency key, human-readable formula string).
 _FAULT_FORMULAS: dict[str, tuple[str, str]] = {

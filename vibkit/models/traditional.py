@@ -22,9 +22,14 @@ from vibkit.utils.metrics import accuracy, confusion_matrix, precision_recall_f1
 
 def _evaluate_predictions(y_true: np.ndarray, y_pred: np.ndarray) -> dict[str, Any]:
     """Compute standard classification metrics."""
-    p, r, f1 = precision_recall_f1(
-        y_true, y_pred, average="macro" if len(np.unique(y_true)) > 2 else "binary"
-    )
+    labels = np.unique(y_true)
+    if len(labels) > 2:
+        avg = "macro"
+    elif len(labels) == 2 and 1 in labels:
+        avg = "binary"
+    else:
+        avg = "macro"  # 2-class but labels don't contain positive_label=1; macro is safe.
+    p, r, f1 = precision_recall_f1(y_true, y_pred, average=avg)
     return {
         "accuracy": accuracy(y_true, y_pred),
         "precision": p,
@@ -59,11 +64,16 @@ class SVMClassifier(BaseModel):
     def save(self, path: str) -> None:
         Path(path).parent.mkdir(parents=True, exist_ok=True)
         with open(path, "wb") as f:
-            pickle.dump(self.model, f)
+            pickle.dump({"model": self.model, "params": self.params}, f)
 
     def load(self, path: str) -> None:
         with open(path, "rb") as f:
-            self.model = pickle.load(f)
+            data = pickle.load(f)
+        if isinstance(data, dict):
+            self.model = data["model"]
+            self.params = data["params"]
+        else:
+            self.model = data
 
     def get_params(self) -> dict[str, Any]:
         return dict(self.params)
@@ -99,11 +109,17 @@ class RFClassifier(BaseModel):
     def save(self, path: str) -> None:
         Path(path).parent.mkdir(parents=True, exist_ok=True)
         with open(path, "wb") as f:
-            pickle.dump(self.model, f)
+            pickle.dump({"model": self.model, "params": self.params}, f)
 
     def load(self, path: str) -> None:
         with open(path, "rb") as f:
-            self.model = pickle.load(f)
+            data = pickle.load(f)
+        if isinstance(data, dict):
+            self.model = data["model"]
+            self.params = data["params"]
+        else:
+            # Backward-compatible with old format (model-only pickle).
+            self.model = data
 
     def get_params(self) -> dict[str, Any]:
         return dict(self.params)
@@ -133,11 +149,16 @@ class KNNClassifier(BaseModel):
     def save(self, path: str) -> None:
         Path(path).parent.mkdir(parents=True, exist_ok=True)
         with open(path, "wb") as f:
-            pickle.dump(self.model, f)
+            pickle.dump({"model": self.model, "params": self.params}, f)
 
     def load(self, path: str) -> None:
         with open(path, "rb") as f:
-            self.model = pickle.load(f)
+            data = pickle.load(f)
+        if isinstance(data, dict):
+            self.model = data["model"]
+            self.params = data["params"]
+        else:
+            self.model = data
 
     def get_params(self) -> dict[str, Any]:
         return dict(self.params)
@@ -179,11 +200,16 @@ class XGBoostClassifier(BaseModel):
     def save(self, path: str) -> None:
         Path(path).parent.mkdir(parents=True, exist_ok=True)
         with open(path, "wb") as f:
-            pickle.dump(self.model, f)
+            pickle.dump({"model": self.model, "params": self.params}, f)
 
     def load(self, path: str) -> None:
         with open(path, "rb") as f:
-            self.model = pickle.load(f)
+            data = pickle.load(f)
+        if isinstance(data, dict):
+            self.model = data["model"]
+            self.params = data["params"]
+        else:
+            self.model = data
 
     def get_params(self) -> dict[str, Any]:
         return dict(self.params)

@@ -12,9 +12,6 @@ __all__ = [
     "SVMClassifier",
     "RFClassifier",
     "KNNClassifier",
-    "XGBoostClassifier",
-    "CNNClassifier",
-    "LSTMClassifier",
     "get_model",
     "MODEL_REGISTRY",
 ]
