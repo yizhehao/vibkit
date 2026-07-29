@@ -1,0 +1,82 @@
+# Tasks
+
+- [x] Task 1: 搭建单文件 HTML 骨架
+  - 创建 `/workspace/street-fighter-2.html`，包含 `<!DOCTYPE html>`、内联 CSS（黑色背景、居中画布、4:3 比例自适应）、`<canvas id="game">`、内联 `<script>`
+  - 实现游戏状态机框架：TITLE / MODE_SELECT / CHAR_SELECT / VS_INTRO / BATTLE / ROUND_END / MATCH_END
+  - 实现画布逻辑分辨率（如 512×224 复古比例）与窗口自适应缩放（保持像素整数倍或拉伸）
+- [x] Task 2: 实现游戏主循环与时间步长
+  - 使用 requestAnimationFrame 驱动，固定逻辑步长（如 1/60s）累加，渲染插值可选
+  - 提供 `update(dt)` 与 `render(ctx)` 总入口，按当前状态分发
+- [x] Task 3: 实现输入系统
+  - 监听 keydown/keyup，维护每帧按键状态表（P1 与 P2 独立映射）
+  - P1 默认键位：WASD 移动，U/I/O 轻/中/重拳，J/K/L 轻/中/重脚
+  - P2 默认键位：方向键移动，小键盘 7/8/9 拳，4/5/6 脚（或备用 JKL/UIO 方案，避免冲突）
+  - 实现方向序列缓冲（0.4 秒窗口）用于识别必杀技方向：↓↘→、→↓↘、↓↙←
+- [x] Task 4: 实现斗士实体与状态机
+  - Fighter 类：position、velocity、facing、health、state、动画帧、命中盒/受击盒/防御盒
+  - 状态：IDLE / WALK / JUMP / CROUCH / BLOCK / ATTACK / HITSTUN / KNOCKDOWN / SPECIAL / VICTORY
+  - 物理：重力、地面碰撞、屏幕边界、双方不可穿越
+- [x] Task 5: 实现程序化像素艺术绘制系统
+  - 设计像素网格（如 32×48 角色高度），用矩形像素绘制函数 `drawPixel(ctx, x, y, color, scale)`
+  - 为每个姿态定义像素数据或绘制函数：站立、行走(2-4帧)、跳跃、蹲下、6 种攻击、防御、被击、3 种必杀、胜利
+  - 实现 Ryu 配色（白道服 + 红头带）与 Ken 配色（红道服 + 金发）
+- [x] Task 6: 实现隆 (Ryu) 与肯 (Ken) 角色数据
+  - 为两位角色配置招式数据：伤害、判定盒、启动/活跃/恢复帧数、击退、硬直
+  - 共享必杀技实现，但配色/细节略有差异
+- [x] Task 7: 实现普通攻击系统
+  - 6 种拳脚攻击（轻/中/重 × 拳/脚），各自启动/活跃/恢复帧与判定盒
+  - 命中反馈：受击硬直、击退、命中特效（火花）、counter hit
+  - 防御反馈：blockstun、chip damage（可选）、防御火花
+- [x] Task 8: 实现必杀技
+  - 波动拳：发射飞行道具实体，向前飞行直至命中或离屏，命中造成伤害与击退
+  - 升龙拳：上升攻击，全程对普通攻击无敌（部分帧），多段命中
+  - 龙卷旋风脚：向前斜上移动的旋转踢，多段命中
+  - 必杀技消耗：本作采用无能量槽的经典 SF2 设定，可直接释放
+- [x] Task 9: 实现战斗规则与回合制
+  - 每回合 99 秒倒计时；血量归零判负；时间到血量多者胜；同时归零 Double K.O. 重赛
+  - 三局两胜制，回合切换与整局胜负判定
+  - 击倒演出与回合切换流程
+- [x] Task 10: 实现 HUD
+  - 顶部左右血条（带姓名、经典黄边配色）
+  - 中央倒计时数字（琥珀色）
+  - 血条下方的回合胜利标记（圆点）
+  - 伤害滞后条：主血条立即减少，白色滞后条缓慢追赶
+- [x] Task 11: 实现演出文字系统
+  - 中央大字演出：ROUND X → FIGHT! / K.O. / TIME UP / DOUBLE K.O. / YOU WIN! / YOU LOSE!
+  - 文字进场/退场动画（缩放/淡入）
+- [x] Task 12: 实现标题与模式选择画面
+  - 标题画面："Street Fighter II" 大字 + 闪烁 "PRESS START"
+  - 模式选择：1P vs CPU / 1P vs 2P
+- [x] Task 13: 实现角色选择与 VS 前导画面
+  - 角色选择：至少 Ryu / Ken 可选，方向键移动光标，确认键选定
+  - VS 前导：双方角色头像与 "VS" 大字
+- [x] Task 14: 实现场景背景
+  - 朱雀城风格背景：红色鸟居、石板地、天空渐变、远山
+  - 程序化绘制，无外部图片
+- [x] Task 15: 实现 AI 对手
+  - 行为：接近/后退、出招、防御、跳跃、释放波动拳/升龙拳
+  - 难度可调（默认中等），决策频率受 frame 节流
+- [x] Task 16: 实现双人本地对战
+  - 在 VS PLAYER 模式下，P2 由人类输入控制
+  - 确保双方键位不冲突，输入独立处理
+- [x] Task 17: 端到端浏览器测试
+  - 在浏览器中加载 `street-fighter-2.html`，验证所有画面流转、键位、招式、HUD、AI、双人模式
+  - 检查 console 无报错
+- [x] Task 18: 平衡性微调与最终打磨
+  - 调整伤害、硬直、AI 难度，确保可玩性
+  - 视觉细节打磨（像素对齐、配色、特效）
+
+# Task Dependencies
+- Task 4 依赖 Task 1-3
+- Task 5-6 依赖 Task 1-2
+- Task 7-8 依赖 Task 4-6
+- Task 9 依赖 Task 7-8
+- Task 10-11 依赖 Task 1-2
+- Task 12-14 依赖 Task 1-2
+- Task 15 依赖 Task 7-9
+- Task 16 依赖 Task 7-9
+- Task 17 依赖 Task 1-16 全部
+- Task 18 依赖 Task 17
+
+# 实施策略说明
+由于交付物为**单个 HTML 文件**，并行多 sub-agent 同时编辑同一文件会冲突。实施采用「主构建 sub-agent 一次性产出完整可玩版本」+「验证 sub-agent 测试反馈」+「修复 sub-agent 迭代」的串行模式，避免文件写冲突。
